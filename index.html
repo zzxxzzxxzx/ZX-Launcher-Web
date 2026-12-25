@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js-ready");
+    try {
+      const s = localStorage.getItem("zx-color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+      const seed = localStorage.getItem("zx-seed");
+      if (seed && ["sky", "emerald", "amber", "sakura"].includes(seed)) {
+        document.documentElement.dataset.seed = seed;
+      }
+    } catch (_) {}
+  </script>
+  <title>ZX Launcher — ลอนเชอร์ Android สไตล์ Material 3 Expressive</title>
+  <meta name="description" content="ZX Launcher v16.6.0 ลอนเชอร์ Android สไตล์มินิมอลที่ครบเครื่องทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว, Mindful Launch, ZX Smart Routines และความเป็นส่วนตัวระดับสูง พัฒนาต่อยอดจาก Lawnchair 16">
+  <link rel="icon" type="image/svg+xml" href="assets/zx-icon.svg">
+  <link rel="apple-touch-icon" href="assets/zx-icon.png">
+  <meta property="og:title" content="ZX Launcher — Material 3 Expressive Android Launcher">
+  <meta property="og:description" content="ZX Launcher v16.6.0 combines Lawnchair 16 &amp; AOSP Launcher3 with Material 3 Expressive UI, Edge Glow, 13 native widgets, Command Palette, Mindful Launch, and Smart Routines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/">
+  <meta property="og:image" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/assets/zx-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Shared Inline SVG Symbol Definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="zx-logo-g1" gradientUnits="userSpaceOnUse" x1="24" y1="35" x2="84" y2="73">
+        <stop offset="0" stop-color="#38BDF8" />
+        <stop offset="0.5" stop-color="#1E90FF" />
+        <stop offset="1" stop-color="#1565C0" />
+      </linearGradient>
+      <linearGradient id="zx-logo-g2" gradientUnits="userSpaceOnUse" x1="24" y1="73" x2="51" y2="45">
+        <stop offset="0" stop-color="#38BDF8" />
+        <stop offset="1" stop-color="#1E90FF" />
+      </linearGradient>
+      <linearGradient id="zx-logo-g3" gradientUnits="userSpaceOnUse" x1="24" y1="73" x2="84" y2="35">
+        <stop offset="0" stop-color="#1E90FF" />
+        <stop offset="1" stop-color="#1565C0" />
+      </linearGradient>
+      <symbol id="icon-zx" viewBox="0 0 108 108">
+        <path d="M24,35 L48,35 C54,35 58,38 62,44 L84,73 L75,73 L55,47 C52,43 49,41 44,41 L30,41 C26.5,41 24,38.5 24,35 Z" fill="url(#zx-logo-g1)" />
+        <path d="M24,73 L43,45 L51,45 L32,73 Z" fill="url(#zx-logo-g2)" />
+        <path d="M24,73 L48,73 C54,73 58,70 62,64 L84,35 L75,35 L55,61 C52,65 49,67 44,67 L28,67 Z" fill="url(#zx-logo-g3)" />
+      </symbol>
+      <path id="aura-scallop-path" d="M105.0,54.0 L104.2,56.6 L102.1,59.1 L99.2,61.2 L96.2,63.0 L93.9,64.7 L92.6,66.5 L92.5,68.8 L93.4,71.6 L94.8,74.8 L95.9,78.2 L96.2,81.4 L95.2,84.0 L93.1,85.6 L89.9,86.4 L86.4,86.4 L82.9,86.1 L80.0,86.1 L77.8,86.8 L76.5,88.6 L75.6,91.4 L74.8,94.8 L73.7,98.2 L72.0,100.9 L69.7,102.5 L67.0,102.6 L64.1,101.3 L61.2,99.2 L58.5,96.9 L56.2,95.2 L54.0,94.6 L51.8,95.2 L49.5,96.9 L46.8,99.2 L43.9,101.3 L41.0,102.6 L38.3,102.5 L36.0,100.9 L34.3,98.2 L33.2,94.8 L32.4,91.4 L31.5,88.6 L30.2,86.8 L28.0,86.1 L25.1,86.1 L21.6,86.4 L18.1,86.4 L14.9,85.6 L12.8,84.0 L11.8,81.4 L12.1,78.2 L13.2,74.8 L14.6,71.6 L15.5,68.8 L15.4,66.5 L14.1,64.7 L11.8,63.0 L8.8,61.2 L5.9,59.1 L3.8,56.6 L3.0,54.0 L3.8,51.4 L5.9,48.9 L8.8,46.8 L11.8,45.0 L14.1,43.3 L15.4,41.5 L15.5,39.2 L14.6,36.4 L13.2,33.2 L12.1,29.8 L11.8,26.6 L12.8,24.0 L14.9,22.4 L18.1,21.6 L21.6,21.6 L25.1,21.9 L28.0,21.9 L30.2,21.2 L31.5,19.4 L32.4,16.6 L33.2,13.2 L34.3,9.8 L36.0,7.1 L38.3,5.5 L41.0,5.4 L43.9,6.7 L46.8,8.8 L49.5,11.1 L51.8,12.8 L54.0,13.4 L56.2,12.8 L58.5,11.1 L61.2,8.8 L64.1,6.7 L67.0,5.4 L69.7,5.5 L72.0,7.1 L73.7,9.8 L74.8,13.2 L75.6,16.6 L76.5,19.4 L77.8,21.2 L80.0,21.9 L82.9,21.9 L86.4,21.6 L89.9,21.6 L93.1,22.4 L95.2,24.0 L96.2,26.6 L95.9,29.8 L94.8,33.2 L93.4,36.4 L92.5,39.2 L92.6,41.5 L93.9,43.3 L96.2,45.0 L99.2,46.8 L102.1,48.9 L104.2,51.4 L105.0,54.0 Z" />
+    </defs>
+  </svg>
+
+  <!-- Top App Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#overview">
+        <span class="site-logo-mark" aria-hidden="true">
+          <svg><use href="#icon-zx"></use></svg>
+        </span>
+        <span>ZX Launcher</span>
+      </a>
+
+      <nav class="site-nav" aria-label="การนำทางหลัก" data-i18n-aria="nav_aria">
+        <button
+          id="menu-button"
+          class="icon-btn menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="เปิดเมนูนำทาง"
+          data-i18n-aria="nav_menu_aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#overview" data-i18n="nav_overview">ภาพรวม</a></li>
+          <li><a href="#features" data-i18n="nav_features">ฟีเจอร์</a></li>
+          <li><a href="#widgets" data-i18n="nav_widgets">13 วิดเจ็ต</a></li>
+          <li><a href="#privacy" data-i18n="nav_privacy">ความเป็นส่วนตัว</a></li>
+          <li><a href="#download" data-i18n="nav_download">ดาวน์โหลด</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="สลับภาษาเป็นอังกฤษ" data-i18n-aria="lang_switch_aria">
+          <span id="lang-label">TH · EN</span>
+        </button>
+
+        <button
+          id="theme-studio-btn"
+          class="icon-btn theme-studio-btn"
+          type="button"
+          popovertarget="theme-popover"
+          popovertargetaction="toggle"
+          aria-controls="theme-popover"
+          aria-expanded="false"
+          aria-label="ปรับแต่งธีม Material You"
+          data-i18n-aria="theme_btn_aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.1 0 3.7-1.7 3.7-3.8C21 6.7 17 3 12 3Z"/>
+            <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="11.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="15.5" cy="9" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+
+        <div id="theme-popover" class="theme-popover" popover="auto" aria-label="สตูดิโอธีม Material You" data-i18n-aria="theme_title">
+          <div class="theme-popover-header">
+            <span class="theme-popover-title" data-i18n="theme_title">ธีม Material You</span>
+            <button class="icon-btn" type="button" popovertarget="theme-popover" popovertargetaction="hide" aria-label="ปิด" data-i18n-aria="btn_close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="lab-group">
+            <span class="lab-group-label" data-i18n="theme_mode_label">โหมดหน้าจอ</span>
+            <div class="segmented" role="group" data-i18n-aria="theme_mode_label" aria-label="โหมดหน้าจอ">
+              <button type="button" data-theme-choice="system" aria-pressed="true">
+                <span data-i18n="theme_system">ระบบ</span>
+              </button>
+              <button type="button" data-theme-choice="light" aria-pressed="false">
+                <span data-i18n="theme_light">สว่าง</span>
+              </button>
+              <button type="button" data-theme-choice="dark" aria-pressed="false">
+                <span data-i18n="theme_dark">มืด</span>
+              </button>
+            </div>
+          </div>
+          <div class="lab-group">
+            <span class="lab-group-label" data-i18n="theme_seed_label">ชุดสี Dynamic Color</span>
+            <div class="swatch-grid">
+              <button class="swatch-btn" type="button" data-seed-choice="sky" aria-pressed="true">
+                <span class="swatch-dot" style="background:#1E90FF" aria-hidden="true"></span>
+                <span data-i18n="seed_sky">Sky Blue</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="emerald" aria-pressed="false">
+                <span class="swatch-dot" style="background:#00897B" aria-hidden="true"></span>
+                <span data-i18n="seed_emerald">Emerald Mist</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="amber" aria-pressed="false">
+                <span class="swatch-dot" style="background:#D97706" aria-hidden="true"></span>
+                <span data-i18n="seed_amber">Sunset Amber</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="sakura" aria-pressed="false">
+                <span class="swatch-dot" style="background:#C2185B" aria-hidden="true"></span>
+                <span data-i18n="seed_sakura">Sakura Coral</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-filled btn-sm header-cta" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer" data-i18n="cta_download_short">ดาวน์โหลด APK</a>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ── 1. Hero Section ─────────────────────────────────────────────── -->
+    <section id="overview" class="hero section" tabindex="-1">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="aura-badge hero-enter" style="--hero-delay:0ms" aria-hidden="true">
+            <svg class="aura-svg" viewBox="0 0 108 108">
+              <use href="#aura-scallop-path" class="aura-outer"></use>
+              <circle cx="54" cy="54" r="40" class="aura-inner"></circle>
+            </svg>
+            <div class="aura-icon-box">
+              <svg><use href="#icon-zx"></use></svg>
+            </div>
+          </div>
+
+          <h1 class="hero-title hero-enter" style="--hero-delay:80ms" data-i18n="hero_title">หน้าจอหลัก Android ที่สวย ลื่น และใส่ใจทุกจังหวะ</h1>
+
+          <p class="hero-desc hero-enter" style="--hero-delay:150ms" data-i18n="hero_desc">
+            ZX Launcher v16.6.0 ผสานจุดแข็งเต็มรูปแบบของ Lawnchair 16 และ AOSP Launcher3 (ตารางไอคอนยืดหยุ่น จอพับ Icon Packs ฟอนต์กำหนดเอง Smartspace ผู้ให้บริการค้นหากว่า 20 ราย และ Gestures) เข้ากับความสามารถเฉพาะของ ZX Launcher ทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว, Command Palette, Mindful Launch, Smart Routines และ Privacy Hub
+          </p>
+
+          <div class="hero-actions hero-enter" style="--hero-delay:220ms">
+            <a class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
+              </svg>
+              <span data-i18n="cta_download">ดาวน์โหลด v16.6.0 APK</span>
+            </a>
+            <a class="btn btn-tonal" href="#features">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+              <span data-i18n="cta_explore">สำรวจฟีเจอร์เด่น</span>
+            </a>
+            <a class="btn btn-outlined" href="https://github.com/zzxxzzxxzx/ZX-Launcher" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 18-6-6 6-6m8 0 6 6-6 6"/>
+              </svg>
+              <span data-i18n="cta_github">ซอร์สโค้ด GitHub</span>
+            </a>
+          </div>
+
+          <div class="assist-chips hero-enter" style="--hero-delay:290ms">
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              <span data-i18n="chip_version">v16.6.0 Pre-release</span>
+            </span>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/></svg>
+              <span data-i18n="chip_android">Android 8.0+ (API 26+)</span>
+            </span>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+              <span data-i18n="chip_widgets">13 วิดเจ็ตในตัว</span>
+            </span>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Apache 2.0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Animated Android Home Screen Showcase -->
+        <div class="phone-stage phone-enter" id="phone-stage">
+          <div class="phone-float">
+            <div class="phone-frame" id="hero-phone" role="img" aria-label="ภาพตัวอย่างหน้าจอหลัก ZX Launcher พร้อมแสงขอบจอ Edge Glow และ ZX Smart Stack" data-i18n-aria="phone_aria">
+              <div class="phone-screen">
+                <div class="phone-wallpaper-blur" aria-hidden="true"></div>
+                <div class="edge-glow-aura" aria-hidden="true"></div>
+                <div class="edge-glow-ring" aria-hidden="true"></div>
+
+                <!-- Status Bar -->
+                <div class="phone-status" aria-hidden="true">
+                  <span>09:41</span>
+                  <span class="phone-camera"></span>
+                  <span class="phone-status-icons">
+                    <span>5G</span>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="17" height="10" rx="2"/><rect x="20" y="10" width="2" height="4" rx="1"/></svg>
+                  </span>
+                </div>
+
+                <!-- Home Content -->
+                <div class="phone-content" aria-hidden="true">
+                  <div class="smart-stack-card">
+                    <div class="smart-stack-top">
+                      <span class="smart-stack-label" id="hero-stack-label">Glance</span>
+                      <span class="stack-dots" id="hero-stack-dots">
+                        <span class="is-on"></span><span></span><span></span><span></span><span></span><span></span>
+                      </span>
+                    </div>
+                    <div class="smart-stack-body" id="hero-stack-body">
+                      <div class="smart-stack-main" id="hero-stack-main">09:41</div>
+                      <div class="smart-stack-sub" id="hero-stack-sub">ศุกร์ 25 ธ.ค. • แบต 88%</div>
+                    </div>
+                  </div>
+
+                  <div class="phone-app-grid">
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+                      </span>
+                      <span>Mindful</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>
+                      </span>
+                      <span>Vault</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg>
+                      </span>
+                      <span>Effects</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+                      </span>
+                      <span>Widgets</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2 2 2 0 0 1 2-2h2a3 3 0 0 0 3-3c0-4.9-4-9-9-9Z"/></svg>
+                      </span>
+                      <span>Theme</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      </span>
+                      <span>Lock</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+                      </span>
+                      <span>Routines</span>
+                    </div>
+                    <div class="phone-app">
+                      <span class="phone-app-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+                      </span>
+                      <span>v16.6</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Minimal Search Pill -->
+                <div class="phone-dock" aria-hidden="true">
+                  <div class="phone-search-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+                    </svg>
+                    <span data-i18n="phone_search_hint">ค้นหาแอป • คำนวณ • แปลงหน่วย</span>
+                  </div>
+                  <div class="phone-gesture-bar"></div>
+                </div>
+
+                <!-- Decorative Edge Sidebar Handle -->
+                <div class="edge-handle-decor" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-caption">
+            <span data-i18n="phone_hint">ดีไซน์หน้าจอหลักพร้อม Edge Glow &amp; Smart Stack อัตโนมัติ</span>
+            <button class="btn btn-outlined btn-sm" id="toggle-motion-btn" type="button">
+              <span id="toggle-motion-label" data-i18n="btn_pause_motion">หยุดแอนิเมชัน</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. Complete Features Showcase (10 Unified Base + ZX Cards) ───── -->
+    <section id="features" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="feat_eyebrow">ความสามารถครบชุด • ฐานเดิม + ZX</span>
+          <h2 class="section-title" data-i18n="feat_title">รวมฟีเจอร์จาก Lawnchair 16, AOSP Launcher3 และ ZX Launcher ไว้ครบในที่เดียว</h2>
+          <p class="section-subtitle" data-i18n="feat_subtitle">
+            ทั้งความสามารถหลักของระบบเดิมอย่างตารางไอคอน จอพับ Icon Packs ฟอนต์ Smartspace ค้นหา 20+ รายการ และ Gestures ผสานกับดีไซน์ Material 3 Expressive และเครื่องมือเฉพาะของ ZX Launcher
+          </p>
+        </div>
+
+        <div class="widget-controls reveal" role="group" aria-label="กรองหมวดหมู่ฟีเจอร์" data-i18n-aria="feat_filter_aria">
+          <button class="filter-chip" type="button" data-feature-filter="all" aria-pressed="true">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="ff_all">ทั้งหมด (10)</span>
+          </button>
+          <button class="filter-chip" type="button" data-feature-filter="home" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="ff_home">หน้าจอและดีไซน์</span>
+          </button>
+          <button class="filter-chip" type="button" data-feature-filter="search" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="ff_search">ค้นหาและท่าทาง</span>
+          </button>
+          <button class="filter-chip" type="button" data-feature-filter="wellbeing" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="ff_wellbeing">เครื่องมือและสุขภาพ</span>
+          </button>
+          <button class="filter-chip" type="button" data-feature-filter="system" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="ff_system">ความปลอดภัยและระบบ</span>
+          </button>
+        </div>
+
+        <div class="features-grid" id="features-grid">
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0" data-fcat="home">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+            </span>
+            <h3 data-i18n="f1_title">หน้าจอหลัก ตารางไอคอน และ Dock</h3>
+            <p data-i18n="f1_desc">ปรับตารางหน้าโฮมและรองรับจอพับ (Folded/Unfolded), Dock หลายแถว/หลายหน้าปรับพื้นหลังและมุมโค้งได้, วิดเจ็ตซ้อนทับ/ยืดขยายอิสระ, โฟลเดอร์ปรับทรงได้พร้อม Cover Mode, ล็อกผังหน้าจอ, Auto-Pack และรวมโฟลเดอร์อัตโนมัติ</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Grid &amp; Foldables</span>
+              <span class="mini-tag">Multi-Page Dock</span>
+              <span class="mini-tag">Folder Cover Mode</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1" data-fcat="home">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2 2 2 0 0 1 2-2h2a3 3 0 0 0 3-3c0-4.9-4-9-9-9Z"/></svg>
+            </span>
+            <h3 data-i18n="f2_title">ไอคอน รูปทรง ฟอนต์ และธีมสีระบบ</h3>
+            <p data-i18n="f2_desc">รองรับ Icon Packs ภายนอก, Themed Icons จัดลำดับความสำคัญได้ (รองรับย้อนหลัง Android 12L ลงมา), ปรับรูปทรงไอคอน/มุมโค้ง, เปลี่ยนฟอนต์หัวข้อ/เนื้อหา/หน้าโฮม, จุดแจ้งเตือน (Notification Dots) และ Material You Dynamic Color</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Icon Packs &amp; Shapes</span>
+              <span class="mini-tag">Custom Fonts</span>
+              <span class="mini-tag">Themed Icons</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0" data-fcat="home">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            </span>
+            <h3 data-i18n="f3_title">ลิ้นชักแอป โฟลเดอร์ และแท็บหมวดหมู่</h3>
+            <p data-i18n="f3_desc">ปรับคอลัมน์ ความสูงแถว ความโปร่งใส จำตำแหน่งเลื่อนและแถบสกรอลล์, แนะนำแอป (App Predictions), สร้างโฟลเดอร์ในลิ้นชักแอป พร้อม Custom Tabs บน/ล่าง, จัดหมวดอัตโนมัติ, Uncategorized Queue และล้างแอปที่ถอนการติดตั้ง</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Drawer Folders</span>
+              <span class="mini-tag">App Predictions</span>
+              <span class="mini-tag">Custom Tabs</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1" data-fcat="search">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg>
+            </span>
+            <h3 data-i18n="f4_title">Smartspace (At a Glance) &amp; ทางลัดแอป</h3>
+            <p data-i18n="f4_desc">Smartspace ในตัวแสดงวันที่ เวลา ปฏิทิน แบตเตอรี่ เพลงที่กำลังเล่น และไฟฉาย พร้อมรองรับ Smartspacer เต็มรูปแบบ, ฟีดปัดซ้ายหน้าแรก และเมนู App Shortcuts / Launcher Popup แบบสปริง</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Smartspace &amp; Smartspacer</span>
+              <span class="mini-tag">At a Glance</span>
+              <span class="mini-tag">App Shortcuts</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0" data-fcat="search">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <h3 data-i18n="f5_title">ค้นหาครอบจักรวาล &amp; Command Palette</h3>
+            <p data-i18n="f5_desc">แถบค้นหา Dock (QSB) เลือกได้กว่า 20 ผู้ให้บริการ (Google, DuckDuckGo, Brave, Firefox, Kagi, Sesame, Pixel Search ฯลฯ) ค้นหาในเครื่อง (แอป รายชื่อ ไฟล์ ตั้งค่า เครื่องคิดเลข) เสริมด้วย ZX Command Palette คำนวณส่วนลด หารบิล EN/TH และแปลงสกุลเงินออฟไลน์</p>
+            <div class="feature-meta">
+              <span class="mini-tag">20+ Search Providers</span>
+              <span class="mini-tag">Local Search</span>
+              <span class="mini-tag">Command Palette</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1" data-fcat="search">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v2m0 0a2 2 0 1 1 4 0v3a6 6 0 0 1-6 6h-3a6 6 0 0 1-5-2.7L4.5 14a2 2 0 0 1 3-2.5L9 13"/></svg>
+            </span>
+            <h3 data-i18n="f6_title">ท่าทางสั่งงานและเขย่าเครื่อง</h3>
+            <p data-i18n="f6_desc">ตั้งค่าท่าทางบนหน้าโฮมครบครัน ทั้งแตะสองครั้ง (Double Tap), ปัดขึ้น/ลง 1 และ 2 นิ้ว, แตะปุ่มโฮม และ Shake to Action เพื่อล็อกจอ ดึงแจ้งเตือน เปิด Quick Settings, ไฟฉาย, กล้อง, Command Palette หรือ Panic Lock</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Double Tap &amp; Swipes</span>
+              <span class="mini-tag">Two-Finger Gestures</span>
+              <span class="mini-tag">Shake to Action</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0" data-fcat="home">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg>
+            </span>
+            <h3 data-i18n="f7_title">Edge Glow, เบลอพื้นหลัง &amp; สปริงโมชัน</h3>
+            <p data-i18n="f7_desc">แสงขอบจอโค้งตามมุมฮาร์ดแวร์ 4 ด้าน (3 สไตล์หลัก), Slide-Up Background Blur (0–100%) ผ่าน DepthController, One-Tap Preset Modes 4 โหมด และแอนิเมชันสปริง 90/120Hz จาก ZXMotionSpecs พร้อมแรงสั่น ZXHaptics</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Edge Glow 3 Styles</span>
+              <span class="mini-tag">Slide-Up Blur</span>
+              <span class="mini-tag">Preset Modes</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1" data-fcat="wellbeing">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3 data-i18n="f8_title">Mindful Launch, โฟกัส &amp; Smart Routines</h3>
+            <p data-i18n="f8_desc">พักหายใจ 3–10 วิก่อนเปิดแอปที่ดึงดูดความสนใจพร้อมสิทธิ์ผ่าน 5/15 นาที, กราฟเวลาใช้งาน 7 วัน (Weekly Insights), โควต้ารายวัน, Focus Mode และ ZX Smart Routines สลับโหมดอัตโนมัติตามเวลา ชาร์จแบต หรือแบตต่ำ</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Mindful Launch</span>
+              <span class="mini-tag">7-Day Insights</span>
+              <span class="mini-tag">Smart Routines</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0" data-fcat="wellbeing system">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            </span>
+            <h3 data-i18n="f9_title">แถบข้าง, Smart App Vault &amp; Quick Tiles</h3>
+            <p data-i18n="f9_desc">Edge Sidebar &amp; Quick Launch Pad, Smart App Vault (คลิปบอร์ด โน้ต Snippets ล็อกลายนิ้วมือ เว็บแอปปักหมุด และ Offline QR), RAM &amp; Storage Booster แบบ On-Demand, ไทล์ Caffeine/Focus/Vault/RAM และ Smart Battery Saver (&lt;20%)</p>
+            <div class="feature-meta">
+              <span class="mini-tag">Edge Sidebar &amp; Vault</span>
+              <span class="mini-tag">Web Apps &amp; QR</span>
+              <span class="mini-tag">Caffeine &amp; QS Tiles</span>
+            </div>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1" data-fcat="system">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3 data-i18n="f10_title">ความปลอดภัย, .zxbackup &amp; อัปเดตยืนยันตัวตน</h3>
+            <p data-i18n="f10_desc">Protected Apps Hub รวม App Lock, Hidden Space + Decoy PIN และ Notification Vault (AES-256-GCM), Permission Audit, Panic Lock, สำรองข้อมูลเข้ารหัส .zxbackup พร้อม Layout Profiles, Auto-Backup 3 ชุด, Crash Catcher และอัปเดต GitHub ตรวจลายเซ็น SHA-256</p>
+            <div class="feature-meta">
+              <span class="mini-tag">App Lock &amp; Hidden Space</span>
+              <span class="mini-tag">AES-256-GCM Backup</span>
+              <span class="mini-tag">SHA-256 Updater</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. Native Widget Suite (13 Widgets) ─────────────────────────── -->
+    <section id="widgets" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="wid_eyebrow">ชุดวิดเจ็ตในตัว</span>
+          <h2 class="section-title" data-i18n="wid_title">13 วิดเจ็ตสไตล์ Material You</h2>
+          <p class="section-subtitle" data-i18n="wid_subtitle">
+            ปรับความโปร่งใสตามระบบของแอป รองรับ TalkBack และสลับโหมดอัปเดตเฉพาะตอนเปิดจอเมื่อแบตเตอรี่ต่ำ
+          </p>
+        </div>
+
+        <!-- Spotlight #13: ZX Smart Stack (Auto-animated showcase) -->
+        <div class="widget-spotlight reveal">
+          <div style="display:grid;gap:12px;justify-items:start;">
+            <span class="chip" style="background:var(--md-surface-lowest);border-color:transparent;" data-i18n="wid_new_badge">ใหม่ใน v16.6.0 • วิดเจ็ตที่ 13</span>
+            <h3>ZX Smart Stack</h3>
+            <p data-i18n="wid_stack_desc">
+              รวม 6 การ์ดไว้ในวิดเจ็ตเดียว ทั้ง Glance, Now Playing, Battery, Screen Time, Calendar และ Quick Note พร้อมโหมด Smart Context สลับตามช่วงเวลาและการชาร์จอัตโนมัติ
+            </p>
+          </div>
+
+          <div class="smart-stack-card" style="background:var(--md-surface-lowest);color:var(--md-on-surface);" aria-hidden="true">
+            <div class="smart-stack-top">
+              <span class="smart-stack-label" id="spot-stack-label">Glance</span>
+              <span class="stack-dots" id="spot-stack-dots">
+                <span class="is-on"></span><span></span><span></span><span></span><span></span><span></span>
+              </span>
+            </div>
+            <div class="smart-stack-body" id="spot-stack-body">
+              <div class="smart-stack-main" id="spot-stack-main">09:41</div>
+              <div class="smart-stack-sub" id="spot-stack-sub">ศุกร์ 25 ธ.ค. • แบต 88%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="widget-controls reveal" role="group" aria-label="กรองหมวดหมู่วิดเจ็ต" data-i18n-aria="wid_filter_aria">
+          <button class="filter-chip" type="button" data-widget-filter="all" aria-pressed="true">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="wf_all">ทั้งหมด (13)</span>
+          </button>
+          <button class="filter-chip" type="button" data-widget-filter="time" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="wf_time">เวลา &amp; Glance</span>
+          </button>
+          <button class="filter-chip" type="button" data-widget-filter="wellbeing" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="wf_wellbeing">โฟกัส &amp; สถานะ</span>
+          </button>
+          <button class="filter-chip" type="button" data-widget-filter="tools" aria-pressed="false">
+            <span class="check-dot" aria-hidden="true">✓</span><span data-i18n="wf_tools">เครื่องมือด่วน</span>
+          </button>
+        </div>
+
+        <div class="widgets-grid" id="widgets-grid">
+          <article class="widget-card reveal" style="--stagger:0" data-cat="time">
+            <div class="widget-preview tone-primary">
+              <div class="w-big">09:41</div>
+              <div class="w-sub">Fri, 25 Dec • 88%</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Minimal Glance</h3><span class="widget-num">#01</span></div>
+              <p data-i18n="w1_desc">นาฬิกา วันที่ และสถานะแบตเตอรี่สไตล์มินิมอล</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:1" data-cat="time">
+            <div class="widget-preview tone-secondary" style="justify-items:center;text-align:center;">
+              <div class="w-big" style="font-size:1.7rem;line-height:0.95;">09<br>41</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Vertical Clock</h3><span class="widget-num">#02</span></div>
+              <p data-i18n="w2_desc">นาฬิกาแนวตั้งขนาดใหญ่คมชัด</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:2" data-cat="time">
+            <div class="widget-preview" style="justify-items:center;">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" fill="var(--md-secondary-container)" stroke="var(--md-primary)" stroke-width="2.5"/>
+                <line x1="40" y1="40" x2="40" y2="20" stroke="var(--md-on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="40" y1="40" x2="55" y2="46" stroke="var(--md-primary)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="40" cy="40" r="3.5" fill="var(--md-primary)"/>
+              </svg>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Analog Clock</h3><span class="widget-num">#03</span></div>
+              <p data-i18n="w3_desc">นาฬิกาเข็มสไตล์โมเดิร์น</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:3" data-cat="wellbeing">
+            <div class="widget-preview tone-tertiary">
+              <div class="w-big">88%</div>
+              <div class="w-bar"><span style="width:88%"></span></div>
+              <div class="w-sub">31°C • Smart Saver Ready</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Battery Gauge</h3><span class="widget-num">#04</span></div>
+              <p data-i18n="w4_desc">เกจวัดระดับแบตเตอรี่แบบเห็นชัดทันที</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:0" data-cat="time">
+            <div class="widget-preview">
+              <span class="w-sub" style="color:var(--md-primary);font-weight:700;">DEC 2026</span>
+              <div class="w-big">25</div>
+              <div class="w-sub">Friday</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Calendar Card</h3><span class="widget-num">#05</span></div>
+              <p data-i18n="w5_desc">การ์ดปฏิทินและวันที่ประจำวัน</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:1" data-cat="tools">
+            <div class="widget-preview tone-secondary">
+              <strong style="font-size:0.86rem;">Quick Note</strong>
+              <span class="w-sub">☑ Syncs with Smart App Vault</span>
+              <span class="w-sub">☐ Update layout profile</span>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Quick Note</h3><span class="widget-num">#06</span></div>
+              <p data-i18n="w6_desc">จดโน้ตด่วนและซิงก์สองทางกับ Smart App Vault</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:2" data-cat="tools">
+            <div class="widget-preview">
+              <div class="w-pill-row">
+                <span class="w-pill-dot is-on">Wi-Fi</span>
+                <span class="w-pill-dot is-on">BT</span>
+                <span class="w-pill-dot">DND</span>
+              </div>
+              <div class="w-sub" style="text-align:center;">Tactile haptic toggles</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Quick Toggles</h3><span class="widget-num">#07</span></div>
+              <p data-i18n="w7_desc">ปุ่มลัดสลับการตั้งค่าด่วนพร้อมแรงสั่นตอบสนอง</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:3" data-cat="tools">
+            <div class="widget-preview" style="align-items:center;">
+              <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--md-secondary-container);font-size:0.84rem;font-weight:600;">
+                <span style="color:var(--md-primary);">⌕</span>
+                <span>Search or command…</span>
+              </div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Search Pill</h3><span class="widget-num">#08</span></div>
+              <p data-i18n="w8_desc">แถบค้นหาทรงแคปซูล เลือกเปิด Command Palette ได้</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:0" data-cat="wellbeing">
+            <div class="widget-preview">
+              <div class="w-sub">RAM 4.2 / 8 GB</div>
+              <div class="w-bar"><span style="width:52%"></span></div>
+              <div class="w-sub">Storage 64 GB free</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>System Monitor</h3><span class="widget-num">#09</span></div>
+              <p data-i18n="w9_desc">แสดงสถานะทรัพยากรเครื่องบนหน้าโฮม</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:1" data-cat="wellbeing">
+            <div class="widget-preview tone-primary">
+              <div class="w-big">2h 14m</div>
+              <div class="w-sub">Top: Browser, Chat, Notes</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Screen Time &amp; Focus</h3><span class="widget-num">#10</span></div>
+              <p data-i18n="w10_desc">เวลาหน้าจอวันนี้ แอปยอดนิยม และสวิตช์โหมดโฟกัส</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:2" data-cat="wellbeing">
+            <div class="widget-preview tone-tertiary">
+              <div class="w-big">14 Days</div>
+              <div class="w-sub">Read 20 min • Streak active</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Habit &amp; Countdown</h3><span class="widget-num">#11</span></div>
+              <p data-i18n="w11_desc">เช็กอินนิสัยประจำวันหรือนับถอยหลังวันสำคัญ</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:3" data-cat="tools">
+            <div class="widget-preview tone-secondary">
+              <strong style="font-size:0.9rem;">Now Playing</strong>
+              <span class="w-sub">Calm Morning • Ambient</span>
+              <div class="w-bar"><span style="width:62%"></span></div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>Now Playing</h3><span class="widget-num">#12</span></div>
+              <p data-i18n="w12_desc">ควบคุมเพลงพร้อมปกอัลบั้ม</p>
+            </div>
+          </article>
+
+          <article class="widget-card reveal" style="--stagger:0" data-cat="time wellbeing tools">
+            <div class="widget-preview tone-primary">
+              <span class="w-sub" style="font-weight:700;">SMART STACK</span>
+              <div class="w-big">6-in-1</div>
+              <div class="w-sub">Auto context switching</div>
+            </div>
+            <div class="widget-info">
+              <div class="widget-info-head"><h3>ZX Smart Stack</h3><span class="widget-num">#13</span></div>
+              <p data-i18n="w13_desc">รวม 6 การ์ดสำคัญไว้ในการ์ดเดียวสลับตามบริบทอัตโนมัติ</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. Privacy, Security & Permissions ──────────────────────────── -->
+    <section id="privacy" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="priv_eyebrow">ความปลอดภัยและสิทธิ์</span>
+          <h2 class="section-title" data-i18n="priv_title">ความเป็นส่วนตัวที่คุณควบคุมได้ทุกอย่าง</h2>
+          <p class="section-subtitle" data-i18n="priv_subtitle">
+            ทุกสิทธิ์ที่ละเอียดอ่อนเป็นทางเลือก เปิดทำงานเฉพาะเมื่อคุณเลือกใช้ และปิดการทำงานเบื้องหลังทั้งหมดเป็นค่าเริ่มต้น
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:0">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <h3 data-i18n="sec1_title">Protected Apps Hub</h3>
+            <p data-i18n="sec1_desc">รวม App Lock, Hidden Space พร้อม Decoy PIN และ Notification Vault ไว้ในหน้าเดียวหลัง Biometric / PIN</p>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:1">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v3l2 1"/></svg>
+            </span>
+            <h3 data-i18n="sec2_title">Permission &amp; Privacy Audit</h3>
+            <p data-i18n="sec2_desc">สแกนแบบ On-Demand ตรวจแอปที่ได้รับสิทธิ์ GPS, กล้อง, ไมค์ หรือรายชื่อ พร้อมปุ่มปกป้องแอปในคลิกเดียว</p>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:2">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="M12 8v4M12 16h.01"/></svg>
+            </span>
+            <h3 data-i18n="sec3_title">Panic Lock &amp; Security Log</h3>
+            <p data-i18n="sec3_desc">เข้ารหัส PIN ด้วย salted PBKDF2-HMAC-SHA256 เก็บบันทึกความพยายามปลดล็อกผิด และล็อกฉุกเฉินในคลิกเดียว</p>
+          </article>
+
+          <article class="m3-card m3-card-interactive feature-card reveal" style="--stagger:3">
+            <span class="tonal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M7 8v8M17 8v8"/></svg>
+            </span>
+            <h3 data-i18n="sec4_title">Unified ZxSecurityGate</h3>
+            <p data-i18n="sec4_desc">ป้องกันการจับภาพหน้าจอด้วย FLAG_SECURE ล็อกอัตโนมัติเมื่อปิดหน้าจอ และเข้ารหัส Notification Vault ด้วย AES-256-GCM</p>
+          </article>
+        </div>
+
+        <div class="m3-card perm-card reveal">
+          <div class="perm-head">
+            <div>
+              <h3 style="font-size:1.12rem;" data-i18n="perm_table_title">ตารางสรุปสิทธิ์ที่แอปใช้งาน</h3>
+              <p style="font-size:0.86rem;color:var(--md-on-surface-variant);" data-i18n="perm_table_sub">โปร่งใส ชัดเจน ไม่มีบริการแอบทำงาน</p>
+            </div>
+            <button class="btn btn-tonal btn-sm" id="open-changelog-btn" type="button" command="show-modal" commandfor="changelog-dialog" data-i18n="btn_view_changelog">ดูบันทึกการอัปเดต v16.6.0</button>
+          </div>
+          <div class="table-scroll">
+            <table class="perm-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_perm">สิทธิ์ / ฟีเจอร์</th>
+                  <th data-i18n="th_purpose">วัตถุประสงค์</th>
+                  <th data-i18n="th_req">ความจำเป็น</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Usage Access</strong><br><code>PACKAGE_USAGE_STATS</code></td>
+                  <td data-i18n="p1_desc">นับเวลาใช้งานแอปรายวันและ 7 วัน สำหรับ App Usage Timer, Insights และ Focus Mode</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Notification Access</strong><br><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td>
+                  <td data-i18n="p2_desc">ซ่อนและเก็บประวัติแจ้งเตือนของแอปที่ล็อกใน Notification Vault (ปิดไว้เป็นค่าเริ่มต้น)</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Install Unknown Apps</strong><br><code>REQUEST_INSTALL_PACKAGES</code></td>
+                  <td data-i18n="p3_desc">ติดตั้งอัปเดต APK ที่ตรวจลายเซ็น SHA-256 แล้วจาก GitHub Releases ภายในแอป</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Biometrics</strong><br><code>Device Credential</code></td>
+                  <td data-i18n="p4_desc">ยืนยันตัวตนด้วยลายนิ้วมือ ใบหน้า หรือรหัสเครื่องสำหรับ Protected Apps และ Vault</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Accessibility / Device Admin</strong></td>
+                  <td data-i18n="p5_desc">สั่งล็อกหน้าจอผ่านท่าทาง (Gestures) หรือการเขย่าเครื่อง (Shake to Action)</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Special Use Foreground</strong><br><code>Caffeine Tile</code></td>
+                  <td data-i18n="p6_desc">เปิดหน้าจอค้างไว้ระหว่างที่ผู้ใช้เปิดไทล์ Caffeine บนแถบตั้งค่าด่วน และปิดอัตโนมัติเมื่อล็อกจอ</td>
+                  <td><span class="status-pill status-opt" data-i18n="status_opt">ทางเลือก</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Flashlight &amp; Background Cleanup</strong></td>
+                  <td data-i18n="p7_desc">เปิดไฟฉายจากแถบข้าง/เขย่าเครื่อง และเคลียร์โปรเซสเมื่อผู้ใช้กด Boost RAM</td>
+                  <td><span class="status-pill status-auto" data-i18n="status_auto">อัตโนมัติ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. Download & Setup Section ─────────────────────────────────── -->
+    <section id="download" class="section" tabindex="-1">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-intro">
+            <div class="aura-badge" style="inline-size:84px;block-size:84px;" aria-hidden="true">
+              <svg class="aura-svg" viewBox="0 0 108 108">
+                <use href="#aura-scallop-path" class="aura-outer" style="fill:color-mix(in oklab,var(--md-surface-lowest) 32%,transparent)"></use>
+              </svg>
+              <div class="aura-icon-box" style="inline-size:56px;block-size:56px;border-radius:18px;">
+                <svg><use href="#icon-zx"></use></svg>
+              </div>
+            </div>
+            <h2 data-i18n="dl_title">พร้อมใช้งาน ZX Launcher v16.6.0</h2>
+            <p data-i18n="dl_desc">ติดตั้งแยกจาก Lawnchair ได้อย่างปลอดภัยด้วยแพ็กเกจเฉพาะ com.zzxxzzxxzx.zxlauncher และเปิดใช้งาน First-Run Setup Wizard 30 วินาที</p>
+            <div class="download-meta">ZXLauncher.16.apk • Android 8.0+ (API 26+) • Apache 2.0</div>
+            <div class="hero-actions">
+              <a class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
+                </svg>
+                <span data-i18n="dl_btn_release">ไปที่ GitHub Releases</span>
+              </a>
+              <button class="btn btn-outlined" id="open-changelog-btn-2" type="button" command="show-modal" commandfor="changelog-dialog" style="background:color-mix(in oklab,var(--md-surface-lowest) 68%,transparent);color:var(--md-on-surface);" data-i18n="dl_btn_notes">อ่าน Release Notes</button>
+            </div>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item reveal" style="--stagger:0">
+              <span class="step-num">1</span>
+              <div>
+                <strong data-i18n="s1_title">ดาวน์โหลดไฟล์ APK</strong>
+                <span data-i18n="s1_desc">รับไฟล์ ZXLauncher.16.apk ล่าสุดจากหน้า GitHub Releases</span>
+              </div>
+            </li>
+            <li class="step-item reveal" style="--stagger:1">
+              <span class="step-num">2</span>
+              <div>
+                <strong data-i18n="s2_title">ติดตั้งลงบนอุปกรณ์</strong>
+                <span data-i18n="s2_desc">รองรับ Android 8.0 (API 26) ขึ้นไป และรองรับ Dynamic Color บน Android 12+</span>
+              </div>
+            </li>
+            <li class="step-item reveal" style="--stagger:2">
+              <span class="step-num">3</span>
+              <div>
+                <strong data-i18n="s3_title">ตั้งเป็นหน้าจอหลักเริ่มต้น</strong>
+                <span data-i18n="s3_desc">ไปที่ การตั้งค่า → แอป → แอปเริ่มต้น → แอปหน้าแรก แล้วเลือก ZX Launcher</span>
+              </div>
+            </li>
+            <li class="step-item reveal" style="--stagger:3">
+              <span class="step-num">4</span>
+              <div>
+                <strong data-i18n="s4_title">เลือกเปิดเฉพาะสิทธิ์ที่ต้องการ</strong>
+                <span data-i18n="s4_desc">ปรับโหมดเริ่มต้นผ่าน Setup Wizard 4 ขั้นตอน แล้วสนุกกับลอนเชอร์ของคุณ</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="site-logo" style="font-size:1rem;">
+          <span class="site-logo-mark" style="inline-size:30px;block-size:30px;border-radius:10px;" aria-hidden="true">
+            <svg><use href="#icon-zx"></use></svg>
+          </span>
+          <span>ZX Launcher</span>
+        </div>
+        <p data-i18n="footer_credits">
+          พัฒนาต่อยอดจาก Lawnchair 16 (16-dev) และ AOSP Launcher3 • ดูแลโดย zzxxzzxxzx • สัญญาอนุญาต Apache License 2.0
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/zzxxzzxxzx/ZX-Launcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/zzxxzzxxzx/ZX-Launcher/blob/Version-16/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/zzxxzzxxzx/ZX-Launcher/blob/Version-16/LICENSE.txt" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Changelog & Release Notes -->
+  <dialog id="changelog-dialog" closedby="any" aria-labelledby="changelog-title">
+    <div class="dialog-head">
+      <h1 id="changelog-title" data-i18n="cl_dialog_title">บันทึกการเปลี่ยนแปลง ZX Launcher</h1>
+      <button class="icon-btn" id="close-changelog-x" type="button" command="close" commandfor="changelog-dialog" aria-label="ปิดหน้าต่าง" data-i18n-aria="btn_close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.6.0 (Pre-release)</h2>
+          <span class="cl-date">2026-12-24</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1660_1">Mindful Launch: พักหายใจ 3s / 5s / 8s / 10s ก่อนเปิดแอปที่เลือก พร้อมตัวนับรายวันและสิทธิ์ผ่าน 5 / 15 นาที</li>
+          <li data-i18n="cl_1660_2">ZX Smart Routines: อัตโนมัติตามช่วงเวลา การชาร์จ และแบตต่ำ เพื่อสลับ Preset, Focus และ Mindful</li>
+          <li data-i18n="cl_1660_3">Quick Command Palette อัปเกรด: คำนวณ %/ส่วนลด, หารบิล EN/TH, แปลงสกุลเงินออฟไลน์, Quick Actions และ Search Pill trigger</li>
+          <li data-i18n="cl_1660_4">ZX Smart Stack Widget (วิดเจ็ตที่ 13) รวม 6 การ์ดพร้อม Smart Context อัตโนมัติ</li>
+          <li data-i18n="cl_1660_5">First-Run Setup Wizard 4 ขั้นตอน, JVM Unit Tests บน CI และซิงก์ต้นน้ำ Lawnchair 16-dev 16 commits</li>
+        </ul>
+      </article>
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.5.2</h2>
+          <span class="cl-date">2026-12-22</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1652_1">จัดลำดับความสำคัญ Themed Icons พร้อมรองรับไอคอน Monochrome ย้อนหลัง Android 12L ลงมา</li>
+          <li data-i18n="cl_1652_2">หน้าต่าง Customize Folder พร้อมสวิตช์ Cover Mode และ Room checkpoint ก่อนสำรองข้อมูล</li>
+        </ul>
+      </article>
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.5.1</h2>
+          <span class="cl-date">2026-12-20</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1651_1">เสริมความปลอดภัย Fail-closed APK signature, .zxbackup v2 streaming crypto และ ZxSecurityGate</li>
+          <li data-i18n="cl_1651_2">แปลภาษาไทยครบถ้วนใน values-th และปรับปรุงการเข้าถึง TalkBack ทั้ง 12 วิดเจ็ตเดิม</li>
+        </ul>
+      </article>
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.5.0</h2>
+          <span class="cl-date">2026-12-18</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1650_1">เปิดตัว Quick Command Palette, Pinned Snippets, Offline QR Share และ One-Tap Preset Modes</li>
+          <li data-i18n="cl_1650_2">เพิ่ม Security Log, Panic Lock และ 3 วิดเจ็ตใหม่ (Screen Time, Habit, Now Playing)</li>
+        </ul>
+      </article>
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.4.9</h2>
+          <span class="cl-date">2026-12-17</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1649_1">ยกเครื่องดีไซน์ Material 3 Expressive &amp; ZXMotionSpecs ทั่วทั้งแอป พร้อมการ์ด 28dp และ aura หมุนในหน้า About</li>
+        </ul>
+      </article>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-tonal btn-sm" id="close-changelog-btn" type="button" command="close" commandfor="changelog-dialog" data-i18n="btn_close">ปิด</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

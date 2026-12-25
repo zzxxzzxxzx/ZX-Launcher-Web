@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none" role="img" aria-label="ZX Launcher">
+  <defs>
+    <linearGradient id="zx-g1" gradientUnits="userSpaceOnUse" x1="24" y1="35" x2="84" y2="73">
+      <stop offset="0" stop-color="#38BDF8" />
+      <stop offset="0.5" stop-color="#1E90FF" />
+      <stop offset="1" stop-color="#1565C0" />
+    </linearGradient>
+    <linearGradient id="zx-g2" gradientUnits="userSpaceOnUse" x1="24" y1="73" x2="51" y2="45">
+      <stop offset="0" stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#1E90FF" />
+    </linearGradient>
+    <linearGradient id="zx-g3" gradientUnits="userSpaceOnUse" x1="24" y1="73" x2="84" y2="35">
+      <stop offset="0" stop-color="#1E90FF" />
+      <stop offset="1" stop-color="#1565C0" />
+    </linearGradient>
+  </defs>
+  <path d="M24,35 L48,35 C54,35 58,38 62,44 L84,73 L75,73 L55,47 C52,43 49,41 44,41 L30,41 C26.5,41 24,38.5 24,35 Z" fill="url(#zx-g1)" />
+  <path d="M24,73 L43,45 L51,45 L32,73 Z" fill="url(#zx-g2)" />
+  <path d="M24,73 L48,73 C54,73 58,70 62,64 L84,35 L75,35 L55,61 C52,65 49,67 44,67 L28,67 Z" fill="url(#zx-g3)" />
+</svg>

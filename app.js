@@ -898,7 +898,7 @@ function buildPresetRecipeFromStudio() {
     bi: Math.max(0, Math.min(100, Math.round(Number(blurIntensityEl?.value || 45)))),
     em: Boolean(motionEl?.checked),
     sb: Boolean(batteryEl?.checked),
-    wr: refreshEl?.value || "smart",
+    wr: refreshEl?.value || "smart_screen_on",
     ws: activeSurfaceBtn?.dataset.surfaceStyle || "surface_tonal"
   };
 }

@@ -5,7 +5,7 @@
 <h1 align="center">ZX Launcher Website</h1>
 
 <p align="center">
-  <strong>Official Google Material 3 Expressive showcase website for <a href="https://github.com/zzxxzzxxzx/ZX-Launcher">ZX Launcher v16.7.0</a>.</strong><br />
+  <strong>Official Google Material 3 Expressive showcase website for <a href="https://github.com/zzxxzzxxzx/ZX-Launcher">ZX Launcher v16.7.2</a>.</strong><br />
   <em>เว็บไซต์ทางการแนะนำแอป ZX Launcher สไตล์ Google Material 3 Expressive (รองรับภาษาไทยและอังกฤษ)</em>
 </p>
 

@@ -18,11 +18,11 @@
     } catch (_) {}
   </script>
   <title>ZX Launcher — ลอนเชอร์ Android สไตล์ Material 3 Expressive</title>
-  <meta name="description" content="ZX Launcher v16.6.0 ลอนเชอร์ Android สไตล์มินิมอลที่ครบเครื่องทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว, Mindful Launch, ZX Smart Routines และความเป็นส่วนตัวระดับสูง พัฒนาต่อยอดจาก Lawnchair 16">
+  <meta name="description" content="ZX Launcher v16.7.0 ลอนเชอร์ Android สไตล์มินิมอลที่ครบเครื่องทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว 5 สไตล์พื้นผิว, Focus Session, Smart Routines 2.0, Command Palette 2.0, Notification Digest และความเป็นส่วนตัวระดับสูง พัฒนาต่อยอดจาก Lawnchair 16">
   <link rel="icon" type="image/svg+xml" href="assets/zx-icon.svg">
   <link rel="apple-touch-icon" href="assets/zx-icon.png">
   <meta property="og:title" content="ZX Launcher — Material 3 Expressive Android Launcher">
-  <meta property="og:description" content="ZX Launcher v16.6.0 combines Lawnchair 16 &amp; AOSP Launcher3 with Material 3 Expressive UI, Edge Glow, 13 native widgets, Command Palette, Mindful Launch, and Smart Routines.">
+  <meta property="og:description" content="ZX Launcher v16.7.0 combines Lawnchair 16 &amp; AOSP Launcher3 with Material 3 Expressive widgets (5 surface styles), Focus Session, Smart Routines 2.0, Command Palette 2.0, Notification Digest, and Preset Recipes QR.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/">
   <meta property="og:image" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/assets/zx-icon.png">
@@ -90,7 +90,9 @@
           <li><a href="#overview" data-i18n="nav_overview">ภาพรวม</a></li>
           <li><a href="#features" data-i18n="nav_features">ฟีเจอร์</a></li>
           <li><a href="#widgets" data-i18n="nav_widgets">13 วิดเจ็ต</a></li>
+          <li><a href="#studio" data-i18n="nav_studio">สตูดิโอพรีเซต</a></li>
           <li><a href="#privacy" data-i18n="nav_privacy">ความเป็นส่วนตัว</a></li>
+          <li><a href="#guide" data-i18n="nav_guide">คู่มือติดตั้ง</a></li>
           <li><a href="#download" data-i18n="nav_download">ดาวน์โหลด</a></li>
         </ul>
       </nav>
@@ -193,21 +195,21 @@
           <h1 class="hero-title hero-enter" style="--hero-delay:80ms" data-i18n="hero_title">หน้าจอหลัก Android ที่สวย ลื่น และใส่ใจทุกจังหวะ</h1>
 
           <p class="hero-desc hero-enter" style="--hero-delay:150ms" data-i18n="hero_desc">
-            ZX Launcher v16.6.0 ผสานจุดแข็งเต็มรูปแบบของ Lawnchair 16 และ AOSP Launcher3 (ตารางไอคอนยืดหยุ่น จอพับ Icon Packs ฟอนต์กำหนดเอง Smartspace ผู้ให้บริการค้นหากว่า 20 ราย และ Gestures) เข้ากับความสามารถเฉพาะของ ZX Launcher ทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว, Command Palette, Mindful Launch, Smart Routines และ Privacy Hub
+            ZX Launcher v16.7.0 ผสานจุดแข็งเต็มรูปแบบของ Lawnchair 16 และ AOSP Launcher3 (ตารางไอคอนยืดหยุ่น จอพับ Icon Packs ฟอนต์กำหนดเอง Smartspace ผู้ให้บริการค้นหากว่า 20 ราย และ Gestures) เข้ากับความสามารถเฉพาะของ ZX Launcher ทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว 5 สไตล์พื้นผิว, Focus Session, Smart Routines 2.0, Command Palette 2.0, Notification Digest และ Preset Recipes QR
           </p>
 
           <div class="hero-actions hero-enter" style="--hero-delay:220ms">
-            <a class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
+            <a id="hero-download-btn" class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
               </svg>
-              <span data-i18n="cta_download">ดาวน์โหลด v16.6.0 APK</span>
+              <span id="hero-download-label" data-i18n="cta_download">ดาวน์โหลด v16.7.0 APK</span>
             </a>
-            <a class="btn btn-tonal" href="#features">
+            <a class="btn btn-tonal" href="#studio">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
+                <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.1 0 3.7-1.7 3.7-3.8C21 6.7 17 3 12 3Z"/>
               </svg>
-              <span data-i18n="cta_explore">สำรวจฟีเจอร์เด่น</span>
+              <span data-i18n="cta_studio">ลอง Preset Studio</span>
             </a>
             <a class="btn btn-outlined" href="https://github.com/zzxxzzxxzx/ZX-Launcher" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -220,7 +222,7 @@
           <div class="assist-chips hero-enter" style="--hero-delay:290ms">
             <span class="chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-              <span data-i18n="chip_version">v16.6.0 Pre-release</span>
+              <span id="hero-version-chip" data-i18n="chip_version">v16.7.0 Pre-release</span>
             </span>
             <span class="chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/></svg>
@@ -318,7 +320,7 @@
                       <span class="phone-app-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
                       </span>
-                      <span>v16.6</span>
+                      <span>v16.7</span>
                     </div>
                   </div>
                 </div>
@@ -527,10 +529,10 @@
         <!-- Spotlight #13: ZX Smart Stack (Auto-animated showcase) -->
         <div class="widget-spotlight reveal">
           <div style="display:grid;gap:12px;justify-items:start;">
-            <span class="chip" style="background:var(--md-surface-lowest);border-color:transparent;" data-i18n="wid_new_badge">ใหม่ใน v16.6.0 • วิดเจ็ตที่ 13</span>
+            <span class="chip" style="background:var(--md-surface-lowest);border-color:transparent;" data-i18n="wid_new_badge">อัปเกรดใน v16.7.0 • Material 3 + 8 การ์ด</span>
             <h3>ZX Smart Stack</h3>
             <p data-i18n="wid_stack_desc">
-              รวม 6 การ์ดไว้ในวิดเจ็ตเดียว ทั้ง Glance, Now Playing, Battery, Screen Time, Calendar และ Quick Note พร้อมโหมด Smart Context สลับตามช่วงเวลาและการชาร์จอัตโนมัติ
+              รวม 8 การ์ดไว้ในวิดเจ็ตเดียว ทั้ง Glance, Now Playing, Battery, Screen Time, Calendar, Quick Note, Habit &amp; Countdown และ Focus Timer พร้อม 5 สไตล์พื้นผิว Material 3 เลือกเปิดและจัดลำดับการ์ดได้เอง
             </p>
           </div>
 
@@ -714,14 +716,159 @@
           <article class="widget-card reveal" style="--stagger:0" data-cat="time wellbeing tools">
             <div class="widget-preview tone-primary">
               <span class="w-sub" style="font-weight:700;">SMART STACK</span>
-              <div class="w-big">6-in-1</div>
-              <div class="w-sub">Auto context switching</div>
+              <div class="w-big">8-in-1</div>
+              <div class="w-sub">Customizable &amp; Auto Context</div>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>ZX Smart Stack</h3><span class="widget-num">#13</span></div>
-              <p data-i18n="w13_desc">รวม 6 การ์ดสำคัญไว้ในการ์ดเดียวสลับตามบริบทอัตโนมัติ</p>
+              <p data-i18n="w13_desc">รวม 8 การ์ดสำคัญ เลือกเปิด-ปิดและจัดลำดับได้ พร้อมสลับตามบริบทอัตโนมัติ</p>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3.5 Interactive Material 3 Edge Glow & Preset Studio ─────────── -->
+    <section id="studio" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="studio_eyebrow">Eco Bridge • Live QR</span>
+          <h2 class="section-title" data-i18n="studio_title">Material 3 Edge Glow &amp; Preset Studio</h2>
+          <p class="section-subtitle" data-i18n="studio_subtitle">
+            ออกแบบพรีเซตแสงขอบจอ, เบลอพื้นหลัง และสไตล์วิดเจ็ต Material 3 บนเว็บ แล้วสแกน QR เพื่อนำเข้า ZX Launcher ได้ทันทีโดยไม่ต้องใช้เซิร์ฟเวอร์
+          </p>
+        </div>
+
+        <div class="studio-grid reveal">
+          <form class="studio-controls" id="studio-form" autocomplete="off">
+            <div class="studio-field">
+              <label for="studio-name" data-i18n="studio_name_label">ชื่อพรีเซต</label>
+              <input id="studio-name" class="studio-input" type="text" maxlength="40" value="My Expressive Setup" />
+            </div>
+
+            <div class="studio-row-2">
+              <div class="studio-field">
+                <label class="studio-check" for="studio-glow-enabled">
+                  <input id="studio-glow-enabled" type="checkbox" checked />
+                  <span data-i18n="studio_glow_enable">เปิด Edge Glow</span>
+                </label>
+              </div>
+              <div class="studio-field">
+                <label class="studio-check" for="studio-blur-enabled">
+                  <input id="studio-blur-enabled" type="checkbox" checked />
+                  <span data-i18n="studio_blur_enable">เปิดเบลอพื้นหลัง</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="studio-row-2">
+              <div class="studio-field">
+                <label for="studio-glow-style" data-i18n="studio_glow_style">รูปแบบแสงขอบจอ</label>
+                <select id="studio-glow-style" class="studio-select">
+                  <option value="AMBIENT_BLOOM">Ambient Bloom</option>
+                  <option value="AURORA_SWEEP">Aurora Sweep</option>
+                  <option value="RIPPLE_PULSE">Ripple Pulse</option>
+                </select>
+              </div>
+              <div class="studio-field">
+                <label for="studio-color-mode" data-i18n="studio_color_mode">โหมดสี</label>
+                <select id="studio-color-mode" class="studio-select">
+                  <option value="SYSTEM_DYNAMIC">System Dynamic (Material You)</option>
+                  <option value="PRESET">Color Preset</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studio-field">
+              <span class="studio-label-text" data-i18n="studio_color_preset">ชุดสี Edge Glow</span>
+              <div class="studio-swatches" role="group" data-i18n-aria="studio_color_preset" aria-label="ชุดสี Edge Glow">
+                <button type="button" class="studio-swatch" data-glow-preset="CYBER_BLUE" aria-pressed="true">Cyber Blue</button>
+                <button type="button" class="studio-swatch" data-glow-preset="NEON_AURORA" aria-pressed="false">Neon Aurora</button>
+                <button type="button" class="studio-swatch" data-glow-preset="SUNSET_GOLD" aria-pressed="false">Sunset Gold</button>
+                <button type="button" class="studio-swatch" data-glow-preset="EMERALD_MIST" aria-pressed="false">Emerald Mist</button>
+                <button type="button" class="studio-swatch" data-glow-preset="SAKURA_GLOW" aria-pressed="false">Sakura Glow</button>
+                <button type="button" class="studio-swatch" data-glow-preset="RGB_RAINBOW" aria-pressed="false">RGB Rainbow</button>
+              </div>
+            </div>
+
+            <div class="studio-row-2">
+              <div class="studio-field slider-field">
+                <div class="slider-head">
+                  <label for="studio-glow-width" data-i18n="studio_glow_width">ความหนาแสงขอบจอ</label>
+                  <output id="studio-glow-width-out" for="studio-glow-width">5.0dp</output>
+                </div>
+                <input id="studio-glow-width" class="m3-slider" type="range" min="2" max="12" step="0.5" value="5" aria-valuetext="5.0 dp" />
+              </div>
+              <div class="studio-field slider-field">
+                <div class="slider-head">
+                  <label for="studio-blur-intensity" data-i18n="studio_blur_intensity">ระดับความเบลอ</label>
+                  <output id="studio-blur-intensity-out" for="studio-blur-intensity">45%</output>
+                </div>
+                <input id="studio-blur-intensity" class="m3-slider" type="range" min="0" max="100" step="5" value="45" aria-valuetext="45 percent" />
+              </div>
+            </div>
+
+            <div class="studio-field">
+              <span class="studio-label-text" data-i18n="studio_widget_surface">สไตล์พื้นผิววิดเจ็ต Material 3</span>
+              <div class="studio-swatches" role="group" data-i18n-aria="studio_widget_surface" aria-label="สไตล์พื้นผิววิดเจ็ต Material 3">
+                <button type="button" class="studio-swatch" data-surface-style="surface_tonal" aria-pressed="true">Tonal</button>
+                <button type="button" class="studio-swatch" data-surface-style="primary_tonal" aria-pressed="false">Primary</button>
+                <button type="button" class="studio-swatch" data-surface-style="secondary_tonal" aria-pressed="false">Secondary</button>
+                <button type="button" class="studio-swatch" data-surface-style="tertiary_tonal" aria-pressed="false">Tertiary</button>
+                <button type="button" class="studio-swatch" data-surface-style="outlined_glass" aria-pressed="false">Outlined</button>
+              </div>
+            </div>
+
+            <div class="studio-row-2">
+              <div class="studio-field">
+                <label for="studio-refresh" data-i18n="studio_refresh_label">ความถี่อัปเดตวิดเจ็ต</label>
+                <select id="studio-refresh" class="studio-select">
+                  <option value="smart">Smart (Screen-On)</option>
+                  <option value="15m">15 min</option>
+                  <option value="30m">30 min</option>
+                  <option value="60m">60 min</option>
+                  <option value="manual">Manual Only</option>
+                </select>
+              </div>
+              <div class="studio-field studio-toggles-inline">
+                <label class="studio-check" for="studio-motion">
+                  <input id="studio-motion" type="checkbox" checked />
+                  <span data-i18n="studio_motion_enable">Expressive Motion</span>
+                </label>
+                <label class="studio-check" for="studio-battery">
+                  <input id="studio-battery" type="checkbox" checked />
+                  <span data-i18n="studio_battery_enable">Smart Battery Saver</span>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <div class="studio-output">
+            <div class="studio-preview-frame" id="studio-preview-frame" aria-hidden="true">
+              <div class="studio-preview-glow" id="studio-preview-glow"></div>
+              <div class="studio-preview-widget" id="studio-preview-widget">
+                <span class="studio-preview-eyebrow" id="studio-preview-style-label">TONAL</span>
+                <strong id="studio-preview-name">My Expressive Setup</strong>
+                <span id="studio-preview-meta">Ambient Bloom • 5.0dp • Blur 45%</span>
+              </div>
+            </div>
+
+            <div class="studio-qr-card">
+              <div class="studio-qr-box" id="studio-qr-box"></div>
+              <div class="studio-qr-meta">
+                <p data-i18n="studio_qr_hint">สแกนด้วยกล้องหรือวางลิงก์ใน ZX Launcher → Preset Modes → Import Recipe</p>
+                <input id="studio-recipe-link" class="studio-link-input" type="text" readonly aria-label="Preset recipe deep link" />
+                <div class="studio-actions">
+                  <a id="studio-open-link" class="btn btn-filled btn-sm" href="zxlauncher://import-preset" data-i18n="studio_open_app">เปิดใน ZX Launcher</a>
+                  <span class="copy-control">
+                    <button id="studio-copy-btn" class="btn btn-tonal btn-sm" type="button" command="--copy" commandfor="studio-recipe-link" data-i18n="studio_copy_link">คัดลอกลิงก์</button>
+                    <span class="tip" id="studio-copy-tip" role="status" aria-live="polite" aria-atomic="true"></span>
+                  </span>
+                  <button id="studio-download-btn" class="btn btn-outlined btn-sm" type="button" data-i18n="studio_download_file">ดาวน์โหลด .zxpreset</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -777,7 +924,7 @@
               <h3 style="font-size:1.12rem;" data-i18n="perm_table_title">ตารางสรุปสิทธิ์ที่แอปใช้งาน</h3>
               <p style="font-size:0.86rem;color:var(--md-on-surface-variant);" data-i18n="perm_table_sub">โปร่งใส ชัดเจน ไม่มีบริการแอบทำงาน</p>
             </div>
-            <button class="btn btn-tonal btn-sm" id="open-changelog-btn" type="button" command="show-modal" commandfor="changelog-dialog" data-i18n="btn_view_changelog">ดูบันทึกการอัปเดต v16.6.0</button>
+            <button class="btn btn-tonal btn-sm" id="open-changelog-btn" type="button" command="show-modal" commandfor="changelog-dialog" data-i18n="btn_view_changelog">ดูบันทึกการอัปเดต v16.7.0</button>
           </div>
           <div class="table-scroll">
             <table class="perm-table">
@@ -831,6 +978,47 @@
       </div>
     </section>
 
+    <!-- ── 4.5 Install & OEM Troubleshooting Guide (Native Accordion) ───── -->
+    <section id="guide" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="guide_eyebrow">ช่วยเหลือ &amp; แก้ปัญหา</span>
+          <h2 class="section-title" data-i18n="guide_title">คู่มือการติดตั้งและตั้งค่าเฉพาะแบรนด์</h2>
+          <p class="section-subtitle" data-i18n="guide_subtitle">
+            รวมวิธีแก้สิทธิ์ที่ถูกจำกัดบน Android 13–15, ปิดการฆ่าแอปเบื้องหลัง และการนำเข้าพรีเซตอย่างปลอดภัย
+          </p>
+          <button id="guide-toggle-all" class="btn btn-tonal btn-sm" type="button" aria-expanded="false" aria-controls="guide-accordion" data-i18n="guide_expand_all">เปิดทุกหัวข้อ</button>
+        </div>
+
+        <div id="guide-accordion" class="accordion reveal">
+          <details>
+            <summary><span data-i18n="guide_q1_title">Android 13–15: การตั้งค่าที่ถูกจำกัด (Restricted Settings)</span></summary>
+            <div class="accordion-body">
+              <p data-i18n="guide_q1_body">เมื่อติดตั้ง APK จาก GitHub โดยตรง ระบบอาจล็อกสิทธิ์ Accessibility หรือ Notification Access ไว้ชั่วคราว ให้ไปที่ การตั้งค่า → แอป → ZX Launcher → กดจุดสามจุดมุมขวาบน → อนุญาตการตั้งค่าที่ถูกจำกัด (Allow restricted settings) แล้วจึงกลับมาเปิดสิทธิ์ที่ต้องการ</p>
+            </div>
+          </details>
+          <details>
+            <summary><span data-i18n="guide_q2_title">Xiaomi / Samsung / OPPO / Realme / Vivo / OnePlus: ป้องกันแอปถูกปิด</span></summary>
+            <div class="accordion-body">
+              <p data-i18n="guide_q2_body">หากวิดเจ็ตหยุดอัปเดต Focus Session ถูกตัด หรือ Notification Digest ไม่แจ้งเตือน ให้ตั้งค่าแบตเตอรี่ของ ZX Launcher เป็น ไม่จำกัด (Unrestricted) เปิด Autostart บน HyperOS/ColorOS/FuntouchOS และล็อกแอปในหน้า Recents เฉพาะเมื่อต้องการความต่อเนื่อง</p>
+            </div>
+          </details>
+          <details>
+            <summary><span data-i18n="guide_q3_title">ตรวจสอบ SHA-256 และการสำรองข้อมูล .zxbackup v2</span></summary>
+            <div class="accordion-body">
+              <p data-i18n="guide_q3_body">ตัวอัปเดตในแอปตรวจสอบลายเซ็น APK และ SHA-256 แบบ Fail-closed เสมอก่อนติดตั้ง และไฟล์ .zxbackup v2 รองรับการเข้ารหัสแบบสตรีมมิงพร้อมเก็บรวม Layout, Widgets, Smart Routines และประวัติ Focus Session</p>
+            </div>
+          </details>
+          <details>
+            <summary><span data-i18n="guide_q4_title">การแชร์และนำเข้าพรีเซตจาก Preset Studio (QR / .zxpreset)</span></summary>
+            <div class="accordion-body">
+              <p data-i18n="guide_q4_body">ลิงก์ zxlauncher://import-preset?data=ZXP1_... และไฟล์ .zxpreset เก็บเฉพาะค่าตกแต่งหน้าจอ (ไม่มีข้อมูลส่วนตัวหรือสิทธิ์ใดๆ) และทุกการนำเข้าจะเปิดหน้ายืนยันพรีวิวให้ผู้ใช้เลือก Apply หรือ Save Only ด้วยตนเองเสมอ</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ── 5. Download & Setup Section ─────────────────────────────────── -->
     <section id="download" class="section" tabindex="-1">
       <div class="container">
@@ -844,11 +1032,11 @@
                 <svg><use href="#icon-zx"></use></svg>
               </div>
             </div>
-            <h2 data-i18n="dl_title">พร้อมใช้งาน ZX Launcher v16.6.0</h2>
+            <h2 id="dl-title" data-i18n="dl_title">พร้อมใช้งาน ZX Launcher v16.7.0</h2>
             <p data-i18n="dl_desc">ติดตั้งแยกจาก Lawnchair ได้อย่างปลอดภัยด้วยแพ็กเกจเฉพาะ com.zzxxzzxxzx.zxlauncher และเปิดใช้งาน First-Run Setup Wizard 30 วินาที</p>
-            <div class="download-meta">ZXLauncher.16.apk • Android 8.0+ (API 26+) • Apache 2.0</div>
+            <div class="download-meta" id="dl-meta">ZXLauncher.16.apk • Android 8.0+ (API 26+) • Apache 2.0</div>
             <div class="hero-actions">
-              <a class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
+              <a id="dl-release-btn" class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
                 </svg>
@@ -926,7 +1114,21 @@
         </svg>
       </button>
     </div>
-    <div class="dialog-body">
+    <div class="dialog-body" id="changelog-dialog-body">
+      <article class="cl-version">
+        <div class="cl-version-head">
+          <h2>v16.7.0 (Pre-release)</h2>
+          <span class="cl-date">2026-12-27</span>
+        </div>
+        <ul>
+          <li data-i18n="cl_1670_1">ยกเครื่องวิดเจ็ตทั้ง 13 ตัวเป็น Material 3 Expressive พร้อม 5 สไตล์พื้นผิว นาฬิกาเข็ม 12 แฉก และ ZX Smart Stack 8-in-1</li>
+          <li data-i18n="cl_1670_2">Focus Session / Deep Work Timer พร้อม QS Tile, Edge Sidebar tile และกราฟ Focus Minutes ใน Weekly Insights</li>
+          <li data-i18n="cl_1670_3">ZX Smart Routines 2.0: เพิ่มทริกเกอร์ Bluetooth Audio &amp; Manual, สลับ Layout Profile และคืนค่าสถานะเดิม</li>
+          <li data-i18n="cl_1670_4">Quick Command Palette 2.0: คำสั่ง note/todo/focus/mode/profile, ค้นหาคลิปบอร์ด/ช็อตคัต และ Custom Aliases</li>
+          <li data-i18n="cl_1670_5">Scheduled Notification Digest &amp; Shareable Preset Recipes (ZXP1_ / .zxpreset / Offline QR v1–14)</li>
+          <li data-i18n="cl_1670_6">ศูนย์รวม Icon Swipe Actions, 5 ZX Gestures ใหม่, 111 คำแปล EN/TH และ CI Quality Gates พร้อม 10 ชุดทดสอบ</li>
+        </ul>
+      </article>
       <article class="cl-version">
         <div class="cl-version-head">
           <h2>v16.6.0 (Pre-release)</h2>

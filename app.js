@@ -3,6 +3,8 @@
    Pure Vanilla JS • Zero Dependencies • Smooth Material 3 Expressive Motion
    ========================================================================== */
 
+import { renderQrSvg, MAX_QR_UTF8_BYTES } from "./qr.js";
+
 const I18N = {
   th: {
     skip_link: "ข้ามไปยังเนื้อหาหลัก",
@@ -11,7 +13,9 @@ const I18N = {
     nav_overview: "ภาพรวม",
     nav_features: "ฟีเจอร์",
     nav_widgets: "13 วิดเจ็ต",
+    nav_studio: "สตูดิโอพรีเซต",
     nav_privacy: "ความเป็นส่วนตัว",
+    nav_guide: "คู่มือติดตั้ง",
     nav_download: "ดาวน์โหลด",
     lang_switch_aria: "สลับภาษาเป็นอังกฤษ",
     theme_btn_aria: "ปรับแต่งธีม Material You",
@@ -28,11 +32,12 @@ const I18N = {
     seed_sakura: "Sakura Coral",
     cta_download_short: "ดาวน์โหลด APK",
     hero_title: "หน้าจอหลัก Android ที่สวย ลื่น และใส่ใจทุกจังหวะ",
-    hero_desc: "ZX Launcher v16.6.0 ผสานจุดแข็งเต็มรูปแบบของ Lawnchair 16 และ AOSP Launcher3 (ตารางไอคอนยืดหยุ่น จอพับ Icon Packs ฟอนต์กำหนดเอง Smartspace ผู้ให้บริการค้นหากว่า 20 ราย และ Gestures) เข้ากับความสามารถเฉพาะของ ZX Launcher ทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว, Command Palette, Mindful Launch, Smart Routines และ Privacy Hub",
-    cta_download: "ดาวน์โหลด v16.6.0 APK",
+    hero_desc: "ZX Launcher v16.7.0 ผสานจุดแข็งเต็มรูปแบบของ Lawnchair 16 และ AOSP Launcher3 (ตารางไอคอนยืดหยุ่น จอพับ Icon Packs ฟอนต์กำหนดเอง Smartspace ผู้ให้บริการค้นหากว่า 20 ราย และ Gestures) เข้ากับความสามารถเฉพาะของ ZX Launcher ทั้ง Material 3 Expressive, Edge Glow, 13 วิดเจ็ตในตัว 5 สไตล์พื้นผิว, Focus Session, Smart Routines 2.0, Command Palette 2.0, Notification Digest และ Preset Recipes QR",
+    cta_download: "ดาวน์โหลด v16.7.0 APK",
+    cta_studio: "ลอง Preset Studio",
     cta_explore: "สำรวจฟีเจอร์เด่น",
     cta_github: "ซอร์สโค้ด GitHub",
-    chip_version: "v16.6.0 Pre-release",
+    chip_version: "v16.7.0 Pre-release",
     chip_android: "Android 8.0+ (API 26+)",
     chip_widgets: "13 วิดเจ็ตในตัว",
     phone_aria: "ภาพตัวอย่างหน้าจอหลัก ZX Launcher พร้อมแสงขอบจอ Edge Glow และ ZX Smart Stack",
@@ -72,8 +77,8 @@ const I18N = {
     wid_eyebrow: "ชุดวิดเจ็ตในตัว",
     wid_title: "13 วิดเจ็ตสไตล์ Material You",
     wid_subtitle: "ปรับความโปร่งใสตามระบบของแอป รองรับ TalkBack และสลับโหมดอัปเดตเฉพาะตอนเปิดจอเมื่อแบตเตอรี่ต่ำ",
-    wid_new_badge: "ใหม่ใน v16.6.0 • วิดเจ็ตที่ 13",
-    wid_stack_desc: "รวม 6 การ์ดไว้ในวิดเจ็ตเดียว ทั้ง Glance, Now Playing, Battery, Screen Time, Calendar และ Quick Note พร้อมโหมด Smart Context สลับตามช่วงเวลาและการชาร์จอัตโนมัติ",
+    wid_new_badge: "อัปเกรดใน v16.7.0 • Material 3 + 8 การ์ด",
+    wid_stack_desc: "รวม 8 การ์ดไว้ในวิดเจ็ตเดียว ทั้ง Glance, Now Playing, Battery, Screen Time, Calendar, Quick Note, Habit & Countdown และ Focus Timer พร้อม 5 สไตล์พื้นผิว Material 3 เลือกเปิดและจัดลำดับการ์ดได้เอง",
     wid_filter_aria: "กรองหมวดหมู่วิดเจ็ต",
     wf_all: "ทั้งหมด (13)",
     wf_time: "เวลา & Glance",
@@ -91,7 +96,41 @@ const I18N = {
     w10_desc: "เวลาหน้าจอวันนี้ แอปยอดนิยม และสวิตช์โหมดโฟกัส",
     w11_desc: "เช็กอินนิสัยประจำวันหรือนับถอยหลังวันสำคัญ",
     w12_desc: "ควบคุมเพลงพร้อมปกอัลบั้ม",
-    w13_desc: "รวม 6 การ์ดสำคัญไว้ในการ์ดเดียวสลับตามบริบทอัตโนมัติ",
+    w13_desc: "รวม 8 การ์ดสำคัญ เลือกเปิด-ปิดและจัดลำดับได้ พร้อมสลับตามบริบทอัตโนมัติ",
+    studio_eyebrow: "Eco Bridge • Live QR",
+    studio_title: "Material 3 Edge Glow & Preset Studio",
+    studio_subtitle: "ออกแบบพรีเซตแสงขอบจอ, เบลอพื้นหลัง และสไตล์วิดเจ็ต Material 3 บนเว็บ แล้วสแกน QR เพื่อนำเข้า ZX Launcher ได้ทันทีโดยไม่ต้องใช้เซิร์ฟเวอร์",
+    studio_name_label: "ชื่อพรีเซต",
+    studio_glow_enable: "เปิด Edge Glow",
+    studio_blur_enable: "เปิดเบลอพื้นหลัง",
+    studio_glow_style: "รูปแบบแสงขอบจอ",
+    studio_color_mode: "โหมดสี",
+    studio_color_preset: "ชุดสี Edge Glow",
+    studio_glow_width: "ความหนาแสงขอบจอ",
+    studio_blur_intensity: "ระดับความเบลอ",
+    studio_widget_surface: "สไตล์พื้นผิววิดเจ็ต Material 3",
+    studio_refresh_label: "ความถี่อัปเดตวิดเจ็ต",
+    studio_motion_enable: "Expressive Motion",
+    studio_battery_enable: "Smart Battery Saver",
+    studio_qr_hint: "สแกนด้วยกล้องหรือวางลิงก์ใน ZX Launcher → Preset Modes → Import Recipe",
+    studio_open_app: "เปิดใน ZX Launcher",
+    studio_copy_link: "คัดลอกลิงก์",
+    studio_download_file: "ดาวน์โหลด .zxpreset",
+    studio_copied_msg: "คัดลอกลิงก์พรีเซตแล้ว",
+    studio_qr_overflow: "ข้อมูลยาวเกินขนาด QR กรุณาลดความยาวชื่อพรีเซตหรือใช้ปุ่มคัดลอกลิงก์",
+    guide_eyebrow: "ช่วยเหลือ & แก้ปัญหา",
+    guide_title: "คู่มือการติดตั้งและตั้งค่าเฉพาะแบรนด์",
+    guide_subtitle: "รวมวิธีแก้สิทธิ์ที่ถูกจำกัดบน Android 13–15, ปิดการฆ่าแอปเบื้องหลัง และการนำเข้าพรีเซตอย่างปลอดภัย",
+    guide_expand_all: "เปิดทุกหัวข้อ",
+    guide_collapse_all: "พับทุกหัวข้อ",
+    guide_q1_title: "Android 13–15: การตั้งค่าที่ถูกจำกัด (Restricted Settings)",
+    guide_q1_body: "เมื่อติดตั้ง APK จาก GitHub โดยตรง ระบบอาจล็อกสิทธิ์ Accessibility หรือ Notification Access ไว้ชั่วคราว ให้ไปที่ การตั้งค่า → แอป → ZX Launcher → กดจุดสามจุดมุมขวาบน → อนุญาตการตั้งค่าที่ถูกจำกัด (Allow restricted settings) แล้วจึงกลับมาเปิดสิทธิ์ที่ต้องการ",
+    guide_q2_title: "Xiaomi / Samsung / OPPO / Realme / Vivo / OnePlus: ป้องกันแอปถูกปิด",
+    guide_q2_body: "หากวิดเจ็ตหยุดอัปเดต Focus Session ถูกตัด หรือ Notification Digest ไม่แจ้งเตือน ให้ตั้งค่าแบตเตอรี่ของ ZX Launcher เป็น ไม่จำกัด (Unrestricted) เปิด Autostart บน HyperOS/ColorOS/FuntouchOS และล็อกแอปในหน้า Recents เฉพาะเมื่อต้องการความต่อเนื่อง",
+    guide_q3_title: "ตรวจสอบ SHA-256 และการสำรองข้อมูล .zxbackup v2",
+    guide_q3_body: "ตัวอัปเดตในแอปตรวจสอบลายเซ็น APK และ SHA-256 แบบ Fail-closed เสมอก่อนติดตั้ง และไฟล์ .zxbackup v2 รองรับการเข้ารหัสแบบสตรีมมิงพร้อมเก็บรวม Layout, Widgets, Smart Routines และประวัติ Focus Session",
+    guide_q4_title: "การแชร์และนำเข้าพรีเซตจาก Preset Studio (QR / .zxpreset)",
+    guide_q4_body: "ลิงก์ zxlauncher://import-preset?data=ZXP1_... และไฟล์ .zxpreset เก็บเฉพาะค่าตกแต่งหน้าจอ (ไม่มีข้อมูลส่วนตัวหรือสิทธิ์ใดๆ) และทุกการนำเข้าจะเปิดหน้ายืนยันพรีวิวให้ผู้ใช้เลือก Apply หรือ Save Only ด้วยตนเองเสมอ",
     priv_eyebrow: "ความปลอดภัยและสิทธิ์",
     priv_title: "ความเป็นส่วนตัวที่คุณควบคุมได้ทุกอย่าง",
     priv_subtitle: "ทุกสิทธิ์ที่ละเอียดอ่อนเป็นทางเลือก เปิดทำงานเฉพาะเมื่อคุณเลือกใช้ และปิดการทำงานเบื้องหลังทั้งหมดเป็นค่าเริ่มต้น",
@@ -105,7 +144,7 @@ const I18N = {
     sec4_desc: "ป้องกันการจับภาพหน้าจอด้วย FLAG_SECURE ล็อกอัตโนมัติเมื่อปิดหน้าจอ และเข้ารหัส Notification Vault ด้วย AES-256-GCM",
     perm_table_title: "ตารางสรุปสิทธิ์ที่แอปใช้งาน",
     perm_table_sub: "โปร่งใส ชัดเจน ไม่มีบริการแอบทำงาน",
-    btn_view_changelog: "ดูบันทึกการอัปเดต v16.6.0",
+    btn_view_changelog: "ดูบันทึกการอัปเดต v16.7.0",
     th_perm: "สิทธิ์ / ฟีเจอร์",
     th_purpose: "วัตถุประสงค์",
     th_req: "ความจำเป็น",
@@ -118,7 +157,7 @@ const I18N = {
     p7_desc: "เปิดไฟฉายจากแถบข้าง/เขย่าเครื่อง และเคลียร์โปรเซสเมื่อผู้ใช้กด Boost RAM",
     status_opt: "ทางเลือก",
     status_auto: "อัตโนมัติ",
-    dl_title: "พร้อมใช้งาน ZX Launcher v16.6.0",
+    dl_title: "พร้อมใช้งาน ZX Launcher v16.7.0",
     dl_desc: "ติดตั้งแยกจาก Lawnchair ได้อย่างปลอดภัยด้วยแพ็กเกจเฉพาะ com.zzxxzzxxzx.zxlauncher และเปิดใช้งาน First-Run Setup Wizard 30 วินาที",
     dl_btn_release: "ไปที่ GitHub Releases",
     dl_btn_notes: "อ่าน Release Notes",
@@ -132,6 +171,12 @@ const I18N = {
     s4_desc: "ปรับโหมดเริ่มต้นผ่าน Setup Wizard 4 ขั้นตอน แล้วสนุกกับลอนเชอร์ของคุณ",
     footer_credits: "พัฒนาต่อยอดจาก Lawnchair 16 (16-dev) และ AOSP Launcher3 • ดูแลโดย zzxxzzxxzx • สัญญาอนุญาต Apache License 2.0",
     cl_dialog_title: "บันทึกการเปลี่ยนแปลง ZX Launcher",
+    cl_1670_1: "ยกเครื่องวิดเจ็ตทั้ง 13 ตัวเป็น Material 3 Expressive พร้อม 5 สไตล์พื้นผิว นาฬิกาเข็ม 12 แฉก และ ZX Smart Stack 8-in-1",
+    cl_1670_2: "Focus Session / Deep Work Timer พร้อม QS Tile, Edge Sidebar tile และกราฟ Focus Minutes ใน Weekly Insights",
+    cl_1670_3: "ZX Smart Routines 2.0: เพิ่มทริกเกอร์ Bluetooth Audio & Manual, สลับ Layout Profile และคืนค่าสถานะเดิม",
+    cl_1670_4: "Quick Command Palette 2.0: คำสั่ง note/todo/focus/mode/profile, ค้นหาคลิปบอร์ด/ช็อตคัต และ Custom Aliases",
+    cl_1670_5: "Scheduled Notification Digest & Shareable Preset Recipes (ZXP1_ / .zxpreset / Offline QR v1–14)",
+    cl_1670_6: "ศูนย์รวม Icon Swipe Actions, 5 ZX Gestures ใหม่, 111 คำแปล EN/TH และ CI Quality Gates พร้อม 10 ชุดทดสอบ",
     cl_1660_1: "Mindful Launch: พักหายใจ 3s / 5s / 8s / 10s ก่อนเปิดแอปที่เลือก พร้อมตัวนับรายวันและสิทธิ์ผ่าน 5 / 15 นาที",
     cl_1660_2: "ZX Smart Routines: อัตโนมัติตามช่วงเวลา การชาร์จ และแบตต่ำ เพื่อสลับ Preset, Focus และ Mindful",
     cl_1660_3: "Quick Command Palette อัปเกรด: คำนวณ %/ส่วนลด, หารบิล EN/TH, แปลงสกุลเงินออฟไลน์, Quick Actions และ Search Pill trigger",
@@ -152,7 +197,9 @@ const I18N = {
     nav_overview: "Overview",
     nav_features: "Features",
     nav_widgets: "13 Widgets",
+    nav_studio: "Preset Studio",
     nav_privacy: "Privacy",
+    nav_guide: "Install Guide",
     nav_download: "Download",
     lang_switch_aria: "Switch language to Thai",
     theme_btn_aria: "Customize Material You theme",
@@ -169,11 +216,12 @@ const I18N = {
     seed_sakura: "Sakura Coral",
     cta_download_short: "Download APK",
     hero_title: "The Android launcher crafted for calm, speed, and Material 3.",
-    hero_desc: "ZX Launcher v16.6.0 combines the full power of Lawnchair 16 and AOSP Launcher3 (flexible grids, foldables, Icon Packs, custom fonts, Smartspace, 20+ search providers, and gestures) with ZX Launcher's upgrades: Material 3 Expressive UI, Edge Glow, 13 native widgets, Command Palette, Mindful Launch, Smart Routines, and Privacy Hub.",
-    cta_download: "Download v16.6.0 APK",
+    hero_desc: "ZX Launcher v16.7.0 combines the full power of Lawnchair 16 and AOSP Launcher3 (flexible grids, foldables, Icon Packs, custom fonts, Smartspace, 20+ search providers, and gestures) with ZX Launcher's upgrades: Material 3 Expressive widgets (5 surface styles), Edge Glow, 13 native widgets, Focus Session, Smart Routines 2.0, Command Palette 2.0, Notification Digest, and Preset Recipes QR.",
+    cta_download: "Download v16.7.0 APK",
+    cta_studio: "Try Preset Studio",
     cta_explore: "Explore Features",
     cta_github: "GitHub Source",
-    chip_version: "v16.6.0 Pre-release",
+    chip_version: "v16.7.0 Pre-release",
     chip_android: "Android 8.0+ (API 26+)",
     chip_widgets: "13 Native Widgets",
     phone_aria: "ZX Launcher home screen preview featuring Edge Glow and ZX Smart Stack",
@@ -213,8 +261,8 @@ const I18N = {
     wid_eyebrow: "Native Widget Suite",
     wid_title: "13 Material You Widgets",
     wid_subtitle: "Hooks into the app's background transparency system, includes TalkBack labels, and switches to Screen-On Only updates on low battery.",
-    wid_new_badge: "New in v16.6.0 • Widget #13",
-    wid_stack_desc: "Cycles through Glance, Now Playing, Battery, Screen Time, Calendar, and Quick Note in one card with optional Smart Context switching.",
+    wid_new_badge: "Upgraded in v16.7.0 • Material 3 + 8 Cards",
+    wid_stack_desc: "All-in-one 8-card stack cycling Glance, Now Playing, Battery, Screen Time, Calendar, Quick Note, Habit & Countdown, and Focus Timer with 5 Material 3 surface styles and custom enable/reorder.",
     wid_filter_aria: "Filter widgets by category",
     wf_all: "All (13)",
     wf_time: "Time & Glance",
@@ -232,7 +280,41 @@ const I18N = {
     w10_desc: "Today's screen time, top apps, and Focus toggle",
     w11_desc: "Daily habit streak check-in or date countdown",
     w12_desc: "Playback controls with album art support",
-    w13_desc: "All-in-one 6-card stack with Smart Context",
+    w13_desc: "All-in-one customizable 8-card stack with reorder and Smart Context",
+    studio_eyebrow: "Eco Bridge • Live QR",
+    studio_title: "Material 3 Edge Glow & Preset Studio",
+    studio_subtitle: "Design your Edge Glow, background blur, and Material 3 widget surface style on the web, then scan the offline QR to import directly into ZX Launcher.",
+    studio_name_label: "Preset Name",
+    studio_glow_enable: "Enable Edge Glow",
+    studio_blur_enable: "Enable Background Blur",
+    studio_glow_style: "Glow Style",
+    studio_color_mode: "Color Mode",
+    studio_color_preset: "Edge Glow Color Preset",
+    studio_glow_width: "Glow Thickness",
+    studio_blur_intensity: "Blur Intensity",
+    studio_widget_surface: "Material 3 Widget Surface Style",
+    studio_refresh_label: "Widget Refresh Interval",
+    studio_motion_enable: "Expressive Motion",
+    studio_battery_enable: "Smart Battery Saver",
+    studio_qr_hint: "Scan with your camera or paste into ZX Launcher → Preset Modes → Import Recipe",
+    studio_open_app: "Open in ZX Launcher",
+    studio_copy_link: "Copy Link",
+    studio_download_file: "Download .zxpreset",
+    studio_copied_msg: "Copied preset link",
+    studio_qr_overflow: "Payload exceeds QR capacity. Shorten the preset name or use Copy Link.",
+    guide_eyebrow: "Help & Troubleshooting",
+    guide_title: "Install & OEM Setup Guide",
+    guide_subtitle: "Fix Android 13–15 Restricted Settings, prevent OEM background killing, and import preset recipes safely.",
+    guide_expand_all: "Expand all",
+    guide_collapse_all: "Collapse all",
+    guide_q1_title: "Android 13–15: Restricted Settings",
+    guide_q1_body: "When sideloading an APK from GitHub, Android may temporarily lock Accessibility or Notification Access. Go to Settings → Apps → ZX Launcher → tap the 3-dot menu → Allow restricted settings, then enable the permission.",
+    guide_q2_title: "Xiaomi / Samsung / OPPO / Realme / Vivo / OnePlus: Background Limits",
+    guide_q2_body: "If widgets stop updating, Focus Session stops early, or Notification Digest misses a slot, set ZX Launcher battery mode to Unrestricted and enable Autostart on HyperOS/ColorOS/FuntouchOS.",
+    guide_q3_title: "SHA-256 Verification & .zxbackup v2",
+    guide_q3_body: "The in-app updater performs fail-closed APK signature and SHA-256 checks before installing. .zxbackup v2 uses streaming encryption and covers layouts, widgets, Smart Routines, and Focus Session history.",
+    guide_q4_title: "Sharing & Importing Preset Studio Recipes (QR / .zxpreset)",
+    guide_q4_body: "zxlauncher://import-preset?data=ZXP1_... links and .zxpreset files carry only non-sensitive visual settings. Every import shows a confirmation preview so you always choose Apply or Save Only.",
     priv_eyebrow: "Security & Permissions",
     priv_title: "Privacy designed around your control",
     priv_subtitle: "Sensitive permissions are strictly optional, enabled only when you choose, with zero background wakeups when disabled.",
@@ -246,7 +328,7 @@ const I18N = {
     sec4_desc: "Applies FLAG_SECURE, auto-relocks on screen off, and encrypts Notification Vault with AES-256-GCM.",
     perm_table_title: "Permissions Overview",
     perm_table_sub: "Transparent, minimal, and opt-in",
-    btn_view_changelog: "View v16.6.0 Changelog",
+    btn_view_changelog: "View v16.7.0 Changelog",
     th_perm: "Permission / Feature",
     th_purpose: "Purpose",
     th_req: "Required?",
@@ -259,7 +341,7 @@ const I18N = {
     p7_desc: "Toggles camera torch from sidebar/shake and clears background apps on demand.",
     status_opt: "Optional",
     status_auto: "Automatic",
-    dl_title: "Ready to try ZX Launcher v16.6.0",
+    dl_title: "Ready to try ZX Launcher v16.7.0",
     dl_desc: "Installs safely alongside Lawnchair using isolated package com.zzxxzzxxzx.zxlauncher with a 30-second Setup Wizard.",
     dl_btn_release: "Open GitHub Releases",
     dl_btn_notes: "Read Release Notes",
@@ -273,6 +355,12 @@ const I18N = {
     s4_desc: "Walk through the 4-step Setup Wizard and make the home screen yours.",
     footer_credits: "Built on Lawnchair 16 (16-dev) and AOSP Launcher3 • Maintained by zzxxzzxxzx • Licensed under Apache License 2.0",
     cl_dialog_title: "ZX Launcher Changelog",
+    cl_1670_1: "Material 3 Expressive overhaul across all 13 widgets with 5 surface styles, 12-lobe analog clock, and 8-in-1 ZX Smart Stack.",
+    cl_1670_2: "Focus Session / Deep Work Timer with QS Tile, live Edge Sidebar tile, and Weekly Insights Focus Minutes card.",
+    cl_1670_3: "ZX Smart Routines 2.0: Bluetooth Audio & Manual triggers, Layout Profile switching, and state snapshot restore.",
+    cl_1670_4: "Quick Command Palette 2.0: note/todo/focus/mode/profile actions, clipboard/shortcut search, and Custom Aliases.",
+    cl_1670_5: "Scheduled Notification Digest & Shareable Preset Recipes (ZXP1_ / .zxpreset / Offline QR v1–14).",
+    cl_1670_6: "Icon Swipe Actions hub, 5 new ZX gestures, 111 EN/TH strings, and CI quality gates with 10 JVM test suites.",
     cl_1660_1: "Mindful Launch: optional 3s / 5s / 8s / 10s breathing pause, daily open counter, and 5 / 15 min passes.",
     cl_1660_2: "ZX Smart Routines: schedule, charging, and low-battery automation for Preset Modes, Focus, and Mindful.",
     cl_1660_3: "Upgraded Command Palette: %/discount math, EN/TH bill split, offline currency rates, quick actions, and Search Pill trigger.",
@@ -765,3 +853,339 @@ syncThemeControlsFromStorage();
 applyLanguage(currentLang);
 syncStackAutoTimer();
 measureHeaderNav(true);
+
+// ── 12. Interactive Material 3 Preset Studio & Offline QR Encoder ─────────
+const GLOW_PRESET_COLORS = {
+  CYBER_BLUE: "#2979FF",
+  NEON_AURORA: "#00E676",
+  SUNSET_GOLD: "#FF9100",
+  EMERALD_MIST: "#1DE9B6",
+  SAKURA_GLOW: "#FF80AB",
+  RGB_RAINBOW: "#D500F9"
+};
+
+function encodeUtf8Base64Url(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+function buildPresetRecipeFromStudio() {
+  const nameInput = document.getElementById("studio-name");
+  const glowEnabledEl = document.getElementById("studio-glow-enabled");
+  const blurEnabledEl = document.getElementById("studio-blur-enabled");
+  const glowStyleEl = document.getElementById("studio-glow-style");
+  const colorModeEl = document.getElementById("studio-color-mode");
+  const glowWidthEl = document.getElementById("studio-glow-width");
+  const blurIntensityEl = document.getElementById("studio-blur-intensity");
+  const refreshEl = document.getElementById("studio-refresh");
+  const motionEl = document.getElementById("studio-motion");
+  const batteryEl = document.getElementById("studio-battery");
+  const activePresetBtn = document.querySelector("[data-glow-preset][aria-pressed='true']");
+  const activeSurfaceBtn = document.querySelector("[data-surface-style][aria-pressed='true']");
+
+  const cleanName = (nameInput?.value ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "My Expressive Setup";
+  return {
+    v: 1,
+    n: cleanName,
+    ge: Boolean(glowEnabledEl?.checked),
+    gs: glowStyleEl?.value || "AMBIENT_BLOOM",
+    gm: colorModeEl?.value || "SYSTEM_DYNAMIC",
+    gp: activePresetBtn?.dataset.glowPreset || "CYBER_BLUE",
+    gw: Math.max(2, Math.min(12, Number(glowWidthEl?.value || 5))),
+    be: Boolean(blurEnabledEl?.checked),
+    bi: Math.max(0, Math.min(100, Math.round(Number(blurIntensityEl?.value || 45)))),
+    em: Boolean(motionEl?.checked),
+    sb: Boolean(batteryEl?.checked),
+    wr: refreshEl?.value || "smart",
+    ws: activeSurfaceBtn?.dataset.surfaceStyle || "surface_tonal"
+  };
+}
+
+function syncSliderVisuals(slider, outputEl, unitText) {
+  if (!slider) return;
+  slider.style.setProperty("--control-value", slider.value);
+  slider.style.setProperty("--attr-min", slider.min || "0");
+  slider.style.setProperty("--attr-max", slider.max || "100");
+  slider.setAttribute("aria-valuetext", unitText);
+  if (outputEl) outputEl.textContent = unitText;
+}
+
+function updateStudioOutput() {
+  const studioForm = document.getElementById("studio-form");
+  if (!studioForm) return;
+
+  const recipe = buildPresetRecipeFromStudio();
+  const widthSlider = document.getElementById("studio-glow-width");
+  const blurSlider = document.getElementById("studio-blur-intensity");
+  syncSliderVisuals(widthSlider, document.getElementById("studio-glow-width-out"), `${recipe.gw.toFixed(1)}dp`);
+  syncSliderVisuals(blurSlider, document.getElementById("studio-blur-intensity-out"), `${recipe.bi}%`);
+
+  const previewGlow = document.getElementById("studio-preview-glow");
+  const previewWidget = document.getElementById("studio-preview-widget");
+  const previewStyle = document.getElementById("studio-preview-style-label");
+  const previewName = document.getElementById("studio-preview-name");
+  const previewMeta = document.getElementById("studio-preview-meta");
+
+  const glowColor = recipe.gm === "SYSTEM_DYNAMIC"
+    ? "var(--md-primary)"
+    : (GLOW_PRESET_COLORS[recipe.gp] || "#2979FF");
+  if (previewGlow) {
+    previewGlow.style.setProperty("--preview-glow-color", glowColor);
+    previewGlow.style.setProperty("--preview-glow-width", `${recipe.gw}px`);
+    previewGlow.style.setProperty("--preview-glow-opacity", recipe.ge ? "0.9" : "0");
+  }
+  if (previewWidget) {
+    previewWidget.dataset.surface = recipe.ws;
+    previewWidget.style.setProperty("--preview-blur-px", recipe.be ? `${Math.round(recipe.bi * 0.22)}px` : "0px");
+  }
+  if (previewStyle) previewStyle.textContent = recipe.ws.replaceAll("_", " ").toUpperCase();
+  if (previewName) previewName.textContent = recipe.n;
+  if (previewMeta) {
+    const styleNice = recipe.gs.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+    previewMeta.textContent = `${styleNice} • ${recipe.gw.toFixed(1)}dp • Blur ${recipe.be ? `${recipe.bi}%` : "Off"}`;
+  }
+
+  const token = `ZXP1_${encodeUtf8Base64Url(JSON.stringify(recipe))}`;
+  const deepLink = `zxlauncher://import-preset?data=${token}`;
+  const linkInput = document.getElementById("studio-recipe-link");
+  const openLink = document.getElementById("studio-open-link");
+  const qrBox = document.getElementById("studio-qr-box");
+  if (linkInput) linkInput.value = deepLink;
+  if (openLink) openLink.href = deepLink;
+
+  if (qrBox) {
+    const byteLen = new TextEncoder().encode(deepLink).length;
+    const svg = byteLen <= MAX_QR_UTF8_BYTES
+      ? renderQrSvg(deepLink, { label: `QR Code for ${recipe.n}` })
+      : "";
+    if (svg) {
+      qrBox.innerHTML = svg;
+    } else {
+      qrBox.textContent = I18N[currentLang]?.studio_qr_overflow || "Payload exceeds QR capacity.";
+    }
+  }
+}
+
+document.getElementById("studio-form")?.addEventListener("input", updateStudioOutput);
+document.getElementById("studio-form")?.addEventListener("change", updateStudioOutput);
+document.querySelectorAll("[data-glow-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-glow-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const modeSelect = document.getElementById("studio-color-mode");
+    if (modeSelect) modeSelect.value = "PRESET";
+    updateStudioOutput();
+  });
+});
+document.querySelectorAll("[data-surface-style]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-surface-style]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    updateStudioOutput();
+  });
+});
+document.getElementById("studio-download-btn")?.addEventListener("click", () => {
+  const recipe = buildPresetRecipeFromStudio();
+  const slug = recipe.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "zx-preset";
+  const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slug}.zxpreset`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ── 13. Modern Web Guidance Copy Button (command="--copy" + fallback) ─────
+let copyTipTimer = null;
+let copyTipFlip = false;
+
+function legacyCopyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;inset-block-start:-9999px;opacity:0;";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (_) {}
+  ta.remove();
+  return ok;
+}
+
+async function handleCopyCommand(target) {
+  const text = target && "value" in target ? target.value : (target?.textContent || "");
+  if (!text) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } else {
+      ok = legacyCopyText(text);
+    }
+  } catch (_) {
+    ok = legacyCopyText(text);
+  }
+  const tip = document.getElementById("studio-copy-tip");
+  if (tip && ok) {
+    copyTipFlip = !copyTipFlip;
+    const msg = I18N[currentLang]?.studio_copied_msg || "Copied";
+    tip.textContent = copyTipFlip ? `${msg}\u00A0` : msg;
+    tip.classList.add("is-shown");
+    clearTimeout(copyTipTimer);
+    copyTipTimer = setTimeout(() => {
+      tip.classList.remove("is-shown");
+    }, 1800);
+  }
+}
+
+document.addEventListener("command", (e) => {
+  if (e.command === "--copy") handleCopyCommand(e.target);
+});
+if (!("CommandEvent" in window)) {
+  document.querySelectorAll('[command="--copy"]').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("commandfor");
+      if (targetId) handleCopyCommand(document.getElementById(targetId));
+    });
+  });
+}
+
+// ── 14. Native Accordion Expand/Collapse All Control ──────────────────────
+const guideAccordion = document.getElementById("guide-accordion");
+const guideToggleBtn = document.getElementById("guide-toggle-all");
+
+function syncGuideToggleAllLabel() {
+  if (!guideAccordion || !guideToggleBtn) return;
+  const items = Array.from(guideAccordion.querySelectorAll("details"));
+  const allOpen = items.length > 0 && items.every((d) => d.open);
+  guideToggleBtn.setAttribute("aria-expanded", String(allOpen));
+  const key = allOpen ? "guide_collapse_all" : "guide_expand_all";
+  guideToggleBtn.textContent = I18N[currentLang]?.[key] || (allOpen ? "Collapse all" : "Expand all");
+}
+
+guideToggleBtn?.addEventListener("click", () => {
+  if (!guideAccordion) return;
+  const items = Array.from(guideAccordion.querySelectorAll("details"));
+  const nextOpen = !items.every((d) => d.open);
+  items.forEach((d) => { d.open = nextOpen; });
+  syncGuideToggleAllLabel();
+});
+guideAccordion?.querySelectorAll("details").forEach((d) => {
+  d.addEventListener("toggle", syncGuideToggleAllLabel);
+});
+document.getElementById("lang-toggle")?.addEventListener("click", () => {
+  syncGuideToggleAllLabel();
+  updateStudioOutput();
+});
+
+// ── 15. Live GitHub Release Sync (10-min sessionStorage cache) ────────────
+const RELEASE_CACHE_KEY = "zx_latest_releases_v1";
+const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+
+async function syncLatestGitHubReleases() {
+  let releases = null;
+  try {
+    const cachedRaw = sessionStorage.getItem(RELEASE_CACHE_KEY);
+    if (cachedRaw) {
+      const parsed = JSON.parse(cachedRaw);
+      if (Date.now() - parsed.ts < RELEASE_CACHE_TTL_MS && Array.isArray(parsed.data)) {
+        releases = parsed.data;
+      }
+    }
+  } catch (_) {}
+
+  if (!releases) {
+    try {
+      const res = await fetch("https://api.github.com/repos/zzxxzzxxzx/ZX-Launcher/releases?per_page=5", {
+        signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(6000) : undefined
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) return;
+      releases = data;
+      try {
+        sessionStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_) {}
+    } catch (_) {
+      return;
+    }
+  }
+
+  const extractDisplayVersion = (rel) => {
+    const rawName = String(rel?.name || "").trim();
+    const rawTag = String(rel?.tag_name || "").trim();
+    const matched = rawName.match(/v\d+\.\d+\.\d+/i) || rawTag.match(/v\d+\.\d+\.\d+/i);
+    return matched ? matched[0] : (rawTag || rawName);
+  };
+
+  const latest = releases[0];
+  const tag = extractDisplayVersion(latest);
+  if (!tag) return;
+  const label = latest.prerelease ? `${tag} Pre-release` : tag;
+  const apkAsset = Array.isArray(latest.assets)
+    ? latest.assets.find((a) => typeof a.name === "string" && a.name.endsWith(".apk"))
+    : null;
+  const dlUrl = apkAsset?.browser_download_url || latest.html_url;
+
+  const chip = document.getElementById("hero-version-chip");
+  const heroBtn = document.getElementById("hero-download-btn");
+  const heroLbl = document.getElementById("hero-download-label");
+  const dlTitle = document.getElementById("dl-title");
+  const dlMeta = document.getElementById("dl-meta");
+  const dlBtn = document.getElementById("dl-release-btn");
+
+  if (chip) chip.textContent = label;
+  if (heroBtn && dlUrl) heroBtn.href = dlUrl;
+  if (heroLbl) heroLbl.textContent = currentLang === "th" ? `ดาวน์โหลด ${tag} APK` : `Download ${tag} APK`;
+  if (dlTitle) dlTitle.textContent = currentLang === "th" ? `พร้อมใช้งาน ZX Launcher ${tag}` : `Ready to try ZX Launcher ${tag}`;
+  if (dlBtn && dlUrl) dlBtn.href = dlUrl;
+  if (dlMeta && apkAsset) {
+    const sizeMb = (Number(apkAsset.size || 0) / (1024 * 1024)).toFixed(1);
+    const dateStr = String(latest.published_at || "").slice(0, 10);
+    dlMeta.textContent = `${apkAsset.name} • ${sizeMb} MB${dateStr ? ` • ${dateStr}` : ""} • Android 8.0+`;
+  }
+
+  // Safely prepend live release cards using DOM APIs (no raw innerHTML on markdown body)
+  const listEl = document.getElementById("changelog-dialog-body");
+  if (listEl && !listEl.dataset.liveSynced) {
+    const frag = document.createDocumentFragment();
+    releases.slice(0, 3).forEach((rel) => {
+      const art = document.createElement("article");
+      art.className = "cl-version";
+      const head = document.createElement("div");
+      head.className = "cl-version-head";
+      const h2 = document.createElement("h2");
+      const relVer = extractDisplayVersion(rel) || "Release";
+      h2.textContent = `${relVer}${rel.prerelease ? " (Pre-release)" : ""}`;
+      const dt = document.createElement("span");
+      dt.className = "cl-date";
+      dt.textContent = String(rel.published_at || "").slice(0, 10);
+      head.append(h2, dt);
+      art.appendChild(head);
+
+      const lines = String(rel.body || "")
+        .split("\n")
+        .map((l) => l.replace(/^[-*#>\s]+/, "").trim())
+        .filter((l) => l.length > 0)
+        .slice(0, 5);
+      if (lines.length > 0) {
+        const ul = document.createElement("ul");
+        lines.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        art.appendChild(ul);
+      }
+      frag.appendChild(art);
+    });
+    listEl.replaceChildren(frag);
+    listEl.dataset.liveSynced = "1";
+  }
+}
+
+updateStudioOutput();
+syncGuideToggleAllLabel();
+syncLatestGitHubReleases();

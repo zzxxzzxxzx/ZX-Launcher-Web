@@ -2302,3 +2302,446 @@ dialog[open]:where(:not([data-closing]))::backdrop {
     padding: 18px;
   }
 }
+
+/* ==========================================================================
+   Preset Studio, Modern Range Sliders, Copy Button & Native Accordion Guide
+   ========================================================================== */
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.studio-controls,
+.studio-qr-card {
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 28px;
+  padding: clamp(18px, 2.5vw, 24px);
+}
+
+.studio-controls {
+  display: grid;
+  gap: 16px;
+}
+
+.studio-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .studio-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.studio-field {
+  display: grid;
+  gap: 6px;
+}
+
+.studio-field label,
+.studio-label-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.studio-input,
+.studio-select,
+.studio-link-input {
+  inline-size: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.92rem;
+  min-block-size: 44px;
+}
+
+.studio-input:focus-visible,
+.studio-select:focus-visible,
+.studio-link-input:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.studio-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 40px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.studio-check input[type="checkbox"] {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--md-primary);
+}
+
+.studio-toggles-inline {
+  align-content: center;
+}
+
+.studio-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-swatch {
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.studio-swatch[aria-pressed="true"] {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: var(--md-primary);
+}
+
+.studio-swatch:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* Native Range Sliders (Modern Web Guidance compliant) */
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slider-head output {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--md-on-primary-container);
+  background: var(--md-primary-container);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.m3-slider {
+  --control-value: 50;
+  --attr-min: 0;
+  --attr-max: 100;
+  --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  inline-size: 100%;
+  min-block-size: 32px;
+  background: transparent;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.m3-slider::-webkit-slider-runnable-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--md-primary) 0%,
+    var(--md-primary) var(--slider-progress),
+    var(--md-surface-highest) var(--slider-progress),
+    var(--md-surface-highest) 100%
+  );
+}
+
+.m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--md-primary);
+  border: 2px solid var(--md-surface-lowest);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.m3-slider::-moz-range-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--md-surface-highest);
+}
+
+.m3-slider::-moz-range-progress {
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--md-primary);
+}
+
+.m3-slider::-moz-range-thumb {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 999px;
+  background: var(--md-primary);
+  border: 2px solid var(--md-surface-lowest);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .m3-slider::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to right,
+      var(--md-primary) var(--slider-progress),
+      var(--md-surface-highest) var(--slider-progress)
+    );
+  }
+}
+
+.studio-output {
+  display: grid;
+  gap: 16px;
+}
+
+.studio-preview-frame {
+  position: relative;
+  border-radius: 30px;
+  padding: 28px 22px;
+  background: var(--md-surface-high);
+  border: 1px solid var(--md-outline-variant);
+  overflow: hidden;
+  min-block-size: 168px;
+  display: grid;
+  place-items: center;
+}
+
+.studio-preview-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: var(--preview-glow-width, 5px) solid var(--preview-glow-color, var(--md-primary));
+  box-shadow: inset 0 0 calc(var(--preview-glow-width, 5px) * 4.2) var(--preview-glow-color, var(--md-primary));
+  opacity: var(--preview-glow-opacity, 0.85);
+  transition: opacity 220ms ease, border-width 180ms ease;
+}
+
+.studio-preview-widget {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  max-inline-size: 320px;
+  border-radius: 26px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 4px;
+  background: var(--md-surface-low);
+  color: var(--md-on-surface);
+  border: 1px solid transparent;
+  backdrop-filter: blur(var(--preview-blur-px, 10px));
+}
+
+.studio-preview-widget[data-surface="primary_tonal"] {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+.studio-preview-widget[data-surface="secondary_tonal"] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.studio-preview-widget[data-surface="tertiary_tonal"] {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+.studio-preview-widget[data-surface="outlined_glass"] {
+  background: transparent;
+  border-color: var(--md-outline);
+}
+
+.studio-preview-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.studio-qr-card {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .studio-qr-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+.studio-qr-box {
+  inline-size: 164px;
+  block-size: 164px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #111111;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.studio-qr-box svg {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.studio-qr-meta {
+  display: grid;
+  gap: 10px;
+  inline-size: 100%;
+}
+
+.studio-qr-meta p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--md-on-surface-variant);
+}
+
+.studio-link-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Copy Button status tip outside button (Modern Web Guidance) */
+.copy-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-control .tip {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  background: var(--md-on-surface);
+  color: var(--md-surface-lowest);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.copy-control .tip.is-shown {
+  opacity: 1;
+}
+
+/* Native <details>/<summary> Accordion (Modern Web Guidance) */
+.accordion {
+  display: grid;
+  gap: 12px;
+  max-inline-size: 860px;
+  margin-inline: auto;
+}
+
+.accordion details {
+  border-radius: 24px;
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-variant);
+  overflow: hidden;
+}
+
+.accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--md-on-surface);
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::before {
+  content: "";
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='m9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='m9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(0deg);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.accordion details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.accordion summary:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: -2px;
+}
+
+.accordion-body {
+  padding: 0 22px 18px 54px;
+  color: var(--md-on-surface-variant);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.accordion-body p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: block-size 260ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 200ms ease,
+      content-visibility 260ms allow-discrete;
+  }
+
+  .accordion details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

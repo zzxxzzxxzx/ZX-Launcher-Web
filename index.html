@@ -79,8 +79,10 @@
           aria-expanded="false"
           aria-label="เปิดเมนูนำทาง"
           data-i18n-aria="nav_menu_aria">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
+          <svg class="menu-morph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="menu-line menu-line-1" d="M4 7h16" />
+            <path class="menu-line menu-line-2" d="M4 12h16" />
+            <path class="menu-line menu-line-3" d="M4 17h16" />
           </svg>
         </button>
 
@@ -159,6 +161,7 @@
         <a class="btn btn-filled btn-sm header-cta" href="#download" data-i18n="cta_download_short">ดาวน์โหลด</a>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -198,10 +201,11 @@
           </div>
         </div>
 
-        <!-- Clean Static Material 3 Phone Preview -->
+        <!-- Interactive Material 3 Phone Preview -->
         <div class="phone-stage">
           <div class="phone-frame" role="region" aria-label="ตัวอย่างหน้าจอหลัก ZX Launcher" data-i18n-aria="phone_aria">
             <div class="phone-screen">
+              <div class="phone-edge-glow" aria-hidden="true"></div>
               <div class="phone-status" aria-hidden="true">
                 <span>09:41</span>
                 <span class="phone-camera"></span>
@@ -386,10 +390,15 @@
 
           <article class="widget-card" data-cat="time">
             <div class="widget-preview is-centered">
-              <svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true">
+              <svg class="w-analog-clock" viewBox="0 0 80 80" width="68" height="68" aria-hidden="true">
                 <circle cx="40" cy="40" r="34" fill="var(--md-secondary-container)" stroke="var(--md-primary)" stroke-width="2.5"/>
-                <line x1="40" y1="40" x2="40" y2="20" stroke="var(--md-on-surface)" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="40" y1="40" x2="55" y2="46" stroke="var(--md-primary)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="40" cy="12" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
+                <circle cx="68" cy="40" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
+                <circle cx="40" cy="68" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
+                <circle cx="12" cy="40" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
+                <line class="clock-hand-hour" x1="40" y1="40" x2="40" y2="21" stroke="var(--md-on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+                <line class="clock-hand-min" x1="40" y1="40" x2="56" y2="46" stroke="var(--md-primary)" stroke-width="3" stroke-linecap="round"/>
+                <line class="clock-hand-sec" x1="40" y1="40" x2="40" y2="14" stroke="var(--md-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
                 <circle cx="40" cy="40" r="3.5" fill="var(--md-primary)"/>
               </svg>
             </div>
@@ -402,7 +411,7 @@
           <article class="widget-card" data-cat="wellbeing">
             <div class="widget-preview tone-tertiary">
               <div class="w-big">88%</div>
-              <div class="w-bar"><span style="width:88%"></span></div>
+              <div class="w-bar"><span style="--fill:0.88;width:88%"></span></div>
               <div class="w-sub">31°C • Battery Saver</div>
             </div>
             <div class="widget-info">
@@ -437,10 +446,10 @@
 
           <article class="widget-card" data-cat="tools">
             <div class="widget-preview">
-              <div class="w-pill-row">
-                <span class="w-pill-dot is-on">Wi-Fi</span>
-                <span class="w-pill-dot is-on">BT</span>
-                <span class="w-pill-dot">DND</span>
+              <div class="w-pill-row" role="group" aria-label="Quick toggles demo">
+                <button type="button" class="w-pill-dot is-on" aria-pressed="true">Wi-Fi</button>
+                <button type="button" class="w-pill-dot is-on" aria-pressed="true">BT</button>
+                <button type="button" class="w-pill-dot" aria-pressed="false">DND</button>
               </div>
               <div class="w-sub w-center">Tactile toggles</div>
             </div>
@@ -501,7 +510,7 @@
             <div class="widget-preview tone-secondary">
               <strong class="w-title">Now Playing</strong>
               <span class="w-sub">Calm Morning</span>
-              <div class="w-bar"><span style="width:62%"></span></div>
+              <div class="w-bar w-bar-live"><span style="width:62%"></span></div>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>Now Playing</h3><span class="widget-num">12</span></div>
@@ -890,6 +899,20 @@
       <button class="btn btn-tonal btn-sm" type="button" command="close" commandfor="changelog-dialog" data-i18n="btn_close">ปิด</button>
     </div>
   </dialog>
+
+  <!-- Material 3 Floating Back-to-Top FAB -->
+  <button
+    id="fab-top"
+    class="m3-fab"
+    type="button"
+    aria-label="กลับขึ้นด้านบน"
+    data-i18n-aria="fab_top_aria"
+    aria-hidden="true"
+    tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5m0 0-6 6m6-6 6 6" />
+    </svg>
+  </button>
 
   <script type="module" src="app.js"></script>
 </body>

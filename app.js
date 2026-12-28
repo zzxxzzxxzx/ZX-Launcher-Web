@@ -136,7 +136,8 @@ const I18N = {
     cl_1671_3: "รวมรายการค้นหาการตั้งค่าที่ซ้ำกันและเชื่อมต่อสวิตช์ searchResultApps",
     cl_1670_1: "ยกเครื่องวิดเจ็ตทั้ง 13 ตัวเป็น Material 3 Expressive พร้อม 5 สไตล์พื้นผิวและ ZX Smart Stack 8-in-1",
     cl_1670_2: "เพิ่ม Focus Session, Smart Routines 2.0, Command Palette 2.0 และ Notification Digest",
-    cl_1670_3: "เปิดตัว Preset Recipes QR (ZXP1_ / .zxpreset) แบบออฟไลน์"
+    cl_1670_3: "เปิดตัว Preset Recipes QR (ZXP1_ / .zxpreset) แบบออฟไลน์",
+    fab_top_aria: "กลับขึ้นด้านบน"
   },
   en: {
     skip_link: "Skip to main content",
@@ -268,7 +269,8 @@ const I18N = {
     cl_1671_3: "Merged duplicate Settings Search items and wired searchResultApps toggle.",
     cl_1670_1: "Material 3 Expressive overhaul for all 13 widgets with 5 surface styles and 8-in-1 ZX Smart Stack.",
     cl_1670_2: "Added Focus Session, Smart Routines 2.0, Command Palette 2.0, and Notification Digest.",
-    cl_1670_3: "Launched offline Preset Recipes QR (ZXP1_ / .zxpreset)."
+    cl_1670_3: "Launched offline Preset Recipes QR (ZXP1_ / .zxpreset).",
+    fab_top_aria: "Back to top"
   }
 };
 
@@ -302,6 +304,19 @@ let currentLang = (() => {
 let stackIndex = 0;
 let liveReleaseInfo = null;
 
+const prefersReducedMotion = () =>
+  typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const supportsViewTransitions = () =>
+  typeof document.startViewTransition === "function" && !prefersReducedMotion();
+
+function replayAnimationClass(el, className) {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+
 // ── 1. Calm Interactive Smart Stack Preview ───────────────────────────────
 function renderStackDots() {
   const dotsWrap = document.getElementById("hero-stack-dots");
@@ -313,9 +328,12 @@ function renderStackDots() {
       btn.className = "stack-dot";
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-label", item.label);
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (idx === stackIndex) return;
+        const dir = idx > stackIndex ? "next" : "prev";
         stackIndex = idx;
-        updateStackView();
+        updateStackView(dir);
       });
       dotsWrap.appendChild(btn);
     });
@@ -326,16 +344,27 @@ function renderStackDots() {
   });
 }
 
-function updateStackView() {
+function updateStackView(direction = null) {
   const card = STACK_CARDS[currentLang][stackIndex] || STACK_CARDS[currentLang][0];
   const label = document.getElementById("hero-stack-label");
   const main = document.getElementById("hero-stack-main");
   const sub = document.getElementById("hero-stack-sub");
+  const body = document.getElementById("hero-stack-body");
   if (label) label.textContent = card.label;
   if (main) main.textContent = card.main;
   if (sub) sub.textContent = card.sub;
+  if (body && direction) {
+    body.classList.remove("is-swap-next", "is-swap-prev");
+    replayAnimationClass(body, direction === "prev" ? "is-swap-prev" : "is-swap-next");
+  }
   renderStackDots();
 }
+
+document.querySelector(".smart-stack-card")?.addEventListener("click", (e) => {
+  if (e.target.closest(".stack-dot")) return;
+  stackIndex = (stackIndex + 1) % STACK_CARDS[currentLang].length;
+  updateStackView("next");
+});
 
 // ── 2. Language Switcher (TH / EN) ────────────────────────────────────────
 function applyLanguage(lang) {
@@ -383,28 +412,56 @@ function applyLiveReleaseLabels() {
 // ── 3. Material You Color Scheme & Dynamic Color Seeds ────────────────────
 const metaScheme = document.querySelector('meta[name="color-scheme"]');
 
-function setColorScheme(choice) {
-  if (choice === "system") {
-    metaScheme.content = "light dark";
-    try { localStorage.removeItem("zx-color-scheme"); } catch (_) {}
-  } else {
-    metaScheme.content = choice;
-    try { localStorage.setItem("zx-color-scheme", choice); } catch (_) {}
+function runThemeTransition(originEl, updateFn) {
+  if (!supportsViewTransitions() || !originEl) {
+    updateFn();
+    return;
   }
-  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === choice));
+  const rect = originEl.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+  const root = document.documentElement;
+  root.style.setProperty("--vt-x", `${x}px`);
+  root.style.setProperty("--vt-y", `${y}px`);
+  root.style.setProperty("--vt-r", `${endRadius}px`);
+  root.classList.add("is-theme-vt");
+
+  const transition = document.startViewTransition(() => updateFn());
+  transition.finished.finally(() => {
+    root.classList.remove("is-theme-vt");
   });
 }
 
-function setSeed(seed) {
-  if (seed === "sky") {
-    delete document.documentElement.dataset.seed;
-  } else {
-    document.documentElement.dataset.seed = seed;
-  }
-  try { localStorage.setItem("zx-seed", seed); } catch (_) {}
-  document.querySelectorAll("[data-seed-choice]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.seedChoice === seed));
+function setColorScheme(choice, originEl = null) {
+  runThemeTransition(originEl, () => {
+    if (choice === "system") {
+      metaScheme.content = "light dark";
+      try { localStorage.removeItem("zx-color-scheme"); } catch (_) {}
+    } else {
+      metaScheme.content = choice;
+      try { localStorage.setItem("zx-color-scheme", choice); } catch (_) {}
+    }
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === choice));
+    });
+  });
+}
+
+function setSeed(seed, originEl = null) {
+  runThemeTransition(originEl, () => {
+    if (seed === "sky") {
+      delete document.documentElement.dataset.seed;
+    } else {
+      document.documentElement.dataset.seed = seed;
+    }
+    try { localStorage.setItem("zx-seed", seed); } catch (_) {}
+    document.querySelectorAll("[data-seed-choice]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.seedChoice === seed));
+    });
   });
 }
 
@@ -511,26 +568,103 @@ if (siteMenu) {
   }
 }
 
-// ── 5. Widget Category Filter ─────────────────────────────────────────────
+// ── 5. Widget Category Filter (View Transitions Morph) ────────────────────
+const widgetCards = Array.from(document.querySelectorAll("#widgets-grid .widget-card"));
+
 document.querySelectorAll("[data-widget-filter]").forEach((chip) => {
   chip.addEventListener("click", () => {
     const filter = chip.dataset.widgetFilter;
     document.querySelectorAll("[data-widget-filter]").forEach((c) => {
       c.setAttribute("aria-pressed", String(c === chip));
     });
-    document.querySelectorAll("#widgets-grid .widget-card").forEach((card) => {
-      const cats = (card.dataset.cat || "").split(" ");
-      card.hidden = !(filter === "all" || cats.includes(filter));
+
+    const applyFilter = () => {
+      widgetCards.forEach((card) => {
+        const cats = (card.dataset.cat || "").split(" ");
+        card.hidden = !(filter === "all" || cats.includes(filter));
+      });
+    };
+
+    if (!supportsViewTransitions()) {
+      applyFilter();
+      return;
+    }
+
+    widgetCards.forEach((card, idx) => {
+      card.style.viewTransitionName = `zx-widget-${idx}`;
+    });
+    const transition = document.startViewTransition(() => {
+      applyFilter();
+    });
+    transition.finished.finally(() => {
+      widgetCards.forEach((card) => {
+        card.style.viewTransitionName = "";
+      });
     });
   });
 });
 
-// ── 6. Native Modal Dialog (Changelog) ────────────────────────────────────
+// Interactive Quick Toggles mini-widget (Widget 07)
+document.querySelectorAll(".w-pill-dot").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    const nextState = pill.getAttribute("aria-pressed") !== "true";
+    pill.setAttribute("aria-pressed", String(nextState));
+    pill.classList.toggle("is-on", nextState);
+  });
+});
+
+// ── 6. Native Modal Dialog (Changelog) + Top-Layer Exit Fallback ──────────
 const changelogDialog = document.getElementById("changelog-dialog");
 
-async function closeTopLayer(dialog) {
-  if (!dialog?.open) return;
-  dialog.close();
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(element) {
+  if (!element) return;
+  const isDialog = element.tagName === "DIALOG";
+  if (isDialog && !element.open) return;
+
+  if (!supportsTopLayerExit() && !prefersReducedMotion()) {
+    element.setAttribute("data-closing", "");
+    const animations = element.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 800))
+      ]);
+    }
+    if (!element.hasAttribute("data-closing")) return;
+    element.removeAttribute("data-closing");
+  }
+
+  if (isDialog) element.close();
+  else if (typeof element.hidePopover === "function") element.hidePopover();
+}
+
+if (changelogDialog) {
+  changelogDialog.addEventListener("cancel", (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      closeTopLayer(changelogDialog);
+    }
+  });
 }
 
 if (!("commandForElement" in HTMLButtonElement.prototype) && changelogDialog) {
@@ -539,6 +673,15 @@ if (!("commandForElement" in HTMLButtonElement.prototype) && changelogDialog) {
   });
   document.querySelectorAll('[command="close"][commandfor="changelog-dialog"]').forEach((btn) => {
     btn.addEventListener("click", () => closeTopLayer(changelogDialog));
+  });
+} else if (changelogDialog) {
+  document.querySelectorAll('[command="close"][commandfor="changelog-dialog"]').forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      if (!supportsTopLayerExit()) {
+        e.preventDefault();
+        closeTopLayer(changelogDialog);
+      }
+    });
   });
 }
 
@@ -591,14 +734,34 @@ function buildPresetRecipeFromStudio() {
   };
 }
 
+let studioInitialized = false;
+let prevGlowWidth = "";
+let prevBlurIntensity = "";
+let prevSurfaceStyle = "";
+let qrBounceTimer = null;
+
 function updateStudioOutput() {
   if (!document.getElementById("studio-form")) return;
   const recipe = buildPresetRecipeFromStudio();
 
   const wOut = document.getElementById("studio-glow-width-out");
   const bOut = document.getElementById("studio-blur-intensity-out");
-  if (wOut) wOut.textContent = `${recipe.gw.toFixed(1)}dp`;
-  if (bOut) bOut.textContent = `${recipe.bi}%`;
+  const wText = `${recipe.gw.toFixed(1)}dp`;
+  const bText = `${recipe.bi}%`;
+  if (wOut) {
+    wOut.textContent = wText;
+    if (studioInitialized && prevGlowWidth && prevGlowWidth !== wText) {
+      replayAnimationClass(wOut, "is-bump");
+    }
+    prevGlowWidth = wText;
+  }
+  if (bOut) {
+    bOut.textContent = bText;
+    if (studioInitialized && prevBlurIntensity && prevBlurIntensity !== bText) {
+      replayAnimationClass(bOut, "is-bump");
+    }
+    prevBlurIntensity = bText;
+  }
   document.getElementById("studio-glow-width")?.setAttribute("aria-valuetext", `${recipe.gw.toFixed(1)} dp`);
   document.getElementById("studio-blur-intensity")?.setAttribute("aria-valuetext", `${recipe.bi} percent`);
 
@@ -615,10 +778,17 @@ function updateStudioOutput() {
     previewGlow.style.setProperty("--preview-glow-color", glowColor);
     previewGlow.style.setProperty("--preview-glow-width", `${recipe.gw}px`);
     previewGlow.style.setProperty("--preview-glow-opacity", recipe.ge ? "0.85" : "0");
+    previewGlow.dataset.glowStyle = recipe.gs;
+    previewGlow.dataset.glowPreset = recipe.gm === "SYSTEM_DYNAMIC" ? "SYSTEM_DYNAMIC" : recipe.gp;
+    previewGlow.dataset.motion = recipe.em && recipe.ge ? "on" : "off";
   }
   if (previewWidget) {
     previewWidget.dataset.surface = recipe.ws;
     previewWidget.style.setProperty("--preview-blur-px", recipe.be ? `${Math.round(recipe.bi * 0.2)}px` : "0px");
+    if (studioInitialized && prevSurfaceStyle && prevSurfaceStyle !== recipe.ws) {
+      replayAnimationClass(previewWidget, "is-bump");
+    }
+    prevSurfaceStyle = recipe.ws;
   }
   if (previewStyle) previewStyle.textContent = recipe.ws.replaceAll("_", " ").toUpperCase();
   if (previewName) previewName.textContent = recipe.n;
@@ -641,7 +811,13 @@ function updateStudioOutput() {
       : "";
     if (svg) qrBox.innerHTML = svg;
     else qrBox.textContent = I18N[currentLang]?.studio_qr_overflow || "Payload exceeds QR capacity.";
+
+    if (studioInitialized) {
+      clearTimeout(qrBounceTimer);
+      qrBounceTimer = setTimeout(() => replayAnimationClass(qrBox, "is-updated"), 140);
+    }
   }
+  studioInitialized = true;
 }
 
 document.getElementById("studio-form")?.addEventListener("input", updateStudioOutput);
@@ -807,14 +983,169 @@ async function syncLatestGitHubReleases() {
 
 // ── 9. Wire Controls & Initialize ─────────────────────────────────────────
 document.getElementById("lang-toggle")?.addEventListener("click", () => {
-  applyLanguage(currentLang === "th" ? "en" : "th");
+  const next = currentLang === "th" ? "en" : "th";
+  if (supportsViewTransitions()) {
+    document.startViewTransition(() => applyLanguage(next));
+  } else {
+    applyLanguage(next);
+  }
 });
 document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-  btn.addEventListener("click", () => setColorScheme(btn.dataset.themeChoice));
+  btn.addEventListener("click", () => setColorScheme(btn.dataset.themeChoice, btn));
 });
 document.querySelectorAll("[data-seed-choice]").forEach((btn) => {
-  btn.addEventListener("click", () => setSeed(btn.dataset.seedChoice));
+  btn.addEventListener("click", () => setSeed(btn.dataset.seedChoice, btn));
 });
+
+// ── 10. Material 3 Expressive Motion Engine ───────────────────────────────
+// 10a. Pointer-originating Material 3 Ink Ripple
+const RIPPLE_SELECTOR = [
+  ".btn",
+  ".m3-icon-btn",
+  ".m3-text-btn",
+  ".filter-chip",
+  ".m3-segmented button",
+  ".swatch-btn",
+  ".site-menu a",
+  ".w-pill-dot",
+  ".smart-stack-card",
+  ".accordion summary",
+  ".step-item",
+  ".m3-fab"
+].join(", ");
+
+document.addEventListener("pointerdown", (e) => {
+  if (prefersReducedMotion() || e.button !== 0) return;
+  const target = e.target.closest(RIPPLE_SELECTOR);
+  if (!target || target.disabled) return;
+
+  target.classList.add("m3-ripple-host");
+  const rect = target.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 2.25;
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const ripple = document.createElement("span");
+  ripple.className = "m3-ripple";
+  ripple.style.width = `${size}px`;
+  ripple.style.height = `${size}px`;
+  ripple.style.left = `${x}px`;
+  ripple.style.top = `${y}px`;
+  target.appendChild(ripple);
+
+  const cleanup = () => ripple.remove();
+  ripple.addEventListener("animationend", cleanup, { once: true });
+  setTimeout(cleanup, 700);
+});
+
+// 10b. Feature Card radial spotlight tracking
+if (window.matchMedia?.("(pointer: fine)").matches) {
+  document.querySelectorAll(".feature-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      if (prefersReducedMotion()) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+
+  // 10c. Gentle 3D tilt on Hero Phone Frame
+  const phoneFrame = document.querySelector(".phone-frame");
+  const phoneStage = document.querySelector(".phone-stage");
+  if (phoneFrame && phoneStage) {
+    phoneStage.addEventListener("pointermove", (e) => {
+      if (prefersReducedMotion()) return;
+      const r = phoneFrame.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      phoneFrame.style.setProperty("--tilt-x", `${(-ny * 8).toFixed(2)}deg`);
+      phoneFrame.style.setProperty("--tilt-y", `${(nx * 10).toFixed(2)}deg`);
+    });
+    phoneStage.addEventListener("pointerleave", () => {
+      phoneFrame.style.setProperty("--tilt-x", "0deg");
+      phoneFrame.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+}
+
+// 10d. Scroll progress fallback + Floating Back-to-Top FAB
+const fabTop = document.getElementById("fab-top");
+const scrollProgressEl = document.getElementById("scroll-progress");
+const hasNativeScrollTimeline = CSS.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
+
+let scrollTicking = false;
+function updateScrollDecor() {
+  scrollTicking = false;
+  const y = window.scrollY;
+  if (fabTop) {
+    const show = y > 420;
+    fabTop.classList.toggle("is-visible", show);
+    fabTop.setAttribute("aria-hidden", String(!show));
+    fabTop.tabIndex = show ? 0 : -1;
+  }
+  if (scrollProgressEl && !hasNativeScrollTimeline) {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollProgressEl.style.setProperty("--scroll-progress", String(Math.min(1, y / max)));
+  }
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollDecor);
+  }
+}, { passive: true });
+updateScrollDecor();
+
+fabTop?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+});
+
+// 10e. Scroll reveal IntersectionObserver fallback (when view() timeline unsupported)
+if (
+  !CSS.supports?.("(animation-timeline: view()) and (animation-range: entry)") &&
+  !prefersReducedMotion() &&
+  "IntersectionObserver" in window
+) {
+  const revealTargets = document.querySelectorAll(
+    ".section-header, .feature-card, .widget-card, .studio-controls, .studio-preview-frame, .studio-qr-card, .perm-card, .accordion details, .download-card, .step-item"
+  );
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  revealTargets.forEach((el) => {
+    const parent = el.parentElement;
+    if (parent) {
+      const idx = Array.from(parent.children).indexOf(el);
+      el.style.setProperty("--reveal-delay", `${Math.min(idx * 45, 270)}ms`);
+    }
+    el.classList.add("reveal-pending");
+    io.observe(el);
+  });
+}
+
+// 10f. Sync Widget 03 Analog Clock hands with local time
+(function syncAnalogClockWidget() {
+  const now = new Date();
+  const sec = now.getSeconds();
+  const min = now.getMinutes();
+  const hr = now.getHours() % 12;
+  const secEl = document.querySelector(".w-analog-clock .clock-hand-sec");
+  const minEl = document.querySelector(".w-analog-clock .clock-hand-min");
+  const hrEl = document.querySelector(".w-analog-clock .clock-hand-hour");
+  if (secEl) secEl.style.animationDelay = `-${sec}s`;
+  if (minEl) minEl.style.animationDelay = `-${min * 60 + sec}s`;
+  if (hrEl) {
+    hrEl.style.transformOrigin = "40px 40px";
+    hrEl.style.transform = `rotate(${(hr * 30 + min * 0.5).toFixed(1)}deg)`;
+  }
+})();
 
 syncThemeControlsFromStorage();
 applyLanguage(currentLang);

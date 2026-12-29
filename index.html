@@ -9,6 +9,7 @@
       const s = localStorage.getItem("zx-color-scheme");
       if (s === "light" || s === "dark") {
         document.querySelector('meta[name="color-scheme"]').content = s;
+        document.documentElement.dataset.theme = s;
       }
       const seed = localStorage.getItem("zx-seed");
       if (seed && ["sky", "emerald", "amber", "sakura"].includes(seed)) {
@@ -26,6 +27,28 @@
   <meta property="og:url" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/">
   <meta property="og:image" content="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/assets/zx-icon.png">
   <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://zzxxzzxxzx.github.io/ZX-Launcher-Web/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fd">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101319">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ZX Launcher",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "16.7.3",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://zzxxzzxxzx.github.io/ZX-Launcher-Web/",
+    "downloadUrl": "https://github.com/zzxxzzxxzx/ZX-Launcher/releases",
+    "image": "https://zzxxzzxxzx.github.io/ZX-Launcher-Web/assets/zx-icon.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -178,6 +201,17 @@
           <p class="hero-desc" data-i18n="hero_desc">
             พัฒนาต่อยอดจาก Lawnchair 16 และ AOSP Launcher3 ในดีไซน์ Material 3 Expressive พร้อม 13 วิดเจ็ตในตัว Glass &amp; Blur, Focus Session และความเป็นส่วนตัวที่ควบคุมได้เอง
           </p>
+
+          <div class="m3-segmented channel-switch" role="group" aria-label="เลือกช่องทางเวอร์ชัน" data-i18n-aria="channel_switch_aria">
+            <button type="button" data-release-channel="prerelease" aria-pressed="true">
+              <span data-i18n="channel_pre">Pre-release</span>
+              <span class="channel-ver" data-channel-ver="prerelease">v16.7.3</span>
+            </button>
+            <button type="button" data-release-channel="stable" aria-pressed="false">
+              <span data-i18n="channel_stable">Stable</span>
+              <span class="channel-ver" data-channel-ver="stable">v16.5.0</span>
+            </button>
+          </div>
 
           <div class="hero-actions">
             <a id="hero-download-btn" class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
@@ -397,7 +431,7 @@
                 <circle cx="40" cy="68" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
                 <circle cx="12" cy="40" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
                 <line class="clock-hand-hour" x1="40" y1="40" x2="40" y2="21" stroke="var(--md-on-surface)" stroke-width="3.5" stroke-linecap="round"/>
-                <line class="clock-hand-min" x1="40" y1="40" x2="56" y2="46" stroke="var(--md-primary)" stroke-width="3" stroke-linecap="round"/>
+                <line class="clock-hand-min" x1="40" y1="40" x2="40" y2="16" stroke="var(--md-primary)" stroke-width="3" stroke-linecap="round"/>
                 <line class="clock-hand-sec" x1="40" y1="40" x2="40" y2="14" stroke="var(--md-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
                 <circle cx="40" cy="40" r="3.5" fill="var(--md-primary)"/>
               </svg>
@@ -546,6 +580,16 @@
         <div class="studio-grid">
           <form class="m3-card studio-controls" id="studio-form" autocomplete="off">
             <div class="studio-field">
+              <span class="studio-label-text" data-i18n="studio_quick_label">พรีเซตเริ่มต้น</span>
+              <div class="m3-chip-row" role="group" data-i18n-aria="studio_quick_label" aria-label="พรีเซตเริ่มต้น">
+                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="minimal_glass">Minimal Glass</button>
+                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="cyber_neon">Cyber Neon</button>
+                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="sakura_bloom">Sakura Bloom</button>
+                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="battery_saver">Battery Saver</button>
+              </div>
+            </div>
+
+            <div class="studio-field">
               <label for="studio-name" data-i18n="studio_name_label">ชื่อพรีเซต</label>
               <input id="studio-name" class="m3-input" type="text" maxlength="40" value="My Expressive Setup" />
             </div>
@@ -561,7 +605,7 @@
               </label>
             </div>
 
-            <div class="studio-row-2">
+            <div class="studio-row-2" id="studio-glow-selects">
               <div class="studio-field">
                 <label for="studio-glow-style" data-i18n="studio_glow_style">รูปแบบแสงขอบจอ</label>
                 <select id="studio-glow-style" class="m3-select">
@@ -579,8 +623,11 @@
               </div>
             </div>
 
-            <div class="studio-field">
-              <span class="studio-label-text" data-i18n="studio_color_preset">ชุดสี Edge Glow</span>
+            <div class="studio-field" id="studio-glow-preset-field">
+              <div class="studio-label-row">
+                <span class="studio-label-text" data-i18n="studio_color_preset">ชุดสี Edge Glow</span>
+                <span class="studio-inline-hint" id="studio-preset-mode-hint" data-i18n="studio_dynamic_hint">กำลังใช้สีระบบ — แตะชุดสีเพื่อสลับเป็น Color Preset</span>
+              </div>
               <div class="m3-chip-row" role="group" data-i18n-aria="studio_color_preset" aria-label="ชุดสี Edge Glow">
                 <button type="button" class="filter-chip" data-glow-preset="CYBER_BLUE" aria-pressed="true">Cyber Blue</button>
                 <button type="button" class="filter-chip" data-glow-preset="NEON_AURORA" aria-pressed="false">Neon Aurora</button>
@@ -592,14 +639,14 @@
             </div>
 
             <div class="studio-row-2">
-              <div class="studio-field">
+              <div class="studio-field" id="studio-glow-width-field">
                 <div class="slider-head">
                   <label for="studio-glow-width" data-i18n="studio_glow_width">ความหนาแสงขอบจอ</label>
                   <output id="studio-glow-width-out" for="studio-glow-width">5.0dp</output>
                 </div>
                 <input id="studio-glow-width" class="m3-slider" type="range" min="2" max="12" step="0.5" value="5" aria-valuetext="5.0 dp" />
               </div>
-              <div class="studio-field">
+              <div class="studio-field" id="studio-blur-intensity-field">
                 <div class="slider-head">
                   <label for="studio-blur-intensity" data-i18n="studio_blur_intensity">ระดับความเบลอ</label>
                   <output id="studio-blur-intensity-out" for="studio-blur-intensity">45%</output>
@@ -665,6 +712,18 @@
                     <span class="tip" id="studio-copy-tip" role="status" aria-live="polite" aria-atomic="true"></span>
                   </span>
                   <button id="studio-download-btn" class="btn btn-outlined btn-sm" type="button" data-i18n="studio_download_file">.zxpreset</button>
+                  <button id="studio-import-toggle" class="btn btn-outlined btn-sm" type="button" aria-expanded="false" aria-controls="studio-import-panel" data-i18n="studio_import_btn">นำเข้า</button>
+                </div>
+                <div id="studio-import-panel" class="studio-import-panel" hidden>
+                  <div class="studio-import-row">
+                    <input id="studio-import-input" class="m3-input studio-link-input" type="text" placeholder="zxlauncher://import-preset?data=ZXP1_..." aria-label="วางลิงก์ ZXP1_ หรือโค้ดพรีเซต" data-i18n-aria="studio_import_aria" />
+                    <button id="studio-import-apply" class="btn btn-tonal btn-sm" type="button" data-i18n="studio_import_apply">โหลด</button>
+                  </div>
+                  <div class="studio-import-foot">
+                    <label class="studio-file-btn" for="studio-import-file" data-i18n="studio_import_file">เลือกไฟล์ .zxpreset</label>
+                    <input id="studio-import-file" type="file" accept=".zxpreset,application/json" hidden />
+                    <span id="studio-import-status" class="studio-import-status" role="status" aria-live="polite"></span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -768,13 +827,23 @@
           <div class="download-intro">
             <h2 id="dl-title" data-i18n="dl_title">พร้อมใช้งาน ZX Launcher v16.7.3</h2>
             <p data-i18n="dl_desc">ติดตั้งแยกจาก Lawnchair ได้อย่างปลอดภัยด้วยแพ็กเกจ com.zzxxzzxxzx.zxlauncher</p>
+            <div class="m3-segmented channel-switch channel-switch-on-primary" role="group" aria-label="เลือกช่องทางเวอร์ชัน" data-i18n-aria="channel_switch_aria">
+              <button type="button" data-release-channel="prerelease" aria-pressed="true">
+                <span data-i18n="channel_pre">Pre-release</span>
+                <span class="channel-ver" data-channel-ver="prerelease">v16.7.3</span>
+              </button>
+              <button type="button" data-release-channel="stable" aria-pressed="false">
+                <span data-i18n="channel_stable">Stable</span>
+                <span class="channel-ver" data-channel-ver="stable">v16.5.0</span>
+              </button>
+            </div>
             <div class="download-meta" id="dl-meta">ZXLauncher.16.apk • Android 8.0+ (API 26+) • Apache 2.0</div>
             <div class="hero-actions">
               <a id="dl-release-btn" class="btn btn-filled" href="https://github.com/zzxxzzxxzx/ZX-Launcher/releases" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
                 </svg>
-                <span data-i18n="dl_btn_release">ดาวน์โหลด APK</span>
+                <span id="dl-release-label" data-i18n="dl_btn_release">ดาวน์โหลด v16.7.3 APK</span>
               </a>
               <button class="btn btn-tonal-on-primary" id="open-changelog-btn" type="button" command="show-modal" commandfor="changelog-dialog" data-i18n="dl_btn_notes">ดูบันทึกการเปลี่ยนแปลง</button>
             </div>

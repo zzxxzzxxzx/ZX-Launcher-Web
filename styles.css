@@ -140,7 +140,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --md-bg: var(--bg-dark);
     --md-surface-lowest: var(--sc-lowest-dark);
     --md-surface-low: var(--sc-low-dark);
@@ -165,6 +165,31 @@
     --md-success-container: var(--okc-dark);
     --md-on-success-container: var(--on-okc-dark);
   }
+}
+
+:root[data-theme="dark"] {
+  --md-bg: var(--bg-dark);
+  --md-surface-lowest: var(--sc-lowest-dark);
+  --md-surface-low: var(--sc-low-dark);
+  --md-surface: var(--sc-dark);
+  --md-surface-high: var(--sc-high-dark);
+  --md-surface-highest: var(--sc-highest-dark);
+  --md-on-surface: var(--on-surface-dark);
+  --md-on-surface-variant: var(--on-surface-var-dark);
+  --md-outline: var(--outline-dark);
+  --md-outline-variant: var(--outline-var-dark);
+  --md-primary: var(--p-dark);
+  --md-on-primary: var(--on-p-dark);
+  --md-primary-container: var(--pc-dark);
+  --md-on-primary-container: var(--on-pc-dark);
+  --md-secondary: var(--sec-dark);
+  --md-secondary-container: var(--sec-c-dark);
+  --md-on-secondary-container: var(--on-sec-c-dark);
+  --md-tertiary: var(--t-dark);
+  --md-tertiary-container: var(--tc-dark);
+  --md-on-tertiary-container: var(--on-tc-dark);
+  --md-success-container: var(--okc-dark);
+  --md-on-success-container: var(--on-okc-dark);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -1168,6 +1193,7 @@ dialog {
 }
 
 .stack-dot {
+  position: relative;
   inline-size: 8px;
   block-size: 8px;
   padding: 0;
@@ -1175,6 +1201,12 @@ dialog {
   border-radius: var(--shape-full);
   background: color-mix(in oklab, var(--md-on-primary-container) 28%, transparent);
   transition: inline-size 180ms var(--md-ease-standard), background-color 180ms var(--md-ease-standard);
+}
+
+.stack-dot::after {
+  content: "";
+  position: absolute;
+  inset: -14px -6px;
 }
 
 .stack-dot[aria-selected="true"] {
@@ -1415,7 +1447,7 @@ dialog {
 
 .w-pill-dot {
   flex: 1;
-  min-block-size: 28px;
+  min-block-size: 36px;
   border-radius: 10px;
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
@@ -3143,6 +3175,10 @@ dialog::backdrop {
     transform-origin: 40px 40px;
     animation: m3-clock-sweep 3600s linear infinite;
   }
+  .w-analog-clock .clock-hand-hour {
+    transform-origin: 40px 40px;
+    animation: m3-clock-sweep 43200s linear infinite;
+  }
 
   /* Animated progress bars in Battery / System Monitor */
   .w-bar > span {
@@ -3562,3 +3598,114 @@ html.is-theme-vt::view-transition-new(root) {
   }
 }
 
+
+/* ── Studio Disabled States, Import Panel & Stable Download Link ─────────── */
+.studio-field.is-disabled,
+.studio-row-2.is-disabled {
+  opacity: 0.48;
+  transition: opacity var(--md-dur-short4) var(--md-ease-standard);
+}
+
+.studio-field.is-disabled :is(select, input, button),
+.studio-row-2.is-disabled :is(select, input, button) {
+  cursor: not-allowed;
+}
+
+.studio-field.is-dynamic-mode .m3-chip-row {
+  opacity: 0.68;
+}
+
+.studio-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.studio-inline-hint {
+  font-size: 0.76rem;
+  color: var(--md-on-surface-variant);
+}
+
+.studio-import-panel {
+  margin-block-start: 10px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--md-outline-variant);
+  display: grid;
+  gap: 8px;
+}
+
+.studio-import-panel[hidden] {
+  display: none;
+}
+
+.studio-import-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.studio-import-row .m3-input {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.studio-import-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.studio-file-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 4px 12px;
+  border-radius: var(--shape-full);
+  background: var(--md-surface-high);
+  color: var(--md-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-file-btn:hover {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.studio-import-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+
+.studio-import-status[data-state="ok"] {
+  color: var(--md-primary);
+}
+
+.studio-import-status[data-state="err"] {
+  color: #b3261e;
+}
+
+.dl-stable-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--md-on-primary-container);
+  opacity: 0.9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dl-stable-link:hover {
+  opacity: 1;
+}
+
+.dl-stable-link[hidden] {
+  display: none;
+}

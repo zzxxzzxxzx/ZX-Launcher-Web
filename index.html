@@ -12,7 +12,7 @@
         document.documentElement.dataset.theme = s;
       }
       const seed = localStorage.getItem("zx-seed");
-      if (seed && ["sky", "emerald", "amber", "sakura"].includes(seed)) {
+      if (seed && ["sky", "emerald", "amber", "sakura", "lavender", "crimson", "teal", "mono"].includes(seed)) {
         document.documentElement.dataset.seed = seed;
       }
     } catch (_) {}
@@ -119,6 +119,12 @@
       </nav>
 
       <div class="header-controls">
+        <button id="header-cmd-btn" class="m3-icon-btn cmd-trigger-btn" type="button" aria-label="เปิด Command Palette (Ctrl+K)" data-i18n-aria="cmd_open_aria" title="Command Palette (⌘K / Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
         <button id="lang-toggle" class="m3-text-btn lang-toggle" type="button" aria-label="สลับภาษาเป็นอังกฤษ" data-i18n-aria="lang_switch_aria">
           <span id="lang-label">TH / EN</span>
         </button>
@@ -141,7 +147,7 @@
           </svg>
         </button>
 
-        <div id="theme-popover" class="theme-popover" popover="auto" aria-label="ธีม Material You" data-i18n-aria="theme_title">
+        <div id="theme-popover" class="theme-popover" popover="manual" aria-label="ธีม Material You" data-i18n-aria="theme_title">
           <div class="theme-popover-header">
             <span class="theme-popover-title" data-i18n="theme_title">ธีม Material You</span>
             <button class="m3-icon-btn" type="button" popovertarget="theme-popover" popovertargetaction="hide" aria-label="ปิด" data-i18n-aria="btn_close">
@@ -177,6 +183,22 @@
                 <span class="swatch-dot" style="background:#C2185B" aria-hidden="true"></span>
                 <span>Sakura</span>
               </button>
+              <button class="swatch-btn" type="button" data-seed-choice="lavender" aria-pressed="false">
+                <span class="swatch-dot" style="background:#6750A4" aria-hidden="true"></span>
+                <span>Lavender</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="crimson" aria-pressed="false">
+                <span class="swatch-dot" style="background:#C62828" aria-hidden="true"></span>
+                <span>Crimson</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="teal" aria-pressed="false">
+                <span class="swatch-dot" style="background:#006A6A" aria-hidden="true"></span>
+                <span>Teal</span>
+              </button>
+              <button class="swatch-btn" type="button" data-seed-choice="mono" aria-pressed="false">
+                <span class="swatch-dot" style="background:#525866" aria-hidden="true"></span>
+                <span>Mono</span>
+              </button>
             </div>
           </div>
         </div>
@@ -190,6 +212,7 @@
   <main id="main-content">
     <!-- ── 1. Hero Section ─────────────────────────────────────────────── -->
     <section id="overview" class="hero section" tabindex="-1">
+      <div class="hero-ambient-orb" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-app-icon" aria-hidden="true">
@@ -237,6 +260,18 @@
 
         <!-- Interactive Material 3 Phone Preview -->
         <div class="phone-stage">
+          <div class="phone-float-badge badge-tl" aria-hidden="true">
+            <span class="badge-dot"></span>
+            <span>Material 3</span>
+          </div>
+          <div class="phone-float-badge badge-mr" aria-hidden="true">
+            <span class="badge-dot"></span>
+            <span>Edge Glow 2.0</span>
+          </div>
+          <div class="phone-float-badge badge-bl" aria-hidden="true">
+            <span class="badge-dot"></span>
+            <span>13 M3 Widgets</span>
+          </div>
           <div class="phone-frame" role="region" aria-label="ตัวอย่างหน้าจอหลัก ZX Launcher" data-i18n-aria="phone_aria">
             <div class="phone-screen">
               <div class="phone-edge-glow" aria-hidden="true"></div>
@@ -259,6 +294,7 @@
                     <div class="smart-stack-main" id="hero-stack-main">09:41</div>
                     <div class="smart-stack-sub" id="hero-stack-sub">ศุกร์ 25 ธ.ค. • แบต 88%</div>
                   </div>
+                  <div class="smart-stack-progress" aria-hidden="true"><span id="hero-stack-progress-bar"></span></div>
                 </div>
 
                 <div class="phone-app-grid" aria-hidden="true">
@@ -297,18 +333,30 @@
                 </div>
               </div>
 
-              <div class="phone-dock" aria-hidden="true">
-                <div class="phone-search-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <div class="phone-dock">
+                <button type="button" class="phone-search-pill" id="phone-cmd-trigger" aria-label="เปิด Command Palette" data-i18n-aria="cmd_open_aria">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
                   </svg>
                   <span data-i18n="phone_search_hint">ค้นหาแอปหรือคำสั่ง…</span>
-                </div>
-                <div class="phone-gesture-bar"></div>
+                  <kbd class="phone-kbd" aria-hidden="true">⌘K</kbd>
+                </button>
+                <div class="phone-gesture-bar" aria-hidden="true"></div>
               </div>
             </div>
           </div>
-          <p class="phone-caption" data-i18n="phone_hint">แตะจุดบนการ์ด Smart Stack เพื่อดูตัวอย่างการ์ดอื่น</p>
+          <div class="phone-demo-controls" role="group" aria-label="ทดลองเอฟเฟกต์หน้าจอ" data-i18n-aria="phone_demo_aria">
+            <button type="button" class="phone-demo-chip" id="demo-seed-btn" aria-pressed="false">
+              <span data-i18n="demo_seed">Dynamic Color</span>
+            </button>
+            <button type="button" class="phone-demo-chip" id="demo-glow-btn" aria-pressed="true">
+              <span data-i18n="demo_glow">Edge Glow</span>
+            </button>
+            <button type="button" class="phone-demo-chip" id="demo-wall-btn" aria-pressed="false">
+              <span data-i18n="demo_wall">วอลเปเปอร์</span>
+            </button>
+          </div>
+          <p class="phone-caption" data-i18n="phone_hint">แตะจุดบน Smart Stack หรือกด ⌘K เพื่อลอง Command Palette 2.0</p>
         </div>
       </div>
     </section>
@@ -321,6 +369,25 @@
           <p class="section-subtitle" data-i18n="feat_subtitle">
             รวมจุดแข็งของ Lawnchair 16 เข้ากับเครื่องมือเฉพาะของ ZX Launcher อย่างลงตัว
           </p>
+        </div>
+
+        <div class="highlights-strip" aria-label="ไฮไลต์สำคัญ" data-i18n-aria="hl_aria">
+          <div class="highlight-pill">
+            <strong>13</strong>
+            <span data-i18n="hl_widgets">วิดเจ็ตในตัว</span>
+          </div>
+          <div class="highlight-pill">
+            <strong>20+</strong>
+            <span data-i18n="hl_search">ตัวค้นหาและคำสั่ง</span>
+          </div>
+          <div class="highlight-pill">
+            <strong>SHA-256</strong>
+            <span data-i18n="hl_sha">ตรวจลายเซ็นอัปเดต</span>
+          </div>
+          <div class="highlight-pill">
+            <strong>0</strong>
+            <span data-i18n="hl_trackers">ตัวติดตาม • โอเพนซอร์ส</span>
+          </div>
         </div>
 
         <div class="features-grid">
@@ -403,7 +470,7 @@
         <div class="widgets-grid" id="widgets-grid">
           <article class="widget-card" data-cat="time">
             <div class="widget-preview tone-primary">
-              <div class="w-big">09:41</div>
+              <div class="w-big" id="w-live-glance"><span id="w-live-hh">09</span><span class="w-colon" aria-hidden="true">:</span><span id="w-live-mm">41</span></div>
               <div class="w-sub">Fri, 25 Dec • 88%</div>
             </div>
             <div class="widget-info">
@@ -414,7 +481,7 @@
 
           <article class="widget-card" data-cat="time">
             <div class="widget-preview tone-secondary is-centered">
-              <div class="w-big w-vertical">09<br>41</div>
+              <div class="w-big w-vertical"><span id="w-vert-hh">09</span><br><span id="w-vert-mm">41</span></div>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>Vertical Clock</h3><span class="widget-num">02</span></div>
@@ -495,10 +562,10 @@
 
           <article class="widget-card" data-cat="tools">
             <div class="widget-preview is-centered">
-              <div class="w-search-pill">
+              <button type="button" class="w-search-pill" id="widget-cmd-trigger" aria-label="เปิด Command Palette" data-i18n-aria="cmd_open_aria">
                 <span class="w-accent" aria-hidden="true">⌕</span>
-                <span>Search…</span>
-              </div>
+                <span>Search<span class="w-caret" aria-hidden="true"></span></span>
+              </button>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>Search Pill</h3><span class="widget-num">08</span></div>
@@ -542,7 +609,10 @@
 
           <article class="widget-card" data-cat="tools">
             <div class="widget-preview tone-secondary">
-              <strong class="w-title">Now Playing</strong>
+              <div class="w-np-head">
+                <strong class="w-title">Now Playing</strong>
+                <span class="w-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
               <span class="w-sub">Calm Morning</span>
               <div class="w-bar w-bar-live"><span style="width:62%"></span></div>
             </div>
@@ -582,7 +652,7 @@
             <div class="studio-field">
               <span class="studio-label-text" data-i18n="studio_quick_label">พรีเซตเริ่มต้น</span>
               <div class="m3-chip-row" role="group" data-i18n-aria="studio_quick_label" aria-label="พรีเซตเริ่มต้น">
-                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="minimal_glass">Minimal Glass</button>
+                <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="minimal_tonal">Minimal Tonal</button>
                 <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="cyber_neon">Cyber Neon</button>
                 <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="sakura_bloom">Sakura Bloom</button>
                 <button type="button" class="filter-chip studio-quick-btn" data-quick-preset="battery_saver">Battery Saver</button>
@@ -703,7 +773,10 @@
             <div class="m3-card studio-qr-card">
               <div class="studio-qr-box" id="studio-qr-box"></div>
               <div class="studio-qr-meta">
-                <p data-i18n="studio_qr_hint">สแกนด้วยกล้องหรือวางลิงก์ใน Preset Modes → Import Recipe</p>
+                <div class="studio-qr-head-row">
+                  <p data-i18n="studio_qr_hint">สแกนด้วยกล้องหรือวางลิงก์ใน Preset Modes → Import Recipe</p>
+                  <span class="studio-byte-badge" id="studio-byte-badge" aria-live="polite">295 / 458 B</span>
+                </div>
                 <input id="studio-recipe-link" class="m3-input studio-link-input" type="text" readonly aria-label="Preset recipe deep link" />
                 <div class="studio-actions">
                   <a id="studio-open-link" class="btn btn-filled btn-sm" href="zxlauncher://import-preset" data-i18n="studio_open_app">เปิดในแอป</a>
@@ -966,6 +1039,28 @@
     </div>
     <div class="dialog-foot">
       <button class="btn btn-tonal btn-sm" type="button" command="close" commandfor="changelog-dialog" data-i18n="btn_close">ปิด</button>
+    </div>
+  </dialog>
+
+  <!-- Interactive Command Palette 2.0 Demo Dialog (Ctrl+K / ⌘K) -->
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-labelledby="cmd-dialog-title">
+    <div class="cmd-head">
+      <svg class="cmd-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <label id="cmd-dialog-title" for="cmd-input" class="sr-only" data-i18n="cmd_title">Command Palette 2.0</label>
+      <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำสั่ง, ชื่อส่วน หรือคำนวณ เช่น 128*4…" />
+      <button class="m3-icon-btn" type="button" id="cmd-close-btn" aria-label="ปิดหน้าต่าง" data-i18n-aria="btn_close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="cmd-calc-result" class="cmd-calc-result" hidden></div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="คำสั่งด่วน" data-i18n-aria="cmd_list_aria"></ul>
+    <div class="cmd-foot">
+      <span data-i18n="cmd_hint">ใช้ ↑↓ เลือก • Enter เพื่อทำงาน • Esc เพื่อปิด</span>
+      <span class="cmd-badge">Command Palette 2.0</span>
     </div>
   </dialog>
 

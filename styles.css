@@ -362,6 +362,151 @@
   }
 }
 
+
+/* Lavender Seed (Classic Material You Baseline Purple #6750A4) */
+:root[data-seed="lavender"] {
+  --bg-light: #fef7ff;
+  --bg-dark: #141218;
+  --sc-lowest-light: #ffffff;
+  --sc-lowest-dark: #0f0d13;
+  --sc-low-light: #f7f2fa;
+  --sc-low-dark: #1d1b20;
+  --sc-light: #f3edf7;
+  --sc-dark: #211f26;
+  --sc-high-light: #ece6f0;
+  --sc-high-dark: #2b2930;
+  --sc-highest-light: #e6e0e9;
+  --sc-highest-dark: #36343b;
+  --p-light: #6750a4;
+  --p-dark: #d0bcff;
+  --on-p-light: #ffffff;
+  --on-p-dark: #381e72;
+  --pc-light: #eaddff;
+  --pc-dark: #4f378b;
+  --on-pc-light: #21005d;
+  --on-pc-dark: #eaddff;
+  --sec-light: #625b71;
+  --sec-dark: #ccc2dc;
+  --sec-c-light: #e8def8;
+  --sec-c-dark: #4a4458;
+  --on-sec-c-light: #1d192b;
+  --on-sec-c-dark: #e8def8;
+  --t-light: #7d5260;
+  --t-dark: #efb8c8;
+  --tc-light: #ffd8e4;
+  --tc-dark: #633b48;
+  --on-tc-light: #31111d;
+  --on-tc-dark: #ffd8e4;
+}
+
+/* Crimson Seed (#C62828) */
+:root[data-seed="crimson"] {
+  --bg-light: #fff8f7;
+  --bg-dark: #1a1111;
+  --sc-lowest-light: #ffffff;
+  --sc-lowest-dark: #140c0c;
+  --sc-low-light: #fff0ef;
+  --sc-low-dark: #231918;
+  --sc-light: #fceae8;
+  --sc-dark: #271d1c;
+  --sc-high-light: #f6e4e2;
+  --sc-high-dark: #322726;
+  --sc-highest-light: #f0dedc;
+  --sc-highest-dark: #3d3231;
+  --p-light: #b3261e;
+  --p-dark: #ffb4ab;
+  --on-p-light: #ffffff;
+  --on-p-dark: #690005;
+  --pc-light: #ffdad6;
+  --pc-dark: #93000a;
+  --on-pc-light: #410002;
+  --on-pc-dark: #ffdad6;
+  --sec-light: #775652;
+  --sec-dark: #e7bdb7;
+  --sec-c-light: #ffdad6;
+  --sec-c-dark: #5d3f3c;
+  --on-sec-c-light: #2c1512;
+  --on-sec-c-dark: #ffdad6;
+  --t-light: #705c2e;
+  --t-dark: #dec48c;
+  --tc-light: #fcdfa6;
+  --tc-dark: #564419;
+  --on-tc-light: #251a00;
+  --on-tc-dark: #fcdfa6;
+}
+
+/* Teal Seed (#006A6A) */
+:root[data-seed="teal"] {
+  --bg-light: #f4fbfa;
+  --bg-dark: #0e1515;
+  --sc-lowest-light: #ffffff;
+  --sc-lowest-dark: #091010;
+  --sc-low-light: #eef5f4;
+  --sc-low-dark: #161d1d;
+  --sc-light: #e8efee;
+  --sc-dark: #1a2121;
+  --sc-high-light: #e2e9e9;
+  --sc-high-dark: #252b2b;
+  --sc-highest-light: #dce4e3;
+  --sc-highest-dark: #2f3636;
+  --p-light: #006a6a;
+  --p-dark: #4cdada;
+  --on-p-light: #ffffff;
+  --on-p-dark: #003737;
+  --pc-light: #9cf1f0;
+  --pc-dark: #004f4f;
+  --on-pc-light: #002020;
+  --on-pc-dark: #9cf1f0;
+  --sec-light: #4a6363;
+  --sec-dark: #b0cccc;
+  --sec-c-light: #cce8e7;
+  --sec-c-dark: #324b4b;
+  --on-sec-c-light: #051f1f;
+  --on-sec-c-dark: #cce8e7;
+  --t-light: #4b607c;
+  --t-dark: #b3c8e8;
+  --tc-light: #d3e4ff;
+  --tc-dark: #334863;
+  --on-tc-light: #041c35;
+  --on-tc-dark: #d3e4ff;
+}
+
+/* Monochrome Seed (Minimal Neutral Material You) */
+:root[data-seed="mono"] {
+  --bg-light: #f9f9fa;
+  --bg-dark: #121315;
+  --sc-lowest-light: #ffffff;
+  --sc-lowest-dark: #0c0d0f;
+  --sc-low-light: #f3f3f5;
+  --sc-low-dark: #1a1b1e;
+  --sc-light: #ededf0;
+  --sc-dark: #1f2024;
+  --sc-high-light: #e7e7eb;
+  --sc-high-dark: #292b30;
+  --sc-highest-light: #e1e2e6;
+  --sc-highest-dark: #34363c;
+  --p-light: #2f333b;
+  --p-dark: #d4d7df;
+  --on-p-light: #ffffff;
+  --on-p-dark: #1b1d22;
+  --pc-light: #dfe2ea;
+  --pc-dark: #434752;
+  --on-pc-light: #14161b;
+  --on-pc-dark: #f0f2f7;
+  --sec-light: #595d66;
+  --sec-dark: #c2c5ce;
+  --sec-c-light: #e3e5ec;
+  --sec-c-dark: #3c3f48;
+  --on-sec-c-light: #191b20;
+  --on-sec-c-dark: #e3e5ec;
+  --t-light: #475569;
+  --t-dark: #b8c4d4;
+  --tc-light: #dbe4f0;
+  --tc-dark: #334155;
+  --on-tc-light: #0f172a;
+  --on-tc-dark: #dbe4f0;
+}
+
 /* ── 2. Base Reset & Material 3 Typography ───────────────────────────────── */
 *,
 *::before,
@@ -2192,7 +2337,7 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 @keyframes m3-ripple-expand {
   from {
     transform: translate(-50%, -50%) scale(0);
-    opacity: 0.26;
+    opacity: 0.16;
   }
   to {
     transform: translate(-50%, -50%) scale(1);
@@ -2556,21 +2701,10 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .m3-icon-btn:hover {
-    transform: scale(1.07);
-  }
-  .m3-icon-btn:active {
-    transform: scale(0.9);
-  }
-  .theme-studio-btn svg {
-    transition: transform var(--md-dur-medium3) var(--md-spring-spatial-fast);
-  }
-  .theme-studio-btn:hover svg,
-  .theme-studio-btn[aria-expanded="true"] svg {
-    transform: rotate(-18deg) scale(1.1);
-  }
-  .m3-text-btn:active {
-    transform: scale(0.93);
+  @media (hover: hover) and (pointer: fine) {
+    .m3-icon-btn:hover {
+      background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
+    }
   }
 }
 
@@ -2586,20 +2720,10 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--elev-2);
-  }
-  .btn:active {
-    transform: translateY(0) scale(0.95);
-    border-radius: var(--shape-md);
-    box-shadow: var(--elev-1);
-  }
-  .btn svg {
-    transition: transform var(--md-dur-medium2) var(--md-spring-spatial-fast);
-  }
-  .btn:hover svg {
-    transform: translateY(1px) scale(1.1);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      box-shadow: var(--elev-2);
+    }
   }
 }
 
@@ -2615,11 +2739,10 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .filter-chip:hover {
-    transform: translateY(-1px);
-  }
-  .filter-chip:active {
-    transform: scale(0.94);
+  @media (hover: hover) and (pointer: fine) {
+    .filter-chip:hover {
+      background: var(--md-surface-high);
+    }
   }
   .filter-chip[aria-pressed="true"] {
     border-radius: var(--shape-full);
@@ -3004,11 +3127,13 @@ dialog::backdrop {
   .phone-app:nth-child(7) { animation-delay: 500ms; }
   .phone-app:nth-child(8) { animation-delay: 540ms; }
 
-  .phone-frame:hover .phone-app:hover .phone-app-icon {
-    transform: translateY(-3px) scale(1.1);
-    border-radius: 14px;
-    background: var(--md-primary-container);
-    color: var(--md-on-primary-container);
+  @media (hover: hover) and (pointer: fine) {
+    .phone-frame:hover .phone-app:hover .phone-app-icon {
+      transform: translateY(-2px) scale(1.06);
+      border-radius: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
   }
   .phone-search-pill {
     transition:
@@ -3021,34 +3146,16 @@ dialog::backdrop {
   }
 }
 
-/* ── Scroll-Driven Entry Reveals (with Safe IO Fallback) ─────────────────── */
+/* ── Staggered Scroll-Reveal Engine (Cross-Browser M3 Expressive) ────────── */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .section-header,
-    .feature-card,
-    .widget-card,
-    .studio-controls,
-    .studio-preview-frame,
-    .studio-qr-card,
-    .perm-card,
-    .accordion details,
-    .download-card,
-    .step-item {
-      animation: m3-scroll-reveal auto var(--md-ease-emphasized-decel) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
-    }
-  }
-
-  /* JS IntersectionObserver fallback class when view() timeline isn't supported */
   .reveal-pending {
     opacity: 0;
-    translate: 0 26px;
-    scale: 0.97;
+    translate: 0 24px;
+    scale: 0.985;
     transition:
       opacity var(--md-dur-long1) var(--md-ease-emphasized-decel),
-      translate var(--md-dur-long2) var(--md-spring-spatial-slow),
-      scale var(--md-dur-long2) var(--md-spring-spatial-slow);
+      translate var(--md-dur-long2) var(--md-ease-emphasized-decel),
+      scale var(--md-dur-long2) var(--md-ease-emphasized-decel);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -3056,6 +3163,16 @@ dialog::backdrop {
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+
+  .section-header.reveal-pending::before {
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 640ms var(--md-spring-spatial-default) 140ms;
+  }
+
+  .section-header.reveal-pending.is-revealed::before {
+    transform: scaleX(1);
   }
 }
 
@@ -3723,4 +3840,680 @@ html.is-theme-vt::view-transition-new(root) {
 .channel-switch-on-primary button[aria-pressed="true"] {
   background: var(--md-primary);
   color: var(--md-on-primary);
+}
+
+/* ==========================================================================
+   Enhanced Visual Decorations & Expressive Micro-Animations
+   ========================================================================== */
+
+/* 1. Hero Technical Dot-Grid Backdrop & Secondary Counter-Drifting Orb */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--md-on-surface) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 75% 65% at 62% 42%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 62% 42%, #000 18%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.hero-ambient-orb {
+  position: absolute;
+  inset-block-end: -130px;
+  inset-inline-start: -110px;
+  inline-size: clamp(240px, 34vw, 440px);
+  block-size: clamp(240px, 34vw, 440px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--md-tertiary-container) 55%, transparent),
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 2. Floating Liquid Glass Badges around Hero Phone */
+.phone-stage {
+  position: relative;
+}
+
+.phone-float-badge {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .phone-float-badge {
+    position: absolute;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: var(--shape-full);
+    background: var(--md-surface-lowest);
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: var(--elev-2);
+    color: var(--md-on-surface);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .phone-float-badge .badge-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-primary) 24%, transparent);
+  }
+
+  .phone-float-badge.badge-tl {
+    inset-block-start: 38px;
+    inset-inline-start: -18px;
+  }
+
+  .phone-float-badge.badge-mr {
+    inset-block-start: 46%;
+    inset-inline-end: -22px;
+  }
+  .phone-float-badge.badge-mr .badge-dot {
+    background: var(--md-tertiary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-tertiary) 24%, transparent);
+  }
+
+  .phone-float-badge.badge-bl {
+    inset-block-end: 82px;
+    inset-inline-start: -24px;
+  }
+}
+
+/* 3. Phone 3D Specular Glass Glare & Smart Stack Auto-Progress Bar */
+
+
+.smart-stack-progress {
+  margin-block-start: 8px;
+  block-size: 2.5px;
+  border-radius: var(--shape-full);
+  background: color-mix(in oklab, var(--md-on-primary-container) 16%, transparent);
+  overflow: hidden;
+}
+
+.smart-stack-progress > span {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: color-mix(in oklab, var(--md-on-primary-container) 65%, transparent);
+}
+
+/* 4. Live Mini-Widget Decorations (Blinking Colon, Caret, Equalizer) */
+.w-colon {
+  display: inline-block;
+  margin-inline: 1px;
+}
+
+.w-caret {
+  display: inline-block;
+  inline-size: 1.5px;
+  block-size: 0.95em;
+  margin-inline-start: 2px;
+  vertical-align: -0.1em;
+  background: var(--md-primary);
+  border-radius: 1px;
+}
+
+.w-np-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.w-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  block-size: 14px;
+}
+
+.w-eq i {
+  display: block;
+  inline-size: 3px;
+  block-size: 6px;
+  border-radius: 99px;
+  background: var(--md-primary);
+}
+
+.w-eq i:nth-child(2) { block-size: 12px; }
+.w-eq i:nth-child(3) { block-size: 8px; }
+
+/* 5. Section Header Accent Pill & Download Card Decorative Rings */
+.section-header::before {
+  content: "";
+  display: block;
+  inline-size: 40px;
+  block-size: 4px;
+  border-radius: var(--shape-full);
+  background: linear-gradient(90deg, var(--md-primary), var(--md-tertiary));
+  margin-block-end: 12px;
+  opacity: 0.85;
+}
+
+.download-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.download-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.download-card::before,
+.download-card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.download-card::before {
+  inline-size: 340px;
+  block-size: 340px;
+  inset-block-start: -150px;
+  inset-inline-end: -110px;
+  border: 1.5px solid color-mix(in oklab, var(--md-on-primary-container) 16%, transparent);
+  background: radial-gradient(circle, color-mix(in oklab, var(--md-primary) 14%, transparent), transparent 68%);
+}
+
+.download-card::after {
+  inline-size: 220px;
+  block-size: 220px;
+  inset-block-end: -110px;
+  inset-inline-start: -60px;
+  border: 1.5px solid color-mix(in oklab, var(--md-on-primary-container) 12%, transparent);
+}
+
+
+
+/* 7. Motion-Safe Keyframes & Triggers */
+@keyframes m3-orb-counter {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -22px, 0) scale(1.08); }
+}
+
+@keyframes m3-badge-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes m3-stack-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes m3-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@keyframes m3-eq-bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes m3-btn-sheen {
+  0% { inset-inline-start: -60%; opacity: 0; }
+  20% { opacity: 1; }
+  100% { inset-inline-start: 130%; opacity: 0; }
+}
+
+@keyframes m3-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ambient-orb {
+    animation: m3-orb-counter 18s ease-in-out infinite;
+  }
+
+  .hero .channel-switch {
+    animation: m3-slide-up-fade var(--md-dur-long2) var(--md-ease-emphasized-decel) 210ms both;
+  }
+
+  .phone-float-badge.badge-tl {
+    animation: m3-pop-in var(--md-dur-long1) var(--md-ease-emphasized-decel) 300ms backwards;
+  }
+  .phone-float-badge.badge-mr {
+    animation: m3-pop-in var(--md-dur-long1) var(--md-ease-emphasized-decel) 400ms backwards;
+  }
+  .phone-float-badge.badge-bl {
+    animation: m3-pop-in var(--md-dur-long1) var(--md-ease-emphasized-decel) 500ms backwards;
+  }
+
+  .smart-stack-progress > span.is-running {
+    animation: m3-stack-fill 4.5s linear forwards;
+  }
+
+  .phone-app {
+    transition: transform var(--md-dur-medium1) var(--md-spring-spatial-fast);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .phone-app:hover {
+      transform: translateY(-2px);
+    }
+    .phone-app:hover .phone-app-icon {
+      box-shadow: var(--elev-1);
+    }
+  }
+
+  .w-colon {
+    animation: m3-blink 1.4s steps(1, end) infinite;
+  }
+
+  .w-caret {
+    animation: m3-blink 1.05s steps(1, end) infinite;
+  }
+
+  .w-eq i {
+    transform-origin: bottom center;
+    block-size: 13px;
+    animation: m3-eq-bounce 0.9s ease-in-out infinite;
+  }
+  .w-eq i:nth-child(1) { animation-delay: 0ms; }
+  .w-eq i:nth-child(2) { animation-delay: 220ms; }
+  .w-eq i:nth-child(3) { animation-delay: 440ms; }
+
+
+
+  .channel-switch button {
+    transition:
+      background-color var(--md-dur-short4) var(--md-ease-standard),
+      color var(--md-dur-short4) var(--md-ease-standard),
+      transform var(--md-dur-short3) var(--md-spring-spatial-fast);
+  }
+  .channel-switch button:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ==========================================================================
+   Authentic Material 3 Expressive Button Motion (Shape Morph + State Layer)
+   ========================================================================== */
+.m3-ripple {
+  background: currentColor;
+  animation: m3-ripple-expand 480ms var(--md-ease-emphasized-decel) forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .m3-icon-btn,
+  .m3-text-btn,
+  .filter-chip,
+  .phone-demo-chip,
+  .swatch-btn,
+  .studio-file-btn,
+  .m3-fab {
+    transition:
+      background-color var(--md-dur-short4) var(--md-ease-standard),
+      color var(--md-dur-short4) var(--md-ease-standard),
+      border-color var(--md-dur-short4) var(--md-ease-standard),
+      box-shadow var(--md-dur-short4) var(--md-ease-standard),
+      border-radius var(--md-dur-medium1) var(--md-spring-spatial-fast),
+      transform var(--md-dur-short4) var(--md-spring-spatial-fast);
+  }
+
+  /* Material 3 Expressive Shape Morph on press (pill -> rounded rect, gentle scale) */
+  .btn:active {
+    border-radius: var(--shape-sm);
+    transform: scale(0.975);
+  }
+
+  .btn-sm:active,
+  .filter-chip:active,
+  .phone-demo-chip:active,
+  .studio-file-btn:active {
+    border-radius: var(--shape-xs);
+    transform: scale(0.97);
+  }
+
+  .m3-icon-btn:active,
+  .m3-fab:active {
+    border-radius: var(--shape-md);
+    transform: scale(0.94);
+  }
+
+  .m3-text-btn:active,
+  .swatch-btn:active,
+  .m3-segmented button:active {
+    transform: scale(0.97);
+  }
+
+  /* Clean M3 checkmark spring */
+  .studio-check input[type="checkbox"]:checked {
+    transition: transform var(--md-dur-short4) var(--md-spring-spatial-fast);
+  }
+
+  /* Stagger delays for 8 theme swatches in popover */
+  .theme-popover:is(:popover-open, .\:popover-open):where(:not([data-closing])) .swatch-btn:nth-child(5) { animation-delay: 140ms; }
+  .theme-popover:is(:popover-open, .\:popover-open):where(:not([data-closing])) .swatch-btn:nth-child(6) { animation-delay: 175ms; }
+  .theme-popover:is(:popover-open, .\:popover-open):where(:not([data-closing])) .swatch-btn:nth-child(7) { animation-delay: 210ms; }
+  .theme-popover:is(:popover-open, .\:popover-open):where(:not([data-closing])) .swatch-btn:nth-child(8) { animation-delay: 245ms; }
+}
+
+/* ==========================================================================
+   Phone Live Demo Controls, Highlights Strip & Command Palette 2.0
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Interactive Hero Phone Search Pill & Demo Controls */
+.phone-search-pill {
+  inline-size: 100%;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.phone-kbd {
+  margin-inline-start: auto;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--md-on-surface) 10%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+
+.phone-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 14px;
+}
+
+.phone-demo-chip {
+  min-block-size: 34px;
+  padding: 5px 13px;
+  border-radius: var(--shape-full);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface-variant);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--md-dur-short4) var(--md-ease-standard),
+    color var(--md-dur-short4) var(--md-ease-standard),
+    border-color var(--md-dur-short4) var(--md-ease-standard),
+    transform var(--md-dur-short3) var(--md-spring-spatial-fast);
+}
+
+.phone-demo-chip[aria-pressed="true"] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+}
+
+/* Live Hero Phone Effects */
+.phone-screen.is-glow-off .phone-edge-glow {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.phone-screen[data-wall="tonal"] {
+  background: linear-gradient(160deg, var(--md-primary-container) 0%, var(--md-surface-low) 65%, var(--md-tertiary-container) 100%);
+}
+
+.phone-screen[data-wall="contrast"] {
+  background: linear-gradient(160deg, var(--md-secondary-container) 0%, var(--md-surface-highest) 100%);
+}
+
+/* Highlights Bento Metrics Strip */
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-end: 24px;
+}
+
+@media (max-width: 760px) {
+  .highlights-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.highlight-pill {
+  padding: 16px 18px;
+  border-radius: var(--shape-lg);
+  background: var(--md-surface-lowest);
+  display: grid;
+  gap: 2px;
+  transition: transform var(--md-dur-medium1) var(--md-spring-spatial-fast), box-shadow var(--md-dur-short4) var(--md-ease-standard);
+}
+
+.highlight-pill strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--md-primary);
+  line-height: 1.15;
+}
+
+.highlight-pill span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .highlight-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--elev-2);
+  }
+}
+
+/* Widget 08 clickable Search Pill button reset */
+button.w-search-pill {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Studio QR Capacity Badge */
+.studio-qr-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.studio-byte-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--shape-full);
+  background: var(--md-surface-high);
+  color: var(--md-on-surface-variant);
+}
+
+.studio-byte-badge[data-state="warn"] {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.studio-byte-badge[data-state="over"] {
+  background: #ffdadb;
+  color: #8c1d18;
+}
+
+/* Interactive Command Palette 2.0 Dialog */
+.cmd-dialog {
+  inline-size: min(560px, calc(100vw - 24px));
+  padding: 0;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-xl);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  box-shadow: var(--elev-3);
+  overflow: hidden;
+}
+
+.cmd-dialog::backdrop {
+  background: color-mix(in oklab, #000 38%, transparent);
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 12px 18px;
+  border-block-end: 1px solid var(--md-outline-variant);
+}
+
+.cmd-search-ico {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--md-primary);
+  flex: none;
+}
+
+.cmd-input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface);
+  font: inherit;
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.cmd-calc-result {
+  padding: 10px 18px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cmd-calc-result[hidden] {
+  display: none;
+}
+
+.cmd-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-block-size: 300px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--shape-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms var(--md-ease-standard);
+}
+
+.cmd-item[aria-selected="true"],
+.cmd-item:hover {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.cmd-item-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--shape-full);
+  background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
+}
+
+.cmd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  border-block-start: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-low);
+  font-size: 0.75rem;
+  color: var(--md-on-surface-variant);
+}
+
+.cmd-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--md-primary);
+}
+
+/* ── iOS / Touch Material 3 Ripple & Tap-Highlight Stability ─────────────── */
+button,
+a,
+summary,
+.smart-stack-card,
+.phone-app {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn,
+.m3-icon-btn,
+.m3-text-btn,
+.filter-chip,
+.phone-demo-chip,
+.swatch-btn,
+.m3-segmented button,
+.w-pill-dot,
+.studio-file-btn,
+.m3-fab {
+  position: relative;
+  overflow: hidden;
+}
+
+body,
+.site-header,
+.m3-card,
+.theme-popover,
+.phone-screen,
+.download-card {
+  transition: background-color 220ms var(--md-ease-standard), color 220ms var(--md-ease-standard), border-color 220ms var(--md-ease-standard);
 }

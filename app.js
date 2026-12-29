@@ -34,7 +34,20 @@ const I18N = {
     phone_aria: "ตัวอย่างหน้าจอหลัก ZX Launcher",
     stack_dots_aria: "สลับการ์ด Smart Stack",
     phone_search_hint: "ค้นหาแอปหรือคำสั่ง…",
-    phone_hint: "แตะจุดบนการ์ด Smart Stack เพื่อดูตัวอย่างการ์ดอื่น",
+    phone_hint: "แตะจุดบน Smart Stack หรือกด ⌘K เพื่อลอง Command Palette 2.0",
+    phone_demo_aria: "ทดลองเอฟเฟกต์หน้าจอ",
+    demo_seed: "Dynamic Color",
+    demo_glow: "Edge Glow",
+    demo_wall: "วอลเปเปอร์",
+    hl_aria: "ไฮไลต์สำคัญ",
+    hl_widgets: "วิดเจ็ตในตัว",
+    hl_search: "ตัวค้นหาและคำสั่ง",
+    hl_sha: "ตรวจลายเซ็นอัปเดต",
+    hl_trackers: "ตัวติดตาม • โอเพนซอร์ส",
+    cmd_open_aria: "เปิด Command Palette (Ctrl+K)",
+    cmd_title: "Command Palette 2.0",
+    cmd_list_aria: "คำสั่งด่วน",
+    cmd_hint: "ใช้ ↑↓ เลือก • Enter เพื่อทำงาน • Esc เพื่อปิด",
     feat_title: "ฟีเจอร์หลัก",
     feat_subtitle: "รวมจุดแข็งของ Lawnchair 16 เข้ากับเครื่องมือเฉพาะของ ZX Launcher อย่างลงตัว",
     f1_title: "หน้าโฮมและลิ้นชักแอป",
@@ -178,7 +191,20 @@ const I18N = {
     phone_aria: "ZX Launcher home screen preview",
     stack_dots_aria: "Switch Smart Stack card",
     phone_search_hint: "Search apps or commands…",
-    phone_hint: "Tap the dots on Smart Stack to preview cards",
+    phone_hint: "Tap Smart Stack dots or press ⌘K to try Command Palette 2.0",
+    phone_demo_aria: "Preview screen effects",
+    demo_seed: "Dynamic Color",
+    demo_glow: "Edge Glow",
+    demo_wall: "Wallpaper",
+    hl_aria: "Key highlights",
+    hl_widgets: "Native Widgets",
+    hl_search: "Search & Commands",
+    hl_sha: "Verified Updates",
+    hl_trackers: "Trackers • Open Source",
+    cmd_open_aria: "Open Command Palette (Ctrl+K)",
+    cmd_title: "Command Palette 2.0",
+    cmd_list_aria: "Quick commands",
+    cmd_hint: "↑↓ Navigate • Enter Run • Esc Close",
     feat_title: "Core Features",
     feat_subtitle: "Lawnchair 16 fundamentals paired with focused ZX Launcher tools.",
     f1_title: "Home Screen & App Drawer",
@@ -411,11 +437,65 @@ function updateStackView(direction = null) {
   renderStackDots();
 }
 
-document.querySelector(".smart-stack-card")?.addEventListener("click", (e) => {
-  if (e.target.closest(".stack-dot")) return;
-  stackIndex = (stackIndex + 1) % STACK_CARDS[currentLang].length;
-  updateStackView("next");
-});
+const stackCardEl = document.querySelector(".smart-stack-card");
+let stackAutoTimer = null;
+let stackPaused = false;
+
+function restartStackAutoCycle() {
+  clearInterval(stackAutoTimer);
+  const bar = document.getElementById("hero-stack-progress-bar");
+  if (prefersReducedMotion()) {
+    if (bar) bar.style.animation = "none";
+    return;
+  }
+  if (bar) {
+    bar.classList.remove("is-running");
+    void bar.offsetWidth;
+    if (!stackPaused) bar.classList.add("is-running");
+  }
+  if (stackPaused) return;
+  stackAutoTimer = setInterval(() => {
+    if (document.hidden || stackPaused) return;
+    stackIndex = (stackIndex + 1) % STACK_CARDS[currentLang].length;
+    updateStackView("next");
+    if (bar) {
+      bar.classList.remove("is-running");
+      void bar.offsetWidth;
+      bar.classList.add("is-running");
+    }
+  }, 4500);
+}
+
+if (stackCardEl) {
+  stackCardEl.addEventListener("click", (e) => {
+    if (e.target.closest(".stack-dot")) {
+      restartStackAutoCycle();
+      return;
+    }
+    stackIndex = (stackIndex + 1) % STACK_CARDS[currentLang].length;
+    updateStackView("next");
+    restartStackAutoCycle();
+  });
+  stackCardEl.addEventListener("pointerenter", () => {
+    stackPaused = true;
+    clearInterval(stackAutoTimer);
+    document.getElementById("hero-stack-progress-bar")?.classList.remove("is-running");
+  });
+  stackCardEl.addEventListener("pointerleave", () => {
+    stackPaused = false;
+    restartStackAutoCycle();
+  });
+  stackCardEl.addEventListener("focusin", () => {
+    stackPaused = true;
+    clearInterval(stackAutoTimer);
+    document.getElementById("hero-stack-progress-bar")?.classList.remove("is-running");
+  });
+  stackCardEl.addEventListener("focusout", () => {
+    stackPaused = false;
+    restartStackAutoCycle();
+  });
+  restartStackAutoCycle();
+}
 
 // ── 2. Language Switcher (TH / EN) ────────────────────────────────────────
 function applyLanguage(lang) {
@@ -475,15 +555,20 @@ function applyLiveReleaseLabels() {
 
 function setReleaseChannel(channel) {
   if (channel !== "prerelease" && channel !== "stable") return;
+  if (activeReleaseChannel === channel) return;
   activeReleaseChannel = channel;
   applyLiveReleaseLabels();
+  ["hero-version-chip", "hero-download-label", "dl-title", "dl-meta", "dl-release-label"].forEach((id) => {
+    replayAnimationClass(document.getElementById(id), "is-bump");
+  });
 }
 
 // ── 3. Material You Color Scheme & Dynamic Color Seeds ────────────────────
 const metaScheme = document.querySelector('meta[name="color-scheme"]');
 
 function runThemeTransition(originEl, updateFn) {
-  if (!supportsViewTransitions() || !originEl) {
+  const popoverOpen = Boolean(themePopover && themePopover.matches?.(":popover-open"));
+  if (!supportsViewTransitions() || !originEl || popoverOpen) {
     updateFn();
     return;
   }
@@ -544,7 +629,7 @@ function syncThemeControlsFromStorage() {
     const s = localStorage.getItem("zx-color-scheme");
     if (s === "light" || s === "dark") scheme = s;
     const sd = localStorage.getItem("zx-seed");
-    if (sd && ["sky", "emerald", "amber", "sakura"].includes(sd)) seed = sd;
+    if (sd && ["sky", "emerald", "amber", "sakura", "lavender", "crimson", "teal", "mono"].includes(sd)) seed = sd;
   } catch (_) {}
   document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === scheme));
@@ -610,6 +695,18 @@ if (themeBtn && themePopover) {
   themePopover.addEventListener("toggle", (e) => {
     themeBtn.setAttribute("aria-expanded", String(e.newState === "open"));
   });
+
+  // Safe light-dismiss for popover="manual" (never auto-closes when tapping inside on iOS)
+  document.addEventListener("pointerdown", (e) => {
+    if (!themePopover.matches?.(":popover-open")) return;
+    if (themePopover.contains(e.target) || themeBtn.contains(e.target)) return;
+    try { themePopover.hidePopover(); } catch (_) {}
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && themePopover.matches?.(":popover-open")) {
+      try { themePopover.hidePopover(); } catch (_) {}
+    }
+  });
 }
 
 // Header elevation on scroll
@@ -653,7 +750,9 @@ document.querySelectorAll("[data-widget-filter]").forEach((chip) => {
     const applyFilter = () => {
       widgetCards.forEach((card) => {
         const cats = (card.dataset.cat || "").split(" ");
-        card.hidden = !(filter === "all" || cats.includes(filter));
+        const show = filter === "all" || cats.includes(filter);
+        card.hidden = !show;
+        if (show) card.classList.add("is-revealed");
       });
     };
 
@@ -911,6 +1010,11 @@ function updateStudioOutput() {
 
   if (qrBox) {
     const byteLen = new TextEncoder().encode(deepLink).length;
+    const byteBadge = document.getElementById("studio-byte-badge");
+    if (byteBadge) {
+      byteBadge.textContent = `${byteLen} / ${MAX_QR_UTF8_BYTES} B`;
+      byteBadge.dataset.state = byteLen > MAX_QR_UTF8_BYTES ? "over" : (byteLen > MAX_QR_UTF8_BYTES * 0.85 ? "warn" : "ok");
+    }
     const svg = byteLen <= MAX_QR_UTF8_BYTES
       ? renderQrSvg(deepLink, { label: `QR Code for ${recipe.n}` })
       : "";
@@ -942,8 +1046,8 @@ document.querySelectorAll("[data-surface-style]").forEach((btn) => {
   });
 });
 const QUICK_PRESETS = {
-  minimal_glass: {
-    n: "Minimal Glass", ge: true, gs: "AMBIENT_BLOOM", gm: "SYSTEM_DYNAMIC",
+  minimal_tonal: {
+    n: "Minimal Tonal", ge: true, gs: "AMBIENT_BLOOM", gm: "SYSTEM_DYNAMIC",
     gp: "CYBER_BLUE", gw: 4, be: true, bi: 55, em: true, sb: true,
     wr: "smart_screen_on", ws: "surface_tonal"
   },
@@ -1316,7 +1420,11 @@ const RIPPLE_SELECTOR = [
   ".smart-stack-card",
   ".accordion summary",
   ".step-item",
-  ".m3-fab"
+  ".m3-fab",
+  ".studio-file-btn",
+  ".phone-demo-chip",
+  ".phone-search-pill",
+  ".w-search-pill"
 ].join(", ");
 
 document.addEventListener("pointerdown", (e) => {
@@ -1342,6 +1450,8 @@ document.addEventListener("pointerdown", (e) => {
   ripple.addEventListener("animationend", cleanup, { once: true });
   setTimeout(cleanup, 700);
 });
+
+
 
 // 10b. Feature Card radial spotlight tracking
 if (window.matchMedia?.("(pointer: fine)").matches) {
@@ -1406,14 +1516,10 @@ fabTop?.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
 });
 
-// 10e. Scroll reveal IntersectionObserver fallback (when view() timeline unsupported)
-if (
-  !CSS.supports?.("(animation-timeline: view()) and (animation-range: entry)") &&
-  !prefersReducedMotion() &&
-  "IntersectionObserver" in window
-) {
+// 10e. Staggered Scroll-Reveal Engine (runs reliably across all browsers)
+if (!prefersReducedMotion() && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
-    ".section-header, .feature-card, .widget-card, .studio-controls, .studio-preview-frame, .studio-qr-card, .perm-card, .accordion details, .download-card, .step-item"
+    ".section-header, .highlight-pill, #widgets .m3-chip-row, .feature-card, .widget-card, .studio-controls, .studio-preview-frame, .studio-qr-card, .perm-card, .accordion details, .download-card, .step-item, .footer-inner"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -1422,13 +1528,13 @@ if (
         io.unobserve(entry.target);
       }
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
 
   revealTargets.forEach((el) => {
     const parent = el.parentElement;
     if (parent) {
       const idx = Array.from(parent.children).indexOf(el);
-      el.style.setProperty("--reveal-delay", `${Math.min(idx * 45, 270)}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(idx * 75, 420)}ms`);
     }
     el.classList.add("reveal-pending");
     io.observe(el);
@@ -1457,7 +1563,254 @@ if (
   }
 })();
 
+// 10g. Sync Widget 01 & 02 digital clocks with local time
+(function syncDigitalClockWidgets() {
+  const update = () => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const wHh = document.getElementById("w-live-hh");
+    const wMm = document.getElementById("w-live-mm");
+    const vHh = document.getElementById("w-vert-hh");
+    const vMm = document.getElementById("w-vert-mm");
+    if (wHh) wHh.textContent = hh;
+    if (wMm) wMm.textContent = mm;
+    if (vHh) vHh.textContent = hh;
+    if (vMm) vMm.textContent = mm;
+  };
+  update();
+  setInterval(() => { if (!document.hidden) update(); }, 15000);
+})();
+
 syncThemeControlsFromStorage();
 applyLanguage(currentLang);
 measureHeaderNav(true);
 syncLatestGitHubReleases();
+
+// ── 11. Interactive Hero Phone Demo Controls (Material 3 Dynamic Color / Edge Glow / Tonal Surface)
+(function initPhoneDemoControls() {
+  const screen = document.querySelector(".phone-screen");
+  const seedBtn = document.getElementById("demo-seed-btn");
+  const glowBtn = document.getElementById("demo-glow-btn");
+  const wallBtn = document.getElementById("demo-wall-btn");
+  if (!screen) return;
+
+  const seeds = ["sky", "emerald", "amber", "sakura", "lavender", "crimson", "teal", "mono"];
+  const walls = ["default", "tonal", "contrast"];
+  let wallIdx = 0;
+
+  seedBtn?.addEventListener("click", () => {
+    const cur = document.documentElement.dataset.seed || "sky";
+    const nextSeed = seeds[(seeds.indexOf(cur) + 1) % seeds.length];
+    setSeed(nextSeed, seedBtn);
+    seedBtn.setAttribute("aria-pressed", String(nextSeed !== "sky"));
+  });
+
+  glowBtn?.addEventListener("click", () => {
+    const next = glowBtn.getAttribute("aria-pressed") !== "true";
+    glowBtn.setAttribute("aria-pressed", String(next));
+    screen.classList.toggle("is-glow-off", !next);
+  });
+
+  wallBtn?.addEventListener("click", () => {
+    wallIdx = (wallIdx + 1) % walls.length;
+    const mode = walls[wallIdx];
+    screen.dataset.wall = mode;
+    wallBtn.setAttribute("aria-pressed", String(mode !== "default"));
+  });
+})();
+
+// ── 12. Interactive Command Palette 2.0 (Ctrl+K / ⌘K + Safe Math Calculator)
+(function initCommandPalette() {
+  const dialog = document.getElementById("cmd-dialog");
+  const input = document.getElementById("cmd-input");
+  const listEl = document.getElementById("cmd-list");
+  const calcEl = document.getElementById("cmd-calc-result");
+  if (!dialog || !input || !listEl) return;
+
+  let activeIdx = 0;
+  let currentItems = [];
+
+  const getCommands = () => [
+    {
+      id: "dl-pre",
+      th: `ดาวน์โหลด ${releaseChannels.prerelease.tag} (Pre-release)`,
+      en: `Download ${releaseChannels.prerelease.tag} (Pre-release)`,
+      tag: "APK",
+      run: () => { setReleaseChannel("prerelease"); document.getElementById("download")?.scrollIntoView({ behavior: "smooth" }); }
+    },
+    {
+      id: "dl-stable",
+      th: `ดาวน์โหลด ${releaseChannels.stable.tag} (Stable)`,
+      en: `Download ${releaseChannels.stable.tag} (Stable)`,
+      tag: "Stable",
+      run: () => { setReleaseChannel("stable"); document.getElementById("download")?.scrollIntoView({ behavior: "smooth" }); }
+    },
+    {
+      id: "go-studio",
+      th: "ไปที่ Preset Studio & QR",
+      en: "Jump to Preset Studio & QR",
+      tag: "Studio",
+      run: () => document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" })
+    },
+    {
+      id: "go-widgets",
+      th: "ดูวิดเจ็ตทั้ง 13 ตัว",
+      en: "Explore 13 Native Widgets",
+      tag: "Widgets",
+      run: () => document.getElementById("widgets")?.scrollIntoView({ behavior: "smooth" })
+    },
+    {
+      id: "toggle-theme",
+      th: "สลับโหมดหน้าจอ สว่าง / มืด",
+      en: "Toggle Light / Dark Mode",
+      tag: "Theme",
+      run: () => {
+        const isDark = metaScheme?.content === "dark" || (metaScheme?.content === "light dark" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        setColorScheme(isDark ? "light" : "dark");
+      }
+    },
+    {
+      id: "seed-cycle",
+      th: "เปลี่ยนชุดสี Dynamic Color ถัดไป",
+      en: "Cycle Dynamic Color Seed",
+      tag: "Color",
+      run: () => {
+        const seeds = ["sky", "emerald", "amber", "sakura", "lavender", "crimson", "teal", "mono"];
+        const cur = document.documentElement.dataset.seed || "sky";
+        setSeed(seeds[(seeds.indexOf(cur) + 1) % seeds.length]);
+      }
+    },
+    {
+      id: "toggle-lang",
+      th: "Switch Language to English",
+      en: "สลับภาษาเป็นภาษาไทย",
+      tag: "TH/EN",
+      run: () => applyLanguage(currentLang === "th" ? "en" : "th")
+    },
+    {
+      id: "open-cl",
+      th: "เปิดบันทึกการเปลี่ยนแปลง (Changelog)",
+      en: "Open Release Changelog",
+      tag: "Notes",
+      run: () => {
+        const cl = document.getElementById("changelog-dialog");
+        if (cl && !cl.open) cl.showModal();
+      }
+    }
+  ];
+
+  // Safe arithmetic evaluator (numbers, + - * / ( ) . % only)
+  function evalMath(expr) {
+    const clean = expr.trim().replace(/×/g, "*").replace(/÷/g, "/");
+    if (!clean || !/^[\d+\-*/().%\s]+$/.test(clean) || !/[+\-*/%]/.test(clean)) return null;
+    try {
+      const val = Function(`"use strict"; return (${clean});`)();
+      if (typeof val === "number" && Number.isFinite(val)) {
+        return Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6)));
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    input.placeholder = currentLang === "th"
+      ? "พิมพ์คำสั่ง, ชื่อส่วน หรือคำนวณ เช่น 128 * 4…"
+      : "Type a command, section, or math like 128 * 4…";
+
+    const mathVal = evalMath(input.value);
+    if (calcEl) {
+      if (mathVal !== null) {
+        calcEl.hidden = false;
+        calcEl.innerHTML = `<span class="cmd-calc-expr">${input.value.trim()} =</span> <strong>${mathVal}</strong>`;
+      } else {
+        calcEl.hidden = true;
+      }
+    }
+
+    const cmds = getCommands();
+    currentItems = q
+      ? cmds.filter((c) => `${c.th} ${c.en} ${c.tag}`.toLowerCase().includes(q))
+      : cmds;
+    activeIdx = Math.min(activeIdx, Math.max(0, currentItems.length - 1));
+
+    listEl.replaceChildren();
+    currentItems.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.role = "option";
+      li.className = "cmd-item";
+      li.setAttribute("aria-selected", String(idx === activeIdx));
+      const label = document.createElement("span");
+      label.textContent = currentLang === "th" ? item.th : item.en;
+      const badge = document.createElement("span");
+      badge.className = "cmd-item-tag";
+      badge.textContent = item.tag;
+      li.append(label, badge);
+      li.addEventListener("mouseenter", () => {
+        activeIdx = idx;
+        updateActiveHighlight();
+      });
+      li.addEventListener("click", () => runItem(item));
+      listEl.appendChild(li);
+    });
+  }
+
+  function updateActiveHighlight() {
+    Array.from(listEl.children).forEach((li, idx) => {
+      li.setAttribute("aria-selected", String(idx === activeIdx));
+    });
+  }
+
+  function runItem(item) {
+    dialog.close();
+    if (item) item.run();
+  }
+
+  function openCmd() {
+    if (!dialog.open) {
+      input.value = "";
+      activeIdx = 0;
+      render();
+      dialog.showModal();
+      input.focus();
+    }
+  }
+
+  ["header-cmd-btn", "phone-cmd-trigger", "widget-cmd-trigger"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", openCmd);
+  });
+  document.getElementById("cmd-close-btn")?.addEventListener("click", () => dialog.close());
+  input.addEventListener("input", () => { activeIdx = 0; render(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" && currentItems.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % currentItems.length;
+      updateActiveHighlight();
+    } else if (e.key === "ArrowUp" && currentItems.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
+      updateActiveHighlight();
+    } else if (e.key === "Enter" && currentItems[activeIdx]) {
+      e.preventDefault();
+      runItem(currentItems[activeIdx]);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dialog.open) dialog.close();
+      else openCmd();
+    }
+  });
+})();
+
+// ── 13. Hydrate Preset Studio from ?preset=ZXP1_... URL param if present
+try {
+  const urlPreset = new URLSearchParams(window.location.search).get("preset");
+  if (urlPreset) {
+    const decoded = decodePresetInput(urlPreset);
+    if (decoded) applyRecipeToStudio(decoded);
+  }
+} catch (_) {}

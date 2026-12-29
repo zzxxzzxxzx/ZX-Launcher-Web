@@ -3691,21 +3691,36 @@ html.is-theme-vt::view-transition-new(root) {
   color: #b3261e;
 }
 
-.dl-stable-link {
+.channel-switch {
+  max-inline-size: 360px;
+  inline-size: 100%;
+}
+
+.channel-switch button {
   display: inline-flex;
   align-items: center;
-  font-size: 0.84rem;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+}
+
+.channel-ver {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
+  opacity: 0.85;
+}
+
+.channel-switch-on-primary {
+  border-color: color-mix(in oklab, var(--md-on-primary-container) 35%, transparent);
+}
+
+.channel-switch-on-primary button {
   color: var(--md-on-primary-container);
-  opacity: 0.9;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-inline-end-color: color-mix(in oklab, var(--md-on-primary-container) 35%, transparent);
 }
 
-.dl-stable-link:hover {
-  opacity: 1;
-}
-
-.dl-stable-link[hidden] {
-  display: none;
+.channel-switch-on-primary button[aria-pressed="true"] {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
 }

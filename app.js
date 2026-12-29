@@ -87,6 +87,14 @@ const I18N = {
     studio_open_app: "เปิดในแอป",
     studio_copy_link: "คัดลอกลิงก์",
     studio_download_file: ".zxpreset",
+    studio_quick_label: "พรีเซตเริ่มต้น",
+    studio_dynamic_hint: "กำลังใช้สีระบบ — แตะชุดสีเพื่อสลับเป็น Color Preset",
+    studio_import_btn: "นำเข้า",
+    studio_import_aria: "วางลิงก์ ZXP1_ หรือโค้ดพรีเซต",
+    studio_import_apply: "โหลด",
+    studio_import_file: "เลือกไฟล์ .zxpreset",
+    studio_import_ok: "นำเข้าพรีเซตเรียบร้อยแล้ว",
+    studio_import_err: "รูปแบบ ZXP1_ หรือ .zxpreset ไม่ถูกต้อง",
     studio_copied_msg: "คัดลอกแล้ว",
     studio_qr_overflow: "ข้อมูลยาวเกินขนาด QR กรุณาลดชื่อพรีเซตหรือใช้ปุ่มคัดลอกลิงก์",
     guide_title: "ความเป็นส่วนตัวและคู่มือติดตั้ง",
@@ -114,6 +122,9 @@ const I18N = {
     dl_desc: "ติดตั้งแยกจาก Lawnchair ได้อย่างปลอดภัยด้วยแพ็กเกจ com.zzxxzzxxzx.zxlauncher",
     dl_btn_release: "ดาวน์โหลด APK",
     dl_btn_notes: "ดูบันทึกการเปลี่ยนแปลง",
+    channel_switch_aria: "เลือกช่องทางเวอร์ชัน",
+    channel_pre: "Pre-release",
+    channel_stable: "Stable",
     s1_title: "ดาวน์โหลดไฟล์ APK",
     s1_desc: "รับไฟล์ ZXLauncher.16.apk ล่าสุดจาก GitHub Releases",
     s2_title: "ติดตั้งลงบนอุปกรณ์",
@@ -220,6 +231,14 @@ const I18N = {
     studio_open_app: "Open in App",
     studio_copy_link: "Copy Link",
     studio_download_file: ".zxpreset",
+    studio_quick_label: "Quick Presets",
+    studio_dynamic_hint: "Follows system color — tap a preset to switch to Color Preset",
+    studio_import_btn: "Import",
+    studio_import_aria: "Paste ZXP1_ link or preset code",
+    studio_import_apply: "Load",
+    studio_import_file: "Choose .zxpreset file",
+    studio_import_ok: "Preset imported into studio",
+    studio_import_err: "Invalid ZXP1_ link or .zxpreset file",
     studio_copied_msg: "Copied",
     studio_qr_overflow: "Payload exceeds QR capacity. Shorten the name or use Copy Link.",
     guide_title: "Privacy & Setup Guide",
@@ -247,6 +266,9 @@ const I18N = {
     dl_desc: "Installs safely alongside Lawnchair using isolated package com.zzxxzzxxzx.zxlauncher.",
     dl_btn_release: "Download APK",
     dl_btn_notes: "Release Notes",
+    channel_switch_aria: "Select release channel",
+    channel_pre: "Pre-release",
+    channel_stable: "Stable",
     s1_title: "Download the APK",
     s1_desc: "Grab the latest ZXLauncher.16.apk from GitHub Releases.",
     s2_title: "Install on your device",
@@ -302,7 +324,21 @@ let currentLang = (() => {
 })();
 
 let stackIndex = 0;
-let liveReleaseInfo = null;
+let activeReleaseChannel = "prerelease";
+const releaseChannels = {
+  prerelease: {
+    tag: "v16.7.3",
+    prerelease: true,
+    dlUrl: "https://github.com/zzxxzzxxzx/ZX-Launcher/releases",
+    metaText: "ZXLauncher.16.apk • Android 8.0+ (API 26+) • Apache 2.0"
+  },
+  stable: {
+    tag: "v16.5.0",
+    prerelease: false,
+    dlUrl: "https://github.com/zzxxzzxxzx/ZX-Launcher/releases/download/v16.5.0/ZXLauncher.16.apk",
+    metaText: "ZXLauncher.16.apk • 18.4 MB • 2026-12-18 • Android 8.0+"
+  }
+};
 
 const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -334,6 +370,21 @@ function renderStackDots() {
         const dir = idx > stackIndex ? "next" : "prev";
         stackIndex = idx;
         updateStackView(dir);
+      });
+      btn.addEventListener("keydown", (e) => {
+        const total = STACK_CARDS[currentLang].length;
+        let nextIdx = null;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % total;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + total) % total;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = total - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const dir = nextIdx > stackIndex ? "next" : "prev";
+          stackIndex = nextIdx;
+          updateStackView(dir);
+          dotsWrap.children[nextIdx]?.focus();
+        }
       });
       dotsWrap.appendChild(btn);
     });
@@ -392,21 +443,40 @@ function applyLanguage(lang) {
 }
 
 function applyLiveReleaseLabels() {
-  if (!liveReleaseInfo) return;
-  const { tag, prerelease, dlUrl, metaText } = liveReleaseInfo;
+  const info = releaseChannels[activeReleaseChannel] || releaseChannels.prerelease;
+  const { tag, prerelease, dlUrl, metaText } = info;
   const chip = document.getElementById("hero-version-chip");
   const heroBtn = document.getElementById("hero-download-btn");
   const heroLbl = document.getElementById("hero-download-label");
   const dlTitle = document.getElementById("dl-title");
   const dlMeta = document.getElementById("dl-meta");
   const dlBtn = document.getElementById("dl-release-btn");
+  const dlLbl = document.getElementById("dl-release-label");
 
-  if (chip) chip.textContent = prerelease ? `${tag} Pre-release` : tag;
+  if (chip) chip.textContent = prerelease ? `${tag} Pre-release` : `${tag} Stable`;
   if (heroBtn && dlUrl) heroBtn.href = dlUrl;
-  if (heroLbl) heroLbl.textContent = currentLang === "th" ? `ดาวน์โหลด ${tag} APK` : `Download ${tag} APK`;
+  const btnText = currentLang === "th" ? `ดาวน์โหลด ${tag} APK` : `Download ${tag} APK`;
+  if (heroLbl) heroLbl.textContent = btnText;
+  if (dlLbl) dlLbl.textContent = btnText;
   if (dlTitle) dlTitle.textContent = currentLang === "th" ? `พร้อมใช้งาน ZX Launcher ${tag}` : `Ready to try ZX Launcher ${tag}`;
   if (dlBtn && dlUrl) dlBtn.href = dlUrl;
   if (dlMeta && metaText) dlMeta.textContent = metaText;
+
+  document.querySelectorAll("[data-channel-ver='prerelease']").forEach((el) => {
+    el.textContent = releaseChannels.prerelease.tag;
+  });
+  document.querySelectorAll("[data-channel-ver='stable']").forEach((el) => {
+    el.textContent = releaseChannels.stable.tag;
+  });
+  document.querySelectorAll("[data-release-channel]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.releaseChannel === activeReleaseChannel));
+  });
+}
+
+function setReleaseChannel(channel) {
+  if (channel !== "prerelease" && channel !== "stable") return;
+  activeReleaseChannel = channel;
+  applyLiveReleaseLabels();
 }
 
 // ── 3. Material You Color Scheme & Dynamic Color Seeds ────────────────────
@@ -440,9 +510,11 @@ function setColorScheme(choice, originEl = null) {
   runThemeTransition(originEl, () => {
     if (choice === "system") {
       metaScheme.content = "light dark";
+      delete document.documentElement.dataset.theme;
       try { localStorage.removeItem("zx-color-scheme"); } catch (_) {}
     } else {
       metaScheme.content = choice;
+      document.documentElement.dataset.theme = choice;
       try { localStorage.setItem("zx-color-scheme", choice); } catch (_) {}
     }
     document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
@@ -740,9 +812,42 @@ let prevBlurIntensity = "";
 let prevSurfaceStyle = "";
 let qrBounceTimer = null;
 
+function syncStudioControlStates(recipe) {
+  const glowOff = !recipe.ge;
+  const blurOff = !recipe.be;
+  const isDynamic = recipe.gm === "SYSTEM_DYNAMIC";
+
+  const glowStyleEl = document.getElementById("studio-glow-style");
+  const colorModeEl = document.getElementById("studio-color-mode");
+  const glowWidthEl = document.getElementById("studio-glow-width");
+  const blurIntEl = document.getElementById("studio-blur-intensity");
+
+  if (glowStyleEl) glowStyleEl.disabled = glowOff;
+  if (colorModeEl) colorModeEl.disabled = glowOff;
+  if (glowWidthEl) glowWidthEl.disabled = glowOff;
+  if (blurIntEl) blurIntEl.disabled = blurOff;
+
+  document.querySelectorAll("[data-glow-preset]").forEach((btn) => {
+    btn.disabled = glowOff;
+  });
+
+  document.getElementById("studio-glow-selects")?.classList.toggle("is-disabled", glowOff);
+  document.getElementById("studio-glow-width-field")?.classList.toggle("is-disabled", glowOff);
+  document.getElementById("studio-blur-intensity-field")?.classList.toggle("is-disabled", blurOff);
+
+  const presetField = document.getElementById("studio-glow-preset-field");
+  if (presetField) {
+    presetField.classList.toggle("is-disabled", glowOff);
+    presetField.classList.toggle("is-dynamic-mode", !glowOff && isDynamic);
+  }
+  const hint = document.getElementById("studio-preset-mode-hint");
+  if (hint) hint.hidden = glowOff || !isDynamic;
+}
+
 function updateStudioOutput() {
   if (!document.getElementById("studio-form")) return;
   const recipe = buildPresetRecipeFromStudio();
+  syncStudioControlStates(recipe);
 
   const wOut = document.getElementById("studio-glow-width-out");
   const bOut = document.getElementById("studio-blur-intensity-out");
@@ -836,6 +941,142 @@ document.querySelectorAll("[data-surface-style]").forEach((btn) => {
     updateStudioOutput();
   });
 });
+const QUICK_PRESETS = {
+  minimal_glass: {
+    n: "Minimal Glass", ge: true, gs: "AMBIENT_BLOOM", gm: "SYSTEM_DYNAMIC",
+    gp: "CYBER_BLUE", gw: 4, be: true, bi: 55, em: true, sb: true,
+    wr: "smart_screen_on", ws: "surface_tonal"
+  },
+  cyber_neon: {
+    n: "Cyber Neon", ge: true, gs: "AURORA_SWEEP", gm: "PRESET",
+    gp: "CYBER_BLUE", gw: 7.5, be: true, bi: 35, em: true, sb: false,
+    wr: "minutes_15", ws: "outlined_glass"
+  },
+  sakura_bloom: {
+    n: "Sakura Bloom", ge: true, gs: "RIPPLE_PULSE", gm: "PRESET",
+    gp: "SAKURA_GLOW", gw: 6, be: true, bi: 50, em: true, sb: true,
+    wr: "smart_screen_on", ws: "primary_tonal"
+  },
+  battery_saver: {
+    n: "Battery Saver", ge: false, gs: "AMBIENT_BLOOM", gm: "SYSTEM_DYNAMIC",
+    gp: "EMERALD_MIST", gw: 3, be: false, bi: 0, em: false, sb: true,
+    wr: "minutes_30", ws: "surface_tonal"
+  }
+};
+
+const VALID_GLOW_STYLES = new Set(["AMBIENT_BLOOM", "AURORA_SWEEP", "RIPPLE_PULSE"]);
+const VALID_COLOR_MODES = new Set(["SYSTEM_DYNAMIC", "PRESET"]);
+const VALID_GLOW_PRESETS = new Set(Object.keys(GLOW_PRESET_COLORS));
+const VALID_SURFACES = new Set(["surface_tonal", "primary_tonal", "secondary_tonal", "tertiary_tonal", "outlined_glass"]);
+const VALID_REFRESH = new Set(["smart_screen_on", "minutes_15", "minutes_30", "hour_1", "manual_only"]);
+
+function applyRecipeToStudio(data) {
+  if (!data || typeof data !== "object") return false;
+  const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+  const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+
+  if (typeof data.n === "string" && data.n.trim()) setVal("studio-name", data.n.trim().slice(0, 40));
+  if ("ge" in data) setChk("studio-glow-enabled", data.ge);
+  if (VALID_GLOW_STYLES.has(data.gs)) setVal("studio-glow-style", data.gs);
+  if (VALID_COLOR_MODES.has(data.gm)) setVal("studio-color-mode", data.gm);
+  if (VALID_GLOW_PRESETS.has(data.gp)) {
+    document.querySelectorAll("[data-glow-preset]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.glowPreset === data.gp));
+    });
+  }
+  if (Number.isFinite(Number(data.gw))) {
+    setVal("studio-glow-width", String(Math.max(2, Math.min(12, Number(data.gw)))));
+  }
+  if ("be" in data) setChk("studio-blur-enabled", data.be);
+  if (Number.isFinite(Number(data.bi))) {
+    setVal("studio-blur-intensity", String(Math.max(0, Math.min(100, Math.round(Number(data.bi))))));
+  }
+  if ("em" in data) setChk("studio-motion", data.em);
+  if ("sb" in data) setChk("studio-battery", data.sb);
+  if (VALID_REFRESH.has(data.wr)) setVal("studio-refresh", data.wr);
+  if (VALID_SURFACES.has(data.ws)) {
+    document.querySelectorAll("[data-surface-style]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.surfaceStyle === data.ws));
+    });
+  }
+  updateStudioOutput();
+  return true;
+}
+
+function decodePresetInput(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("{")) {
+    try { return JSON.parse(trimmed); } catch (_) { return null; }
+  }
+  let token = trimmed;
+  const idx = token.indexOf("ZXP1_");
+  if (idx !== -1) token = token.slice(idx + 5).split(/[&#\s]/)[0];
+  else return null;
+  try {
+    const b64 = token.replaceAll("-", "+").replaceAll("_", "/") + "=".repeat((4 - (token.length % 4)) % 4);
+    const binary = atob(b64);
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch (_) {
+    return null;
+  }
+}
+
+document.querySelectorAll("[data-quick-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const preset = QUICK_PRESETS[btn.dataset.quickPreset];
+    if (!preset) return;
+    document.querySelectorAll("[data-quick-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    applyRecipeToStudio(preset);
+  });
+});
+
+const importToggleBtn = document.getElementById("studio-import-toggle");
+const importPanel = document.getElementById("studio-import-panel");
+const importInput = document.getElementById("studio-import-input");
+const importStatus = document.getElementById("studio-import-status");
+
+function setImportStatus(ok) {
+  if (!importStatus) return;
+  importStatus.textContent = ok
+    ? (I18N[currentLang]?.studio_import_ok || "Imported")
+    : (I18N[currentLang]?.studio_import_err || "Invalid preset");
+  importStatus.dataset.state = ok ? "ok" : "err";
+}
+
+importToggleBtn?.addEventListener("click", () => {
+  if (!importPanel) return;
+  const willOpen = importPanel.hidden;
+  importPanel.hidden = !willOpen;
+  importToggleBtn.setAttribute("aria-expanded", String(willOpen));
+  if (willOpen) importInput?.focus();
+});
+
+document.getElementById("studio-import-apply")?.addEventListener("click", () => {
+  const decoded = decodePresetInput(importInput?.value);
+  if (decoded && applyRecipeToStudio(decoded)) {
+    setImportStatus(true);
+    if (importInput) importInput.value = "";
+  } else {
+    setImportStatus(false);
+  }
+});
+
+document.getElementById("studio-import-file")?.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const decoded = decodePresetInput(text);
+    setImportStatus(Boolean(decoded && applyRecipeToStudio(decoded)));
+  } catch (_) {
+    setImportStatus(false);
+  } finally {
+    e.target.value = "";
+  }
+});
+
 document.getElementById("studio-download-btn")?.addEventListener("click", () => {
   const recipe = buildPresetRecipeFromStudio();
   const slug = recipe.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "zx-preset";
@@ -892,32 +1133,65 @@ if (!("CommandEvent" in window)) {
 }
 
 // ── 8. Live GitHub Release Sync (10-min sessionStorage cache) ─────────────
-const RELEASE_CACHE_KEY = "zx_latest_releases_v1";
+const RELEASE_CACHE_KEY = "zx_latest_releases_v2";
 const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+const BUILTIN_CHANGELOG_VERSION = "v16.7.3";
+
+function cleanReleaseLine(line) {
+  const trimmed = line.trim();
+  if (!trimmed || /^#{1,6}\s/.test(trimmed) || /^[-*_]{3,}$/.test(trimmed)) return "";
+  return trimmed
+    .replace(/^[-*+]\s+/, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function compareSemver(a, b) {
+  const pa = String(a || "").replace(/^v/i, "").split(".").map(Number);
+  const pb = String(b || "").replace(/^v/i, "").split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
 
 async function syncLatestGitHubReleases() {
   let releases = null;
+  let stableRel = null;
   try {
     const cached = sessionStorage.getItem(RELEASE_CACHE_KEY);
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Date.now() - parsed.ts < RELEASE_CACHE_TTL_MS && Array.isArray(parsed.data)) {
         releases = parsed.data;
+        stableRel = parsed.stable || null;
       }
     }
   } catch (_) {}
 
   if (!releases) {
     try {
-      const res = await fetch("https://api.github.com/repos/zzxxzzxxzx/ZX-Launcher/releases?per_page=5", {
+      const opts = {
         signal: typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(6000) : undefined
-      });
-      if (!res.ok) return;
-      const data = await res.json();
+      };
+      const [listRes, stableRes] = await Promise.allSettled([
+        fetch("https://api.github.com/repos/zzxxzzxxzx/ZX-Launcher/releases?per_page=5", opts),
+        fetch("https://api.github.com/repos/zzxxzzxxzx/ZX-Launcher/releases/latest", opts)
+      ]);
+      if (listRes.status !== "fulfilled" || !listRes.value.ok) return;
+      const data = await listRes.value.json();
       if (!Array.isArray(data) || data.length === 0) return;
       releases = data;
+      if (stableRes.status === "fulfilled" && stableRes.value.ok) {
+        stableRel = await stableRes.value.json();
+      }
       try {
-        sessionStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        sessionStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({ ts: Date.now(), data, stable: stableRel }));
       } catch (_) {}
     } catch (_) {
       return;
@@ -930,53 +1204,81 @@ async function syncLatestGitHubReleases() {
     return m ? m[0] : (rel?.tag_name || rel?.name || "");
   };
 
+  const getApkAsset = (rel) =>
+    Array.isArray(rel?.assets)
+      ? rel.assets.find((a) => typeof a.name === "string" && a.name.endsWith(".apk"))
+      : null;
+
   const latest = releases[0];
   const tag = extractVersion(latest);
   if (!tag) return;
-  const apkAsset = Array.isArray(latest.assets)
-    ? latest.assets.find((a) => typeof a.name === "string" && a.name.endsWith(".apk"))
-    : null;
+  const apkAsset = getApkAsset(latest);
   const dlUrl = apkAsset?.browser_download_url || latest.html_url;
 
-  const metaText = apkAsset
-    ? `${apkAsset.name} • ${(Number(apkAsset.size || 0) / (1024 * 1024)).toFixed(1)} MB${latest.published_at ? ` • ${String(latest.published_at).slice(0, 10)}` : ""} • Android 8.0+`
+  const formatMeta = (rel, asset) => asset
+    ? `${asset.name} • ${(Number(asset.size || 0) / (1024 * 1024)).toFixed(1)} MB${rel?.published_at ? ` • ${String(rel.published_at).slice(0, 10)}` : ""} • Android 8.0+`
     : "";
-  liveReleaseInfo = { tag, prerelease: Boolean(latest.prerelease), dlUrl, metaText };
+
+  releaseChannels.prerelease = {
+    tag,
+    prerelease: Boolean(latest.prerelease),
+    dlUrl,
+    metaText: formatMeta(latest, apkAsset) || releaseChannels.prerelease.metaText
+  };
+
+  const stableCandidate = stableRel || releases.find((r) => !r.prerelease);
+  if (stableCandidate) {
+    const stableTag = extractVersion(stableCandidate);
+    const stableAsset = getApkAsset(stableCandidate);
+    if (stableTag) {
+      releaseChannels.stable = {
+        tag: stableTag,
+        prerelease: false,
+        dlUrl: stableAsset?.browser_download_url || stableCandidate.html_url,
+        metaText: formatMeta(stableCandidate, stableAsset) || releaseChannels.stable.metaText
+      };
+    }
+  }
   applyLiveReleaseLabels();
 
+  // Preserve curated bilingual TH/EN changelog when GitHub latest matches built-in version;
+  // only inject live GitHub notes when a newer release is published.
   const listEl = document.getElementById("changelog-dialog-body");
-  if (listEl && !listEl.dataset.liveSynced) {
+  if (listEl && !listEl.dataset.liveSynced && compareSemver(tag, BUILTIN_CHANGELOG_VERSION) > 0) {
     const frag = document.createDocumentFragment();
-    releases.slice(0, 4).forEach((rel) => {
-      const art = document.createElement("article");
-      art.className = "cl-version";
-      const head = document.createElement("div");
-      head.className = "cl-version-head";
-      const h3 = document.createElement("h3");
-      h3.textContent = `${extractVersion(rel) || "Release"}${rel.prerelease ? " (Pre-release)" : ""}`;
-      const dt = document.createElement("span");
-      dt.className = "cl-date";
-      dt.textContent = String(rel.published_at || "").slice(0, 10);
-      head.append(h3, dt);
-      art.appendChild(head);
+    releases
+      .filter((rel) => compareSemver(extractVersion(rel), BUILTIN_CHANGELOG_VERSION) > 0)
+      .slice(0, 3)
+      .forEach((rel) => {
+        const art = document.createElement("article");
+        art.className = "cl-version";
+        const head = document.createElement("div");
+        head.className = "cl-version-head";
+        const h3 = document.createElement("h3");
+        h3.textContent = `${extractVersion(rel) || "Release"}${rel.prerelease ? " (Pre-release)" : ""}`;
+        const dt = document.createElement("span");
+        dt.className = "cl-date";
+        dt.textContent = String(rel.published_at || "").slice(0, 10);
+        head.append(h3, dt);
+        art.appendChild(head);
 
-      const lines = String(rel.body || "")
-        .split("\n")
-        .map((l) => l.replace(/^[-*#>\s]+/, "").trim())
-        .filter((l) => l.length > 0)
-        .slice(0, 5);
-      if (lines.length > 0) {
-        const ul = document.createElement("ul");
-        lines.forEach((line) => {
-          const li = document.createElement("li");
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-        art.appendChild(ul);
-      }
-      frag.appendChild(art);
-    });
-    listEl.replaceChildren(frag);
+        const lines = String(rel.body || "")
+          .split("\n")
+          .map(cleanReleaseLine)
+          .filter((l) => l.length > 0)
+          .slice(0, 5);
+        if (lines.length > 0) {
+          const ul = document.createElement("ul");
+          lines.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            ul.appendChild(li);
+          });
+          art.appendChild(ul);
+        }
+        frag.appendChild(art);
+      });
+    listEl.prepend(frag);
     listEl.dataset.liveSynced = "1";
   }
 }
@@ -995,6 +1297,9 @@ document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
 });
 document.querySelectorAll("[data-seed-choice]").forEach((btn) => {
   btn.addEventListener("click", () => setSeed(btn.dataset.seedChoice, btn));
+});
+document.querySelectorAll("[data-release-channel]").forEach((btn) => {
+  btn.addEventListener("click", () => setReleaseChannel(btn.dataset.releaseChannel));
 });
 
 // ── 10. Material 3 Expressive Motion Engine ───────────────────────────────
@@ -1139,11 +1444,16 @@ if (
   const secEl = document.querySelector(".w-analog-clock .clock-hand-sec");
   const minEl = document.querySelector(".w-analog-clock .clock-hand-min");
   const hrEl = document.querySelector(".w-analog-clock .clock-hand-hour");
-  if (secEl) secEl.style.animationDelay = `-${sec}s`;
-  if (minEl) minEl.style.animationDelay = `-${min * 60 + sec}s`;
-  if (hrEl) {
-    hrEl.style.transformOrigin = "40px 40px";
-    hrEl.style.transform = `rotate(${(hr * 30 + min * 0.5).toFixed(1)}deg)`;
+  const minAngle = min * 6 + sec * 0.1;
+  const hrAngle = hr * 30 + min * 0.5;
+  if (prefersReducedMotion()) {
+    if (secEl) { secEl.style.transformOrigin = "40px 40px"; secEl.style.transform = `rotate(${sec * 6}deg)`; }
+    if (minEl) { minEl.style.transformOrigin = "40px 40px"; minEl.style.transform = `rotate(${minAngle.toFixed(1)}deg)`; }
+    if (hrEl) { hrEl.style.transformOrigin = "40px 40px"; hrEl.style.transform = `rotate(${hrAngle.toFixed(1)}deg)`; }
+  } else {
+    if (secEl) secEl.style.animationDelay = `-${sec}s`;
+    if (minEl) minEl.style.animationDelay = `-${min * 60 + sec}s`;
+    if (hrEl) hrEl.style.animationDelay = `-${hr * 3600 + min * 60 + sec}s`;
   }
 })();
 

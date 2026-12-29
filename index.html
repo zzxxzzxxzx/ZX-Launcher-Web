@@ -260,6 +260,9 @@
 
         <!-- Interactive Material 3 Phone Preview -->
         <div class="phone-stage">
+          <svg class="hero-scallop-aura" viewBox="0 0 200 200" aria-hidden="true">
+            <path d="M 194.00 100.00 C 194.00 103.74 188.37 107.86 185.26 111.23 C 182.15 114.59 176.31 116.57 175.34 120.19 C 174.37 123.80 178.44 128.44 179.45 132.91 C 180.46 137.38 183.28 143.76 181.41 147.00 C 179.54 150.24 172.60 150.99 168.23 152.35 C 163.85 153.71 157.80 152.51 155.15 155.15 C 152.51 157.80 153.71 163.85 152.35 168.23 C 150.99 172.60 150.24 179.54 147.00 181.41 C 143.76 183.28 137.38 180.46 132.91 179.45 C 128.44 178.44 123.80 174.37 120.19 175.34 C 116.57 176.31 114.59 182.15 111.23 185.26 C 107.86 188.37 103.74 194.00 100.00 194.00 C 96.26 194.00 92.14 188.37 88.77 185.26 C 85.41 182.15 83.43 176.31 79.81 175.34 C 76.20 174.37 71.56 178.44 67.09 179.45 C 62.62 180.46 56.24 183.28 53.00 181.41 C 49.76 179.54 49.01 172.60 47.65 168.23 C 46.29 163.85 47.49 157.80 44.85 155.15 C 42.20 152.51 36.15 153.71 31.77 152.35 C 27.40 150.99 20.46 150.24 18.59 147.00 C 16.72 143.76 19.54 137.38 20.55 132.91 C 21.56 128.44 25.63 123.80 24.66 120.19 C 23.69 116.57 17.85 114.59 14.74 111.23 C 11.63 107.86 6.00 103.74 6.00 100.00 C 6.00 96.26 11.63 92.14 14.74 88.77 C 17.85 85.41 23.69 83.43 24.66 79.81 C 25.63 76.20 21.56 71.56 20.55 67.09 C 19.54 62.62 16.72 56.24 18.59 53.00 C 20.46 49.76 27.40 49.01 31.77 47.65 C 36.15 46.29 42.20 47.49 44.85 44.85 C 47.49 42.20 46.29 36.15 47.65 31.77 C 49.01 27.40 49.76 20.46 53.00 18.59 C 56.24 16.72 62.62 19.54 67.09 20.55 C 71.56 21.56 76.20 25.63 79.81 24.66 C 83.43 23.69 85.41 17.85 88.77 14.74 C 92.14 11.63 96.26 6.00 100.00 6.00 C 103.74 6.00 107.86 11.63 111.23 14.74 C 114.59 17.85 116.57 23.69 120.19 24.66 C 123.80 25.63 128.44 21.56 132.91 20.55 C 137.38 19.54 143.76 16.72 147.00 18.59 C 150.24 20.46 150.99 27.40 152.35 31.77 C 153.71 36.15 152.51 42.20 155.15 44.85 C 157.80 47.49 163.85 46.29 168.23 47.65 C 172.60 49.01 179.54 49.76 181.41 53.00 C 183.28 56.24 180.46 62.62 179.45 67.09 C 178.44 71.56 174.37 76.20 175.34 79.81 C 176.31 83.43 182.15 85.41 185.26 88.77 C 188.37 92.14 194.00 96.26 194.00 100.00 Z" />
+          </svg>
           <div class="phone-float-badge badge-tl" aria-hidden="true">
             <span class="badge-dot"></span>
             <span>Material 3</span>
@@ -276,7 +279,7 @@
             <div class="phone-screen">
               <div class="phone-edge-glow" aria-hidden="true"></div>
               <div class="phone-status" aria-hidden="true">
-                <span>09:41</span>
+                <span id="phone-status-time">09:41</span>
                 <span class="phone-camera"></span>
                 <span class="phone-status-icons">
                   <span>5G</span>
@@ -288,7 +291,13 @@
                 <div class="smart-stack-card">
                   <div class="smart-stack-top">
                     <span class="smart-stack-label" id="hero-stack-label">Glance</span>
-                    <div class="stack-dots" id="hero-stack-dots" role="tablist" aria-label="สลับการ์ด Smart Stack" data-i18n-aria="stack_dots_aria"></div>
+                    <div class="smart-stack-controls">
+                      <div class="stack-dots" id="hero-stack-dots" role="tablist" aria-label="สลับการ์ด Smart Stack" data-i18n-aria="stack_dots_aria"></div>
+                      <button type="button" id="stack-pause-btn" class="stack-pause-btn" aria-label="หยุดการสลับการ์ดอัตโนมัติ" data-i18n-aria="stack_pause_aria">
+                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                      </button>
+                    </div>
                   </div>
                   <div class="smart-stack-body" id="hero-stack-body">
                     <div class="smart-stack-main" id="hero-stack-main">09:41</div>
@@ -297,39 +306,39 @@
                   <div class="smart-stack-progress" aria-hidden="true"><span id="hero-stack-progress-bar"></span></div>
                 </div>
 
-                <div class="phone-app-grid" aria-hidden="true">
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
+                <div class="phone-app-grid">
+                  <button type="button" class="phone-app" data-phone-action="focus">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
                     <span>Focus</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="vault">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span>
                     <span>Vault</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="glow">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg></span>
                     <span>Glow</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="widgets">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
                     <span>Widgets</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2 2 2 0 0 1 2-2h2a3 3 0 0 0 3-3c0-4.9-4-9-9-9Z"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="theme">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2 2 2 0 0 1 2-2h2a3 3 0 0 0 3-3c0-4.9-4-9-9-9Z"/></svg></span>
                     <span>Theme</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="lock">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
                     <span>Lock</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="routines">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
                     <span>Routines</span>
-                  </div>
-                  <div class="phone-app">
-                    <span class="phone-app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></span>
+                  </button>
+                  <button type="button" class="phone-app" data-phone-action="update">
+                    <span class="phone-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></span>
                     <span>Update</span>
-                  </div>
+                  </button>
                 </div>
               </div>
 
@@ -347,6 +356,7 @@
           </div>
           <div class="phone-demo-controls" role="group" aria-label="ทดลองเอฟเฟกต์หน้าจอ" data-i18n-aria="phone_demo_aria">
             <button type="button" class="phone-demo-chip" id="demo-seed-btn" aria-pressed="false">
+              <span class="demo-seed-dot" id="demo-seed-dot" aria-hidden="true"></span>
               <span data-i18n="demo_seed">Dynamic Color</span>
             </button>
             <button type="button" class="phone-demo-chip" id="demo-glow-btn" aria-pressed="true">
@@ -373,11 +383,11 @@
 
         <div class="highlights-strip" aria-label="ไฮไลต์สำคัญ" data-i18n-aria="hl_aria">
           <div class="highlight-pill">
-            <strong>13</strong>
+            <strong data-count-target="13">13</strong>
             <span data-i18n="hl_widgets">วิดเจ็ตในตัว</span>
           </div>
           <div class="highlight-pill">
-            <strong>20+</strong>
+            <strong data-count-target="20" data-count-suffix="+">20+</strong>
             <span data-i18n="hl_search">ตัวค้นหาและคำสั่ง</span>
           </div>
           <div class="highlight-pill">
@@ -396,7 +406,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
             </span>
             <h3 data-i18n="f1_title">หน้าโฮมและลิ้นชักแอป</h3>
-            <p data-i18n="f1_desc">ตารางยืดหยุ่น รองรับจอพับ Dock หลายหน้า โฟลเดอร์ Cover Mode Icon Packs ฟอนต์กำหนดเอง และ Smartspace</p>
+            <p data-i18n="f1_desc">ตารางยืดหยุ่น รองรับจอพับ โฟลเดอร์ Cover Mode แท็บลิ้นชักกำหนดเอง Icon Packs ฟอนต์กำหนดเอง และ Smartspace</p>
           </article>
 
           <article class="m3-card feature-card">
@@ -471,7 +481,7 @@
           <article class="widget-card" data-cat="time">
             <div class="widget-preview tone-primary">
               <div class="w-big" id="w-live-glance"><span id="w-live-hh">09</span><span class="w-colon" aria-hidden="true">:</span><span id="w-live-mm">41</span></div>
-              <div class="w-sub">Fri, 25 Dec • 88%</div>
+              <div class="w-sub" id="w-glance-date">Fri, 25 Dec • 88%</div>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>Minimal Glance</h3><span class="widget-num">01</span></div>
@@ -492,7 +502,7 @@
           <article class="widget-card" data-cat="time">
             <div class="widget-preview is-centered">
               <svg class="w-analog-clock" viewBox="0 0 80 80" width="68" height="68" aria-hidden="true">
-                <circle cx="40" cy="40" r="34" fill="var(--md-secondary-container)" stroke="var(--md-primary)" stroke-width="2.5"/>
+                <path class="clock-dial-scallop" d="M 75.80 40.00 C 75.80 41.44 73.82 43.00 72.72 44.31 C 71.61 45.61 69.54 46.43 69.17 47.82 C 68.80 49.20 70.18 50.95 70.49 52.63 C 70.79 54.31 71.72 56.66 71.00 57.90 C 70.29 59.14 67.79 59.51 66.18 60.09 C 64.57 60.66 62.37 60.34 61.35 61.35 C 60.34 62.37 60.66 64.57 60.09 66.18 C 59.51 67.79 59.14 70.29 57.90 71.00 C 56.66 71.72 54.31 70.79 52.63 70.49 C 50.95 70.18 49.20 68.80 47.82 69.17 C 46.43 69.54 45.61 71.61 44.31 72.72 C 43.00 73.82 41.44 75.80 40.00 75.80 C 38.56 75.80 37.00 73.82 35.69 72.72 C 34.39 71.61 33.57 69.54 32.18 69.17 C 30.80 68.80 29.05 70.18 27.37 70.49 C 25.69 70.79 23.34 71.72 22.10 71.00 C 20.86 70.29 20.49 67.79 19.91 66.18 C 19.34 64.57 19.66 62.37 18.65 61.35 C 17.63 60.34 15.43 60.66 13.82 60.09 C 12.21 59.51 9.71 59.14 9.00 57.90 C 8.28 56.66 9.21 54.31 9.51 52.63 C 9.82 50.95 11.20 49.20 10.83 47.82 C 10.46 46.43 8.39 45.61 7.28 44.31 C 6.18 43.00 4.20 41.44 4.20 40.00 C 4.20 38.56 6.18 37.00 7.28 35.69 C 8.39 34.39 10.46 33.57 10.83 32.18 C 11.20 30.80 9.82 29.05 9.51 27.37 C 9.21 25.69 8.28 23.34 9.00 22.10 C 9.71 20.86 12.21 20.49 13.82 19.91 C 15.43 19.34 17.63 19.66 18.65 18.65 C 19.66 17.63 19.34 15.43 19.91 13.82 C 20.49 12.21 20.86 9.71 22.10 9.00 C 23.34 8.28 25.69 9.21 27.37 9.51 C 29.05 9.82 30.80 11.20 32.18 10.83 C 33.57 10.46 34.39 8.39 35.69 7.28 C 37.00 6.18 38.56 4.20 40.00 4.20 C 41.44 4.20 43.00 6.18 44.31 7.28 C 45.61 8.39 46.43 10.46 47.82 10.83 C 49.20 11.20 50.95 9.82 52.63 9.51 C 54.31 9.21 56.66 8.28 57.90 9.00 C 59.14 9.71 59.51 12.21 60.09 13.82 C 60.66 15.43 60.34 17.63 61.35 18.65 C 62.37 19.66 64.57 19.34 66.18 19.91 C 67.79 20.49 70.29 20.86 71.00 22.10 C 71.72 23.34 70.79 25.69 70.49 27.37 C 70.18 29.05 68.80 30.80 69.17 32.18 C 69.54 33.57 71.61 34.39 72.72 35.69 C 73.82 37.00 75.80 38.56 75.80 40.00 Z" fill="var(--md-secondary-container)" stroke="var(--md-primary)" stroke-width="2.2" stroke-linejoin="round"/>
                 <circle cx="40" cy="12" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
                 <circle cx="68" cy="40" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
                 <circle cx="40" cy="68" r="1.8" fill="var(--md-on-secondary-container)" opacity="0.55"/>
@@ -512,7 +522,7 @@
           <article class="widget-card" data-cat="wellbeing">
             <div class="widget-preview tone-tertiary">
               <div class="w-big">88%</div>
-              <div class="w-bar"><span style="--fill:0.88;width:88%"></span></div>
+              <div class="w-bar"><span style="--bar-width:88%;width:var(--bar-width)"></span></div>
               <div class="w-sub">31°C • Battery Saver</div>
             </div>
             <div class="widget-info">
@@ -523,9 +533,9 @@
 
           <article class="widget-card" data-cat="time">
             <div class="widget-preview">
-              <span class="w-sub w-accent">DEC 2026</span>
-              <div class="w-big">25</div>
-              <div class="w-sub">Friday</div>
+              <span class="w-sub w-accent" id="w-cal-month">DEC 2026</span>
+              <div class="w-big" id="w-cal-day">25</div>
+              <div class="w-sub" id="w-cal-weekday">Friday</div>
             </div>
             <div class="widget-info">
               <div class="widget-info-head"><h3>Calendar Card</h3><span class="widget-num">05</span></div>
@@ -576,7 +586,7 @@
           <article class="widget-card" data-cat="wellbeing">
             <div class="widget-preview">
               <div class="w-sub">RAM 4.2 / 8 GB</div>
-              <div class="w-bar"><span style="width:52%"></span></div>
+              <div class="w-bar"><span style="--bar-width:52%;width:var(--bar-width)"></span></div>
               <div class="w-sub">64 GB free</div>
             </div>
             <div class="widget-info">
@@ -787,15 +797,17 @@
                   <button id="studio-download-btn" class="btn btn-outlined btn-sm" type="button" data-i18n="studio_download_file">.zxpreset</button>
                   <button id="studio-import-toggle" class="btn btn-outlined btn-sm" type="button" aria-expanded="false" aria-controls="studio-import-panel" data-i18n="studio_import_btn">นำเข้า</button>
                 </div>
-                <div id="studio-import-panel" class="studio-import-panel" hidden>
-                  <div class="studio-import-row">
-                    <input id="studio-import-input" class="m3-input studio-link-input" type="text" placeholder="zxlauncher://import-preset?data=ZXP1_..." aria-label="วางลิงก์ ZXP1_ หรือโค้ดพรีเซต" data-i18n-aria="studio_import_aria" />
-                    <button id="studio-import-apply" class="btn btn-tonal btn-sm" type="button" data-i18n="studio_import_apply">โหลด</button>
-                  </div>
-                  <div class="studio-import-foot">
-                    <label class="studio-file-btn" for="studio-import-file" data-i18n="studio_import_file">เลือกไฟล์ .zxpreset</label>
-                    <input id="studio-import-file" type="file" accept=".zxpreset,application/json" hidden />
-                    <span id="studio-import-status" class="studio-import-status" role="status" aria-live="polite"></span>
+                <div id="studio-import-panel" class="studio-import-panel" inert>
+                  <div class="studio-import-inner">
+                    <div class="studio-import-row">
+                      <input id="studio-import-input" class="m3-input studio-link-input" type="text" placeholder="zxlauncher://import-preset?data=ZXP1_..." aria-label="วางลิงก์ ZXP1_ หรือโค้ดพรีเซต" data-i18n-aria="studio_import_aria" />
+                      <button id="studio-import-apply" class="btn btn-tonal btn-sm" type="button" data-i18n="studio_import_apply">โหลด</button>
+                    </div>
+                    <div class="studio-import-foot">
+                      <label class="studio-file-btn" for="studio-import-file" data-i18n="studio_import_file">เลือกไฟล์ .zxpreset</label>
+                      <input id="studio-import-file" type="file" accept=".zxpreset,application/json" hidden />
+                      <span id="studio-import-status" class="studio-import-status" role="status" aria-live="polite"></span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -811,7 +823,7 @@
         <div class="section-header">
           <h2 class="section-title" data-i18n="guide_title">ความเป็นส่วนตัวและคู่มือติดตั้ง</h2>
           <p class="section-subtitle" data-i18n="guide_subtitle">
-            สิทธิ์ทั้งหมดเป็นทางเลือก พร้อมวิธีตั้งค่าที่จำเป็นสำหรับ Android 13–15 และเครื่องแต่ละแบรนด์
+            สิทธิ์ทั้งหมดเป็นทางเลือก พร้อมวิธีตั้งค่าที่จำเป็นสำหรับ Android 13–16 และเครื่องแต่ละแบรนด์
           </p>
         </div>
 
@@ -820,11 +832,12 @@
             <h3 class="card-heading" data-i18n="perm_table_title">สิทธิ์ที่แอปใช้งาน</h3>
             <div class="table-scroll">
               <table class="perm-table">
+                <caption class="sr-only" data-i18n="perm_table_title">สิทธิ์ที่แอปใช้งาน</caption>
                 <thead>
                   <tr>
-                    <th data-i18n="th_perm">สิทธิ์</th>
-                    <th data-i18n="th_purpose">วัตถุประสงค์</th>
-                    <th data-i18n="th_req">สถานะ</th>
+                    <th scope="col" data-i18n="th_perm">สิทธิ์</th>
+                    <th scope="col" data-i18n="th_purpose">วัตถุประสงค์</th>
+                    <th scope="col" data-i18n="th_req">สถานะ</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -865,7 +878,7 @@
 
           <div class="accordion">
             <details>
-              <summary><span data-i18n="guide_q1_title">Android 13–15: การตั้งค่าที่ถูกจำกัด</span></summary>
+              <summary><span data-i18n="guide_q1_title">Android 13–16: การตั้งค่าที่ถูกจำกัด</span></summary>
               <div class="accordion-body">
                 <p data-i18n="guide_q1_body">ไปที่ การตั้งค่า → แอป → ZX Launcher → จุดสามจุดมุมขวาบน → อนุญาตการตั้งค่าที่ถูกจำกัด (Allow restricted settings) ก่อนเปิด Accessibility หรือ Notification Access</p>
               </div>
@@ -1049,7 +1062,7 @@
         <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
       </svg>
       <label id="cmd-dialog-title" for="cmd-input" class="sr-only" data-i18n="cmd_title">Command Palette 2.0</label>
-      <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำสั่ง, ชื่อส่วน หรือคำนวณ เช่น 128*4…" />
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cmd-list" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำสั่ง, ชื่อส่วน หรือคำนวณ เช่น 128*4…" />
       <button class="m3-icon-btn" type="button" id="cmd-close-btn" aria-label="ปิดหน้าต่าง" data-i18n-aria="btn_close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12" />
@@ -1058,6 +1071,7 @@
     </div>
     <div id="cmd-calc-result" class="cmd-calc-result" hidden></div>
     <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="คำสั่งด่วน" data-i18n-aria="cmd_list_aria"></ul>
+    <div id="cmd-empty" class="cmd-empty" hidden data-i18n="cmd_empty">ไม่พบคำสั่งที่ตรงกัน</div>
     <div class="cmd-foot">
       <span data-i18n="cmd_hint">ใช้ ↑↓ เลือก • Enter เพื่อทำงาน • Esc เพื่อปิด</span>
       <span class="cmd-badge">Command Palette 2.0</span>

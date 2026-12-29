@@ -27,20 +27,20 @@
 
 ## Highlights / จุดเด่นของเว็บไซต์
 
-- **Material 3 Expressive Tonal Design**: Borderless tonal elevation, authentic M3 press Shape Morph & State Layer Ripple, **8 Dynamic Color seeds** (**Sky Blue**, **Emerald**, **Amber**, **Sakura**, **Lavender**, **Crimson**, **Teal**, **Mono**), and **System / Light / Dark** modes with full cross-browser fallback.
-- **Interactive Phone Preview & Command Palette 2.0**: Auto-cycling **ZX Smart Stack** phone mockup with live **Dynamic Color / Edge Glow / Tonal Surface** toggles, plus a working **`⌘K` / `Ctrl+K` Command Palette 2.0** featuring live math evaluation and instant section/theme commands.
+- **Material 3 Expressive Tonal Design & Spring Physics**: Borderless tonal elevation, analytical damped-spring `linear()` curves matching `ZXMotionSpecs.kt`, hold-aware M3 ink ripples, Shape Morph press feedback, sliding active indicators for top navigation and segmented controls, **8 Dynamic Color seeds** (**Sky Blue**, **Emerald**, **Amber**, **Sakura**, **Lavender**, **Crimson**, **Teal**, **Mono**), and **System / Light / Dark** modes with circular reveal view transitions.
+- **Interactive 8-in-1 Phone Preview & Command Palette 2.0**: Live-clock **ZX Smart Stack 8-in-1** phone mockup with Pause/Play control, interactive app icons, rAF-lerped 3D tilt, **12-lobe scalloped aura**, live **Dynamic Color / Edge Glow / Wallpaper** toggles, plus a **CSP-safe `⌘K` / `Ctrl+K` Command Palette 2.0** supporting arithmetic, percentage shortcuts (`15% of 200`, `1200 - 15%`), and instant section/theme actions.
 - **Dual-Channel Release Switcher & GitHub Sync**: One-tap segmented switcher between **Pre-release** and **Stable** builds synced live from GitHub Releases (`10-min sessionStorage` cache) with curated bilingual release notes.
-- **13 Native Widgets Gallery**: Filterable catalog spotlighting **ZX Smart Stack 8-in-1** with live local-time analog & digital clocks, animated equalizer, and tactile Quick Toggles.
-- **Preset Studio & Offline QR (`qr.js`)**: 1:1 Android-compatible `ZXP1_` / `.zxpreset` generator with **Quick Presets**, **Import (`ZXP1_` / `.zxpreset`)**, `?preset=` URL hydration, live QR byte capacity meter, and 5 Material 3 widget surface styles.
-- **Accessible, SEO-Ready & Zero Dependencies**: Pure semantic HTML5, Vanilla CSS, and Vanilla ES Modules (`155` bilingual TH/EN keys), staggered scroll-reveal with full `prefers-reduced-motion` support, and `SoftwareApplication` JSON-LD metadata ready for GitHub Pages.
+- **13 Native Widgets Gallery**: Filterable catalog spotlighting **ZX Smart Stack 8-in-1** with a **12-lobe scalloped M3 Expressive Analog Clock**, live local-time digital clocks & calendar, animated equalizer, and tactile Quick Toggles.
+- **Preset Studio & Offline QR (`qr.js`)**: 1:1 Android-compatible `ZXP1_` / `.zxpreset` generator with multi-stop Edge Glow presets, M3 active-track sliders & checkmark switches, smooth collapsible **Import (`ZXP1_` / `.zxpreset`)** panel, `?preset=` URL hydration, live QR byte capacity meter, and 5 Material 3 widget surface styles.
+- **Accessible, SEO-Ready & Zero Dependencies**: Pure semantic HTML5, Vanilla CSS, and Vanilla ES Modules (`159` bilingual TH/EN keys), leak-free staggered scroll reveals with rolling highlight metrics, full `prefers-reduced-motion` and `forced-colors` support, and `SoftwareApplication` JSON-LD metadata ready for GitHub Pages.
 
 ## Project Structure / โครงสร้างไฟล์
 
 | File | Description |
 | :--- | :--- |
 | `index.html` | Semantic HTML5 layout, SEO/JSON-LD metadata, Material 3 components, and Command Palette dialog |
-| `styles.css` | Material 3 tonal tokens (8 Dynamic Color seeds × Light/Dark), responsive layout, and M3 Expressive motion |
-| `app.js` | Bilingual TH/EN engine, dual-channel GitHub Releases sync, Preset Studio encoder/decoder, and Command Palette 2.0 |
+| `styles.css` | Consolidated Material 3 Expressive design tokens (8 Dynamic Color seeds × Light/Dark, error tokens), damped-spring motion system, and responsive layout |
+| `app.js` | Bilingual TH/EN engine, sliding M3 indicators, 8-in-1 Smart Stack & live clocks, dual-channel GitHub Releases sync, Preset Studio encoder/decoder, and CSP-safe Command Palette 2.0 |
 | `qr.js` | Zero-dependency offline SVG QR code generator (UTF-8 up to 458 bytes) |
 | `assets/` | App icons (`zx-icon.svg`, `zx-icon.png`) |
 
